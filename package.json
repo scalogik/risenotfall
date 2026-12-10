@@ -1,0 +1,8 @@
+{
+  "name": "risenotfall",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/seo-check.mjs"
+  }
+}

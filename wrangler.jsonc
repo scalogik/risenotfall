@@ -1,0 +1,15 @@
+// Cloudflare Workers config for risenotfall.com (static site, no Worker script).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "risenotfall",
+  "compatibility_date": "2026-12-01",
+  // The SEO gate runs before every deploy. If it fails, nothing is deployed.
+  "build": {
+    "command": "node scripts/seo-check.mjs"
+  },
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

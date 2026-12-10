@@ -1,33 +1,34 @@
 # Rise Not Fall
 
-Prototype of [risenotfall.com](https://risenotfall.com/): private, judgment-free information, tools and anonymous community support for erectile dysfunction.
+Source for [risenotfall.com](https://risenotfall.com/): private, judgment-free information, tools and anonymous community support for erectile dysfunction.
 
-It is a static site with no build step, no dependencies and no backend. Open `index.html` in a browser, or serve the folder with any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
+Static site, no build step, no dependencies. Deployed on Cloudflare Workers (static assets): every push to `main` goes live in about a minute.
 
-## Files
+## Layout
 
-| File | Purpose |
+| Path | What it is |
 | --- | --- |
-| `index.html` | The whole site: hero, private check-in quiz, treatment comparison table, sample community threads and trust section. Styles and script are inline. |
-| `404.html` | Custom "page not found" page. Most static hosts serve it automatically. |
-| `robots.txt` | Pre-launch crawler block. |
-| `README.md` | This file. |
+| `public/` | Everything that gets served: pages, `404.html`, `robots.txt`, `sitemap.xml`, icons, share image, self-hosted fonts, `_headers`. |
+| `scripts/seo-check.mjs` | SEO gate. Cloudflare runs it before every deploy and aborts the deploy if it fails. |
+| `seo.config.json` | Site URL and the `prelaunch` switch (noindex everything until launch). |
+| `wrangler.jsonc` | Cloudflare config: Worker name, assets folder, 404 handling, pre-deploy check. |
+| `CLAUDE.md` | The full working rules and SEO standard for this repo. |
 
-## Features
+## Working on it
 
-- **Quick exit** button in the header that replaces the page with google.com, so it doesn't stay in the back history.
-- **Private check-in**: a five-question self-assessment that runs entirely in the browser. Nothing is stored or sent.
-- **Treatment comparison** with a clearly labeled sponsored row and an affiliate disclosure.
-- Accessible by default: visible focus styles, `aria-live` quiz updates, 48px touch targets and `prefers-reduced-motion` support.
+```sh
+node scripts/seo-check.mjs   # must pass before every push
+```
+
+Open `public/index.html` in a browser to preview, or run `npx wrangler dev` for a local server that behaves like production.
 
 ## Before launch
 
-- [ ] Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
-- [ ] Replace `robots.txt` with the launch version noted in its comments, and add `sitemap.xml`.
+- [ ] Make the "Doctor-reviewed" claims, "Verified" badges and sample threads true, or remove them.
 - [ ] Replace the prototype quiz questions with a validated screening tool and clinician-reviewed wording.
 - [ ] Replace the `href="#"` on the sponsored "See current offer" link with the real affiliate URL.
-- [ ] Replace the sample community threads with real content or remove them.
-- [ ] Check that the "Medically reviewed" and "Sources shown" claims are true for every published page.
+- [ ] Add a Cloudflare redirect rule from `www.risenotfall.com` to `risenotfall.com`.
+- [ ] Follow "Pre-launch mode" in `CLAUDE.md` to switch indexing on, then submit the sitemap in Google Search Console.
 
 ## Disclaimer
 

@@ -1,0 +1,7 @@
+# PRE-LAUNCH: blocks all crawlers while the site is a prototype.
+# At launch, replace with:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://risenotfall.com/sitemap.xml
+User-agent: *
+Disallow: /

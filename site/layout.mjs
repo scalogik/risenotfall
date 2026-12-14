@@ -153,7 +153,7 @@ ${(p.scripts || []).includes("quiz.js") ? QUIZ_PENDING : ""}${p.head || ""}</hea
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="/">${MARK}<span>Rise <span class="not">Not</span> Fall</span></a>
+    <a class="logo" href="/" aria-label="Rise Not Fall, home">${MARK}<span class="wordmark" aria-hidden="true">Rise<span class="not">Not</span>Fall</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bars" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="cross" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <nav class="main-nav" id="main-nav" aria-label="Main">${NAV.map(([h, t, only]) => `<a href="${h}"${current(h)}${only ? ` class="${only}-only"` : ""}>${t}</a>`).join("")}</nav>
   </div>

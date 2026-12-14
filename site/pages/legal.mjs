@@ -1,5 +1,5 @@
 // About, contact, privacy, terms and affiliate disclosure.
-import { pageNode, crumbsNode, niceDate } from "../layout.mjs";
+import { pageNode, crumbsNode, niceDate, ADDRESS_HTML } from "../layout.mjs";
 
 const BIZ = "Scalogik LLC";
 const EMAIL = `<a href="mailto:contact@risenotfall.com">contact@risenotfall.com</a>`;
@@ -44,6 +44,7 @@ export function pages() {
 </ul>
 <h2>Who runs it</h2>
 <p>Rise Not Fall is run by ${BIZ}, an independent publisher. We aren’t owned by, and don’t own, any telehealth company or pharmacy.</p>
+${ADDRESS_HTML}
 <h2>How we write</h2>
 <p>We don’t have a medical reviewer yet, so we don’t claim to be doctor-reviewed. Our health content is based on public guidance from the US National Institutes of Health, the American Urological Association, the FDA and peer-reviewed studies, and each page lists its sources. When a fact changes, we update the page and its date.</p>
 <p>We don’t diagnose or treat anyone. Prescription treatment always needs a licensed clinician’s approval, and the services we cover include that consultation.</p>
@@ -71,7 +72,9 @@ export function pages() {
 <p>We can’t give personal medical advice, diagnose anything or help with an order placed with a telehealth service. For questions about a prescription, contact the service that prescribed it, your doctor or a pharmacist.</p>
 <p class="callout"><strong>Need help now?</strong> If you have chest pain, an erection lasting more than 4 hours, or sudden loss of vision or hearing, call 911 or get urgent care.</p>
 <p>Please don’t send health details by email. We don’t need them to answer your question.</p>
-<p>Rise Not Fall is run by ${BIZ}.</p>`,
+<h2>Postal address</h2>
+${ADDRESS_HTML}
+<p>Email is the fastest way to reach us.</p>`,
     ),
     legal(
       "/privacy",
@@ -80,7 +83,8 @@ export function pages() {
       "Rise Not Fall has no accounts, cookies or ad trackers. Quiz answers stay on your device. Here’s the little we do count, and what affiliate links pass on.",
       `
 <p class="callout lime"><strong>The short version:</strong> no accounts, no cookies, no ad pixels. Your quiz answers stay in your browser. We count anonymous daily totals (like “12 clicks to Hims from TikTok today”) that can’t be linked to you.</p>
-<p>This policy covers risenotfall.com, run by ${BIZ} (“we”). Questions: ${EMAIL}.</p>
+<p>This policy covers risenotfall.com, run by ${BIZ} (“we”). Questions: ${EMAIL}, or write to us at:</p>
+${ADDRESS_HTML}
 <h2>What stays in your browser</h2>
 <p>To make the quizzes work, your browser keeps a few things in <em>session storage</em> on your device. It is deleted when you close the tab. We never receive it.</p>
 <ul>
@@ -129,7 +133,8 @@ export function pages() {
 <h2>Limits of our responsibility</h2>
 <p>The site is provided “as is”. To the extent the law allows, we aren’t liable for any loss or harm from using it or from relying on its content, or from your dealings with any third-party service.</p>
 <h2>Changes and governing law</h2>
-<p>We may update these terms, and the date at the top will change when we do. These terms are governed by the laws of ${STATE}, USA. Questions: ${EMAIL}.</p>`,
+<p>We may update these terms, and the date at the top will change when we do. These terms are governed by the laws of ${STATE}, USA. Questions: ${EMAIL}, or by post to:</p>
+${ADDRESS_HTML}`,
     ),
     legal(
       "/affiliate-disclosure",

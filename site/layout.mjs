@@ -6,6 +6,18 @@ export const BRAND = "Rise Not Fall";
 // Sitemap lastmod for pages that don't set their own `updated`. Bump a page's `updated` when its main content changes.
 export const DEFAULT_UPDATED = "2026-12-14";
 
+// Operator details, shown in the footer, on the legal pages and in Organization structured data.
+export const COMPANY = {
+  name: "Scalogik LLC",
+  email: "contact@risenotfall.com",
+  street: "63 N. Burritt Ave, Room 100 East PMB1295",
+  city: "Buffalo",
+  region: "WY",
+  postal: "82834",
+  country: "United States",
+};
+export const ADDRESS_HTML = `<address class="addr">${COMPANY.name}<br>63 N. Burritt Ave<br>Room 100 East PMB1295<br>${COMPANY.city}, ${COMPANY.region} ${COMPANY.postal}<br>${COMPANY.country}</address>`;
+
 export const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -50,9 +62,10 @@ export const orgNode = () => ({
   "@type": "Organization",
   "@id": `${SITE}/#org`,
   name: BRAND,
-  legalName: "Scalogik LLC",
+  legalName: COMPANY.name,
   url: `${SITE}/`,
-  email: "contact@risenotfall.com",
+  email: COMPANY.email,
+  address: { "@type": "PostalAddress", streetAddress: COMPANY.street, addressLocality: COMPANY.city, addressRegion: COMPANY.region, postalCode: COMPANY.postal, addressCountry: "US" },
   logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png`, width: 512, height: 512 },
 });
 export const siteNode = () => ({
@@ -147,7 +160,7 @@ ${p.body.trim()}
     <p class="urgent"><strong>Need help now?</strong> If you have chest pain, an erection lasting more than 4 hours, or sudden loss of vision or hearing, call 911 or get urgent care.</p>
     <p>General information, not medical advice. Prescription treatment requires a licensed clinician’s approval. We don’t diagnose or treat anyone.</p>
     <p>We earn a commission from some providers we link to. It never decides our rankings. Read our <a href="/affiliate-disclosure">affiliate disclosure</a>.</p>
-    <p>For US residents. © 2026 Rise Not Fall.</p>
+    <p>Rise Not Fall is run by ${COMPANY.name}, ${COMPANY.city}, Wyoming. Contact: <a href="mailto:${COMPANY.email}">${COMPANY.email}</a>. For US residents. © 2026 ${COMPANY.name}.</p>
   </div>
 </footer>
 ${scripts}

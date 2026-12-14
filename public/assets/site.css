@@ -217,6 +217,7 @@ td.products{min-width:240px}
 .callout > :last-child{margin-bottom:0}
 .sources{font-size:.9rem;color:var(--ink2)}
 .sources li{margin:.35em 0}
+.addr{font-style:normal;line-height:1.55;margin:0 0 1em;padding:14px 18px;background:#fff;border:2px solid var(--ink);border-radius:var(--r-sm);display:inline-block}
 .todo{background:var(--lime);padding:0 6px;border-radius:6px;font-weight:600}
 .qa details{background:#fff;border:2px solid var(--ink);border-radius:var(--r-sm);margin:0 0 10px}
 .qa summary{cursor:pointer;list-style:none;padding:16px 52px 16px 18px;font:800 1.15rem/1.2 var(--head);position:relative;min-height:48px}

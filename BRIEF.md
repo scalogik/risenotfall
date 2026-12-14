@@ -48,6 +48,9 @@ Mainly social, not search: TikTok, Instagram, Facebook, Reddit, Quora, YouTube. 
 - Paid **per sale**. Programs allow all traffic sources.
 - **Tracking is critical:** every provider gets a **separate tracking link per quiz** (and per placement), so every click and sale can be attributed to channel, quiz and placement.
 
+- **"Quad" = MEDVi Quad** (sildenafil + tadalafil + PT-141 + L-citrulline, compounded).
+- Affiliate networks: **mostly Katalys, some Everflow**. Tracking links and sub-IDs must follow their formats.
+
 ### Brand and audiences
 - Everything lives under **Rise Not Fall**, both audiences included.
 - No age gate on quizzes: providers verify identity and age at sign-up.
@@ -57,7 +60,10 @@ Mainly social, not search: TikTok, Instagram, Facebook, Reddit, Quora, YouTube. 
 - **Separate newsletters/segments by quiz or content type** (our call how to split).
 - Email tool not chosen yet: considering **Resend** or **Mailchimp**.
 - The email ask comes **near the end of the quiz** and must never reduce affiliate click-through.
-- **Assume ad pixels (Meta, TikTok) will be used.**
+- **No paid ads** (not core strategy): growth is organic social. So **no ad pixels** for now; analytics stay cookie-less.
+
+### Quizzes
+- **No licensed material in quizzes** (e.g., not the IIEF-5/SHIM wording). All questions and scoring are our own, and results are clearly non-diagnostic.
 
 ### Credibility and content
 - **No medical reviewer** for now, so no "doctor-reviewed" or "medically reviewed" claims anywhere.

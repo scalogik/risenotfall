@@ -20,6 +20,11 @@ export const ARROW = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidde
 
 const MARK = `<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#2B4BFF"/><path d="M20 40 32 24l12 16" stroke="#D4F25A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
+// On quiz pages: if the visitor came by a direct quiz link (#start or a social ?s= tag), paint the quiz
+// colour until quiz.js opens the first question. Removed after 3s as a safety net if the script fails.
+const QUIZ_PENDING = `<script>(function(){var l=location,d=document.documentElement;if(l.hash==="#start"||/[?&]s=(tt|ig|fb|rd|qa|yt)(&|$)/.test(l.search)){d.classList.add("qz-pending");setTimeout(function(){d.classList.remove("qz-pending")},3000)}})()</script>
+`;
+
 const NAV = [
   ["/#quizzes", "Quizzes"],
   ["/compare", "Compare"],
@@ -27,8 +32,8 @@ const NAV = [
 ];
 
 const FOOT_NAV = [
-  ["/quiz/physical-or-mental", "Physical or mental? quiz"],
-  ["/quiz/find-your-match", "Which service fits me? quiz"],
+  ["/quiz/physical-or-mental#start", "Physical or mental? quiz"],
+  ["/quiz/find-your-match#start", "Which service fits me? quiz"],
   ["/compare", "Compare services"],
   ["/how-we-rank", "How we rank"],
   ["/about", "About"],
@@ -120,16 +125,13 @@ ${robots}<title>${esc(p.title)}</title>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${ctx.v["site.css"]}">
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
-${p.head || ""}</head>
+${(p.scripts || []).includes("quiz.js") ? QUIZ_PENDING : ""}${p.head || ""}</head>
 <body${bodyAttrs}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="/">${MARK}<span>Rise Not Fall</span></a>
-    <div class="head-right">
-      <nav class="main-nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${current(h)}>${t}</a>`).join("")}</nav>
-      <button class="exit" id="exit" type="button" title="Leaves this site straight away">Quick exit</button>
-    </div>
+    <nav class="main-nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${current(h)}>${t}</a>`).join("")}</nav>
   </div>
 </header>
 <main id="main">

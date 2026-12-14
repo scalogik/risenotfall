@@ -79,7 +79,7 @@ Google's 2025–2026 core updates hit health sites without real expertise hard, 
 
 ### Accessibility (also a ranking and trust signal)
 - Visible focus styles, 48px touch targets, colour contrast at least 4.5:1 for body text, `prefers-reduced-motion` respected.
-- Keep the **Quick exit** button on every page.
+- No Quick exit button: the owner removed it from the menu on 2026-12-14. Don't add it back unless asked.
 
 ## Pre-launch mode
 

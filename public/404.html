@@ -7,13 +7,12 @@
 <title>Page not found | Rise Not Fall</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F5F5F0">
-<link rel="stylesheet" href="/assets/site.css?v=3a111abac9">
+<link rel="stylesheet" href="/assets/site.css?v=8ce7c3eb8d">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#2B4BFF"/><path d="M20 40 32 24l12 16" stroke="#D4F25A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rise Not Fall</span></a>
-    <button class="exit" id="exit" type="button" title="Leaves this site straight away">Quick exit</button>
   </div>
 </header>
 <main class="hero">
@@ -22,17 +21,11 @@
     <h1>That page isn’t here.</h1>
     <p class="lead">The link may be old or mistyped. These are a good place to start:</p>
     <div class="btns">
-      <a class="btn btn-blue" href="/quiz/physical-or-mental">Physical or mental? quiz</a>
+      <a class="btn btn-blue" href="/quiz/physical-or-mental#start">Physical or mental? quiz</a>
       <a class="btn btn-line" href="/compare">Compare services</a>
       <a class="btn btn-line" href="/">Home</a>
     </div>
   </div>
 </main>
-<script>
-document.getElementById("exit").addEventListener("click", function () {
-  try { sessionStorage.clear(); } catch (e) {}
-  location.replace("https://www.google.com/");
-});
-</script>
 </body>
 </html>

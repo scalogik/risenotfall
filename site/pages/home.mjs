@@ -26,8 +26,8 @@ export function pages(ctx) {
   <div class="wrap">
     <h2 class="vh">Quizzes</h2>
     <div class="grid grid-2">
-      <a class="card-link c-blue" href="/quiz/physical-or-mental"><span class="kicker">Quiz 01 · 2 min</span><span class="title">Physical or mental?</span><span class="desc">Find out what’s really going on, and what to do about it.</span><span class="go" style="color:var(--ink)">${ARROW}</span></a>
-      <a class="card-link c-white" href="/quiz/find-your-match"><span class="kicker">Quiz 02 · 1 min</span><span class="title">Which service fits me?</span><span class="desc">${n} US services ranked by fit, not by who pays most.</span><span class="go" style="color:#fff">${ARROW}</span></a>
+      <a class="card-link c-blue" href="/quiz/physical-or-mental#start"><span class="kicker">Quiz 01 · 2 min</span><span class="title">Physical or mental?</span><span class="desc">Find out what’s really going on, and what to do about it.</span><span class="go" style="color:var(--ink)">${ARROW}</span></a>
+      <a class="card-link c-white" href="/quiz/find-your-match#start"><span class="kicker">Quiz 02 · 1 min</span><span class="title">Which service fits me?</span><span class="desc">${n} US services ranked by fit, not by who pays most.</span><span class="go" style="color:#fff">${ARROW}</span></a>
       <div class="card-soon"><span class="kicker">Coming soon</span><span class="title">Your performance profile</span><span>Stamina, confidence and what actually works.</span></div>
       <div class="card-soon"><span class="kicker">Coming soon</span><span class="title">Beat the nerves</span><span>Performance anxiety, decoded.</span></div>
     </div>
@@ -42,14 +42,14 @@ export function pages(ctx) {
         <summary>Is ED normal at 25?</summary>
         <div class="ans">
           <p>It’s more common in young men than most people think. In one clinic study, about 1 in 4 men seeking help for new ED were 40 or younger. In younger men it’s often tied to anxiety, stress or confidence, which are very fixable. If it keeps happening, it’s still worth getting checked.</p>
-          <p><a href="/quiz/physical-or-mental">Take the Physical or mental? quiz</a></p>
+          <p><a href="/quiz/physical-or-mental#start">Take the Physical or mental? quiz</a></p>
         </div>
       </details>
       <details>
         <summary>Is it in my head?</summary>
         <div class="ans">
           <p>Some clues point that way: it works fine on your own or in the morning, it started suddenly, or it only happens in certain situations, like with a new partner. Gradual changes, problems every time and health issues such as diabetes or high blood pressure point to your body. Often it’s a bit of both.</p>
-          <p><a href="/quiz/physical-or-mental">Check your signs in 2 minutes</a></p>
+          <p><a href="/quiz/physical-or-mental#start">Check your signs in 2 minutes</a></p>
         </div>
       </details>
       <details>

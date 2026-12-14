@@ -192,7 +192,7 @@ export function pages(ctx) {
     <h2>Why it’s worth knowing</h2>
     <p>ED is common: between 30 and 50 million men in the US have it, according to the National Institutes of Health. It isn’t a routine part of getting older, and it often has a cause you can do something about. Knowing which side it’s coming from helps you pick the right next step, whether that’s a check-up, a different approach to sex, treatment, or all three.</p>
     <p>There’s another reason to pay attention: the American Urological Association advises that ED can be an early warning sign of heart disease. If your result points to your body, that’s worth a routine check.</p>
-    <div class="btns"><button type="button" class="btn btn-blue" data-quiz-start>Take the quiz ${ARROW}</button><a class="btn btn-line" href="/quiz/find-your-match">Skip to service matching</a></div>
+    <div class="btns"><button type="button" class="btn btn-blue" data-quiz-start>Take the quiz ${ARROW}</button><a class="btn btn-line" href="/quiz/find-your-match#start">Skip to service matching</a></div>
     ${sourcesList([SRC.niddkFacts, SRC.niddkCauses, SRC.aua, SRC.auaPress])}
   </div>
 </section>
@@ -217,16 +217,15 @@ ${ctx.jsonScript("quiz-def", quiz)}`,
         crumbsNode(path, [["Physical or mental? quiz", BASE], [r.name, path]]),
       ],
       body: `
-<section class="hero dark on-dark">
+<section class="hero hero-result dark on-dark">
   <div class="wrap">
-    <p data-shared-result class="note">Someone shared this result? <a href="${BASE}">Take the 2-minute quiz</a> to get your own.</p>
+    <p data-shared-result class="note">Someone shared this result? <a href="${BASE}#start">Take the 2-minute quiz</a> to get your own.</p>
     <span class="sticker" data-own-result hidden>Your result</span>
     <h1>${esc(r.name)}</h1>
     <p class="lead">${esc(r.lead)}</p>
-    <ul class="stats">${r.stats.map(([k, v]) => `<li><span class="k">${k}</span><span class="v">${v}</span></li>`).join("")}</ul>
   </div>
 </section>
-<section class="section">
+<section class="section matches-first">
   <div class="wrap">
     <h2>Your matches</h2>
     <p class="sub">${esc(r.matchIntro)}</p>
@@ -234,17 +233,18 @@ ${ctx.jsonScript("quiz-def", quiz)}`,
 ${cards.join("\n")}
     </div>
     <p class="disclose">Sponsored: we may earn a commission if you sign up through these buttons. It never changes which services we show. A licensed clinician decides whether any prescription is right for you.</p>
-    <a class="row-link" href="/quiz/find-your-match" style="margin-top:20px"><span><span class="t">Match on price and format</span><span class="d">The 1-minute “Which service fits me?” quiz ranks all five services for you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
+    <a class="row-link" href="/quiz/find-your-match#start" style="margin-top:20px"><span><span class="t">Match on price and format</span><span class="d">The 1-minute “Which service fits me?” quiz ranks all five services for you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
   </div>
 </section>
 <section class="section">
   <div class="wrap narrow prose">
+    <ul class="stats light" aria-label="Your result at a glance">${r.stats.map(([k, v]) => `<li><span class="k">${k}</span><span class="v">${v}</span></li>`).join("")}</ul>
 ${r.body.trim()}
     <h2>Other results</h2>
     <ul>
       ${others.map((o) => `<li><a href="${BASE}/${o.id}">${o.name}</a>: ${esc(o.lead.split(". ")[0])}.</li>`).join("\n      ")}
     </ul>
-    <div class="btns"><a class="btn btn-dark" href="${BASE}">Retake the quiz</a><a class="btn btn-line" href="/compare">Compare all services</a></div>
+    <div class="btns"><a class="btn btn-dark" href="${BASE}#start">Retake the quiz</a><a class="btn btn-line" href="/compare">Compare all services</a></div>
     ${sourcesList(r.sources)}
     <p class="note">General information, not a diagnosis. Prescription treatment requires a licensed clinician’s approval. Never combine ED medicines with nitrates or poppers.</p>
   </div>

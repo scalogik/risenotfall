@@ -1,5 +1,4 @@
 /* Rise Not Fall: shared page script.
-   - Quick exit button.
    - Remembers the social source tag (?s=tt) for this visit in sessionStorage (no cookies)
      and adds it to every /go/ affiliate link.
    - RNF.track(): anonymous funnel counts (event, quiz, result, channel). No IDs, no answers.
@@ -14,9 +13,19 @@
   };
 
   // Source tag
-  var s = null;
-  try { s = new URL(location.href).searchParams.get("s"); } catch (e) {}
-  if (s && CHANNELS.indexOf(s) !== -1) store.set("rnf:s", s);
+  // The tag is then removed from the address bar, so a link someone copies and shares
+  // doesn't credit the wrong channel.
+  var s = null, fromSocialLink = false;
+  try {
+    var here = new URL(location.href);
+    s = here.searchParams.get("s");
+    if (s && CHANNELS.indexOf(s) !== -1) {
+      store.set("rnf:s", s);
+      fromSocialLink = true;
+      here.searchParams.delete("s");
+      history.replaceState(null, "", here.pathname + here.search + here.hash);
+    }
+  } catch (e) {}
   function source() { return store.get("rnf:s"); }
 
   function withSource(href) {
@@ -43,17 +52,30 @@
     } catch (e) {}
   }
 
-  window.RNF = { source: source, withSource: withSource, decorate: decorate, track: track, store: store };
-
-  // Quick exit: leave immediately and replace this page in history.
-  var exit = document.getElementById("exit");
-  if (exit) exit.addEventListener("click", function () {
-    store.clear();
-    var u = "https://www.google.com/";
-    try { window.top.location.replace(u); } catch (e) { location.replace(u); }
-  });
+  window.RNF = { source: source, withSource: withSource, decorate: decorate, track: track, store: store, fromSocialLink: fromSocialLink };
 
   decorate();
+
+  // Wide tables: show the "More columns" cue and edge fade only while there is more to see.
+  var blocks = document.querySelectorAll("[data-table-block]");
+  for (var t = 0; t < blocks.length; t++) (function (b) {
+    var sc = b.querySelector(".table-scroll"), btn = b.querySelector("[data-scroll-more]");
+    if (!sc) return;
+    function update() {
+      var can = sc.scrollWidth > sc.clientWidth + 2;
+      var end = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4;
+      b.classList.toggle("can-scroll", can);
+      b.classList.toggle("at-end", can && end);
+      if (btn) btn.querySelector("span").textContent = end ? "Back to start" : "More columns";
+    }
+    sc.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    if (btn) btn.addEventListener("click", function () {
+      var end = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4;
+      sc.scrollBy({ left: end ? -sc.scrollWidth : sc.clientWidth * 0.7, behavior: "smooth" });
+    });
+    update();
+  })(blocks[t]);
 
   // Result pages
   var b = document.body;

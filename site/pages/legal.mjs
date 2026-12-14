@@ -83,7 +83,7 @@ export function pages() {
 <p class="callout lime"><strong>The short version:</strong> no accounts, no cookies, no ad pixels. Your quiz answers stay in your browser. We count anonymous daily totals (like “12 clicks to Hims from TikTok today”) that can’t be linked to you.</p>
 <p>This policy covers risenotfall.com, run by ${BIZ} (“we”). Questions: ${EMAIL}.</p>
 <h2>What stays in your browser</h2>
-<p>To make the quizzes work, your browser keeps a few things in <em>session storage</em> on your device. It is deleted when you close the tab, and the Quick exit button clears it straight away. We never receive it.</p>
+<p>To make the quizzes work, your browser keeps a few things in <em>session storage</em> on your device. It is deleted when you close the tab. We never receive it.</p>
 <ul>
   <li>Your answers while you take a quiz, and your match-quiz answers so your matches still show if you reload the page.</li>
   <li>The name of your latest quiz result, so a result page knows it’s yours.</li>

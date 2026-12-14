@@ -14,19 +14,20 @@ export function pages(ctx) {
     const title = "Compare ED services: BlueChew, Hims, Rugiet | Rise Not Fall";
     const description = `${list.map((p) => p.name).join(", ")} side by side: price per dose and month, formats, daily options and which products are FDA-approved or compounded.`;
     const formats = (p) => [...new Set(p.products.map((x) => x.format))].map((f) => FORMAT_LABEL[f]).join(", ");
+    const yes = (b, label = "Yes") => (b ? `<span class="yes">✓ ${label}</span>` : `<span class="no">No</span>`);
     const rows = list
       .map(
         (p) => `<tr>
   <th scope="row">${esc(p.name)}</th>
-  <td>${p.products.map((x) => esc(x.name)).join("<br>")}</td>
-  <td>${esc(formats(p))}</td>
-  <td>${p.fdaGeneric ? "<strong>Yes</strong> (generic tablets)" : "No, compounded only"}</td>
-  <td>${range(p.perDose)}</td>
-  <td>${range(p.monthly)}</td>
-  <td>${yesNo(p.products.some((x) => x.dosing.includes("daily")))}</td>
-  <td>${yesNo(p.pe.offered)}</td>
-  <td>${p.ongoingCare.level === 2 ? "Provider messaging" : "Consult included"}</td>
-  <td><span class="tag">Sponsored</span><br><br><a class="btn btn-line" href="/go/${p.id}?q=compare&amp;p=table" rel="sponsored nofollow">Visit ${esc(p.name)}</a></td>
+  <td class="visit"><a class="btn btn-blue" href="/go/${p.id}?q=compare&amp;p=table" rel="sponsored nofollow">Visit<span class="nm">&nbsp;${esc(p.name)}</span></a><span class="tag">Sponsored</span></td>
+  <td><strong>${range(p.perDose)}</strong></td>
+  <td><strong>${range(p.monthly)}</strong></td>
+  <td>${p.fdaGeneric ? `<span class="badge fda">Yes, generic tablets</span>` : `<span class="badge comp">Compounded only</span>`}</td>
+  <td><ul class="cell-list">${[...new Set(p.products.map((x) => x.format))].map((f) => `<li>${esc(FORMAT_LABEL[f])}</li>`).join("")}</ul></td>
+  <td>${yes(p.products.some((x) => x.dosing.includes("daily")))}</td>
+  <td>${yes(p.pe.offered)}</td>
+  <td>${p.ongoingCare.level === 2 ? yes(true, "Provider messaging") : "Consult included"}</td>
+  <td class="products">${p.products.map((x) => esc(x.name)).join(", ")}</td>
 </tr>`,
       )
       .join("\n");
@@ -66,21 +67,25 @@ export function pages(ctx) {
     <span class="sticker">Prices checked ${niceDate(checked)}</span>
     <h1>Compare ${list.length} services</h1>
     <p class="lead">Prices, formats and the one thing most comparison sites skip: which products are FDA-approved generics and which are compounded.</p>
-    <div class="btns"><a class="btn btn-blue" href="/quiz/find-your-match">Rank them for me ${ARROW}</a><a class="btn btn-line" href="/how-we-rank">How we rank</a></div>
+    <div class="btns"><a class="btn btn-blue" href="/quiz/find-your-match#start">Rank them for me ${ARROW}</a><a class="btn btn-line" href="/how-we-rank">How we rank</a></div>
   </div>
 </section>
 <section class="section-tight">
   <div class="wrap">
     <h2>Side by side</h2>
-    <p class="sub">Listed alphabetically. For a ranking that fits you, take the <a href="/quiz/find-your-match">1-minute match quiz</a>. Prices are ranges from provider pages and published reviews; your final price depends on dose and plan, and is set by the provider.</p>
-    <div class="table-scroll" role="region" aria-label="Comparison table, scrolls sideways" tabindex="0">
-      <table>
-        <caption>All prices in US dollars. Last checked ${niceDate(checked)}.</caption>
-        <thead><tr><th scope="col">Service</th><th scope="col">ED products</th><th scope="col">Formats</th><th scope="col">FDA-approved generic?</th><th scope="col">Per dose</th><th scope="col">Per month</th><th scope="col">Daily option</th><th scope="col">Lasting longer</th><th scope="col">Ongoing care</th><th scope="col"><span class="vh">Link</span></th></tr></thead>
-        <tbody>
+    <p class="sub">Listed alphabetically. For a ranking that fits you, take the <a href="/quiz/find-your-match#start">1-minute match quiz</a>. Prices are ranges from provider pages and published reviews; your final price depends on dose and plan, and is set by the provider.</p>
+    <div class="table-block" data-table-block>
+      <div class="scroll-bar"><span class="note">All prices in US dollars, last checked ${niceDate(checked)}.</span><button type="button" class="scroll-cue" data-scroll-more aria-label="Scroll the table to see more columns"><span>More columns</span> ${ARROW}</button></div>
+      <div class="table-wrap">
+        <div class="table-scroll sticky-first" role="region" aria-label="Comparison table. Scroll sideways to see all 10 columns." tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Service</th><th scope="col"><span class="vh">Visit</span></th><th scope="col">Per dose</th><th scope="col">Per month</th><th scope="col">FDA-approved generic?</th><th scope="col">Formats</th><th scope="col">Daily option</th><th scope="col">Lasting longer</th><th scope="col">Ongoing care</th><th scope="col">ED products</th></tr></thead>
+            <tbody>
 ${rows}
-        </tbody>
-      </table>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
     <p class="disclose">Sponsored: we may earn a commission if you sign up through these links. It never changes how we describe or rank a service. See our <a href="/affiliate-disclosure">affiliate disclosure</a>.</p>
   </div>
@@ -164,16 +169,21 @@ ${cards}
       <li><strong>Prices are ranges with a date.</strong> They come from provider pages and published reviews, last checked ${niceDate(checked)}. The provider sets your final price.</li>
     </ol>
     <h2>The match quiz points table</h2>
-    <p>For each service, every product gets points from your answers. The service’s score is its best-fitting product. Ties go to the lower price per dose, then alphabetical order. We show the top three. The same rules run in your browser when you take the <a href="/quiz/find-your-match">match quiz</a>.</p>
+    <p>For each service, every product gets points from your answers. The service’s score is its best-fitting product. Ties go to the lower price per dose, then alphabetical order. We show the top three. The same rules run in your browser when you take the <a href="/quiz/find-your-match#start">match quiz</a>.</p>
   </div>
   <div class="wrap narrow">
-    <div class="table-scroll" role="region" aria-label="Points table, scrolls sideways" tabindex="0">
+    <div class="table-block" data-table-block>
+    <div class="scroll-bar"><span class="note">Points per product.</span><button type="button" class="scroll-cue" data-scroll-more aria-label="Scroll the table to see more columns"><span>More columns</span> ${ARROW}</button></div>
+    <div class="table-wrap">
+    <div class="table-scroll" role="region" aria-label="Points table. Scroll sideways to see all columns." tabindex="0">
       <table style="min-width:560px">
         <thead><tr><th scope="col">Your answer</th><th scope="col">When</th><th scope="col">Points</th></tr></thead>
         <tbody>
 ${table}
         </tbody>
       </table>
+    </div>
+    </div>
     </div>
   </div>
   <div class="wrap narrow prose" style="margin-top:28px">

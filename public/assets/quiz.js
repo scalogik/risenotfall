@@ -37,6 +37,7 @@
     overlay = el("div", { class: "qz", role: "dialog", "aria-modal": "true", "aria-labelledby": "qz-q" });
     overlay.addEventListener("keydown", onKey);
     document.body.appendChild(overlay);
+    document.documentElement.classList.remove("qz-pending");
     document.documentElement.classList.add("qz-open");
     document.body.classList.add("qz-open");
     draw();
@@ -47,6 +48,7 @@
     overlay = null;
     document.documentElement.classList.remove("qz-open");
     document.body.classList.remove("qz-open");
+    if (location.hash === "#start") try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     if (opener && opener.focus) opener.focus();
   }
   function onKey(e) {
@@ -277,6 +279,8 @@
     var saved = RNF.store.get("rnf:match");
     if (saved) { try { state.answers = JSON.parse(saved); var r = match(state.answers); showMatches(r, state.answers, true); } catch (e) {} }
   }
-  // Deep link straight into the quiz: /quiz/x#start
-  if (location.hash === "#start") open();
+  // Every link to a quiz goes straight to its first question: /quiz/x#start from our own pages,
+  // and /quiz/x?s=tt from social bios (site.js records the tag, then tidies the URL).
+  if (location.hash === "#start" || RNF.fromSocialLink) open();
+  else document.documentElement.classList.remove("qz-pending");
 })();

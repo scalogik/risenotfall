@@ -1,7 +1,6 @@
-# PRE-LAUNCH: blocks all crawlers while the site is a prototype.
-# At launch, replace with:
-#   User-agent: *
-#   Allow: /
-#   Sitemap: https://risenotfall.com/sitemap.xml
 User-agent: *
-Disallow: /
+Allow: /
+# Tracked affiliate redirects and the API: not pages, and bot visits would count as fake clicks.
+Disallow: /go/
+Disallow: /api/
+Sitemap: https://risenotfall.com/sitemap.xml

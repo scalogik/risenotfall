@@ -75,14 +75,14 @@ SELECT quiz, event, SUM(n) AS n FROM funnel_counts
 WHERE day >= date('now','-7 day') GROUP BY quiz, event ORDER BY quiz, event;
 ```
 
-## Before launch
+## Launch checklist
 
 - [ ] Run `migrations/0001_counts.sql` in the D1 console (until then, clicks redirect fine but aren't counted).
 - [ ] Paste each provider's tracking link into `src/affiliates.js` and set its `network`.
 - [ ] Have the privacy policy and terms reviewed by a lawyer.
-- [ ] Re-check every price in `providers.json` and update `checked`.
+- [ ] Re-check every price in `providers.json` regularly and update `checked`.
 - [ ] Add a Cloudflare redirect rule from `www.risenotfall.com` to `risenotfall.com`.
-- [ ] Follow "Pre-launch mode" in `CLAUDE.md` to switch indexing on, then submit the sitemap in Google Search Console.
+- [x] Indexing switched on (2026-12-14). Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 
 ## Disclaimer
 

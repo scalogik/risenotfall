@@ -18,6 +18,9 @@ const API_HEADERS = {
 const CHANNELS = ["tt", "ig", "fb", "rd", "qa", "yt"];
 const EVENTS = ["quiz_start", "quiz_complete", "result_view"];
 const SLUG = /^[a-z0-9-]{1,40}$/;
+// Crawlers and link previewers still get redirected, but aren't counted. The user agent is only read, never stored.
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|headless|lighthouse/i;
+const isBot = (request) => BOT.test(request.headers.get("User-Agent") || "");
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: API_HEADERS });
@@ -52,7 +55,7 @@ async function go(request, env, ctx, url) {
     target = NETWORKS[aff.network](aff.link, { ...t, result: code, clickId: clickId() });
   }
 
-  if (env.DB) {
+  if (env.DB && !isBot(request)) {
     ctx.waitUntil(
       env.DB.prepare(
         `INSERT INTO click_counts (day, provider, channel, quiz, result, placement, clicks)
@@ -86,6 +89,7 @@ const routes = {
     let d;
     try { d = JSON.parse(raw); } catch { return json({ error: "bad_request" }, 400); }
     if (!d || !EVENTS.includes(d.e)) return json({ error: "bad_request" }, 400);
+    if (isBot(request)) return new Response(null, { status: 204, headers: API_HEADERS });
     ctx.waitUntil(
       env.DB.prepare(
         `INSERT INTO funnel_counts (day, event, quiz, result, channel, n)

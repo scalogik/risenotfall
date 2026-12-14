@@ -1,0 +1,147 @@
+{
+  "id": "find-your-match",
+  "title": "Which service fits me?",
+  "type": "match",
+  "questions": [
+    {
+      "id": "dosing",
+      "text": "As needed, or daily?",
+      "hint": "As needed means a dose before sex. Daily means a small dose every day, so timing stops mattering.",
+      "options": [
+        {
+          "id": "as-needed",
+          "label": "As needed, before sex"
+        },
+        {
+          "id": "daily",
+          "label": "Daily, so I’m always ready"
+        },
+        {
+          "id": "any",
+          "label": "Not sure yet"
+        }
+      ]
+    },
+    {
+      "id": "format",
+      "text": "What format do you prefer?",
+      "layout": "tiles",
+      "options": [
+        {
+          "id": "tablet",
+          "label": "Tablet you swallow"
+        },
+        {
+          "id": "chewable",
+          "label": "Chewable"
+        },
+        {
+          "id": "sublingual",
+          "label": "Dissolves under the tongue"
+        },
+        {
+          "id": "any",
+          "label": "No preference"
+        }
+      ]
+    },
+    {
+      "id": "fda",
+      "text": "FDA-approved generic only?",
+      "hint": "FDA-approved generics meet the same standards as the brand-name drug. Compounded products are mixed by a pharmacy and aren’t FDA-approved, which is how multi-ingredient blends exist.",
+      "options": [
+        {
+          "id": "fda",
+          "label": "FDA-approved generic only"
+        },
+        {
+          "id": "open",
+          "label": "Open to compounded blends"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "text": "Budget per month?",
+      "layout": "tiles",
+      "options": [
+        {
+          "id": "under-40",
+          "label": "Under $40"
+        },
+        {
+          "id": "40-100",
+          "label": "$40–$100"
+        },
+        {
+          "id": "over-100",
+          "label": "$100+"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "id": "priority",
+      "text": "What matters most?",
+      "layout": "tiles",
+      "options": [
+        {
+          "id": "price",
+          "label": "Lowest price"
+        },
+        {
+          "id": "speed",
+          "label": "Fastest onset"
+        },
+        {
+          "id": "care",
+          "label": "Ongoing doctor chat"
+        },
+        {
+          "id": "strength",
+          "label": "Strongest option"
+        }
+      ]
+    },
+    {
+      "id": "pe",
+      "text": "Also want help lasting longer?",
+      "layout": "tiles",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes"
+        },
+        {
+          "id": "no",
+          "label": "No"
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "dosing": 3,
+    "format": 3,
+    "fdaMatch": 4,
+    "fdaMiss": -6,
+    "fdaUnsure": 1,
+    "budgetFit": 2,
+    "budgetMiss": -3,
+    "price": 3,
+    "priceMid": 1,
+    "cheapDose": 3,
+    "midDose": 8,
+    "speed": 3,
+    "care": 3,
+    "careSome": 1,
+    "strength": 3,
+    "pe": 3
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
+  "checked": "2026-12-14",
+  "providers": [
+    {
+      "id": "bluechew",
+      "name": "BlueChew",
+      "site": "https://bluechew.com/",
+      "summary": "Chewable tablets you take when you need them. The cheapest, simplest first step.",
+      "bestFor": "First-timers, as-needed use, and men whose issue is mostly nerves or situational.",
+      "monthly": { "low": 20, "high": 135, "note": "Plans by tablet count; combination chews cost more." },
+      "perDose": { "low": 2, "high": 18, "note": "About $2–$5 per chew for SIL/TAD/DailyTAD; GOLD combo about $7–$18." },
+      "fdaGeneric": false,
+      "ongoingCare": { "level": 1, "note": "Online consult included; BlueChew advertises 24/7 support." },
+      "pe": { "offered": false, "note": "" },
+      "fastOnset": null,
+      "pros": ["Lowest entry price", "Chewable, no water needed", "Simple monthly plans you can pause"],
+      "cons": ["All products are compounded, not FDA-approved", "No standard swallowed generic tablets"],
+      "products": [
+        { "id": "bc-sil", "name": "BlueChew SIL", "actives": ["sildenafil"], "format": "chewable", "dosing": ["as-needed"], "fda": "compounded", "multi": false, "perDose": { "low": 3, "high": 5 } },
+        { "id": "bc-tad", "name": "BlueChew TAD", "actives": ["tadalafil"], "format": "chewable", "dosing": ["as-needed"], "fda": "compounded", "multi": false, "perDose": { "low": 3, "high": 6 } },
+        { "id": "bc-dailytad", "name": "BlueChew DailyTAD", "actives": ["tadalafil"], "format": "chewable", "dosing": ["daily"], "fda": "compounded", "multi": false, "perDose": { "low": 2, "high": 3 } },
+        { "id": "bc-gold", "name": "BlueChew GOLD", "actives": ["sildenafil", "tadalafil", "oxytocin", "apomorphine"], "format": "sublingual", "dosing": ["as-needed"], "fda": "compounded", "multi": true, "perDose": { "low": 7, "high": 18 } }
+      ],
+      "sources": [
+        { "title": "BlueChew: cost, what you need to know", "url": "https://bluechew.com/our-stories/bluechew-cost-what-you-need-to-know" },
+        { "title": "BlueChew: GOLD cost per dose", "url": "https://bluechew.com/our-stories/bluechew-gold-worth-price-cost" },
+        { "title": "FDA warning letter to BlueChew (Sep 2025)", "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dermacare-llc-dba-bluechew-716698-09092025" }
+      ]
+    },
+    {
+      "id": "hims",
+      "name": "Hims",
+      "site": "https://www.hims.com/",
+      "summary": "The widest range, including FDA-approved generic sildenafil and tadalafil, with ongoing provider messaging.",
+      "bestFor": "Men who want the standard, well-studied option, daily tadalafil, or ongoing check-ins with a provider.",
+      "monthly": { "low": 16, "high": 82, "note": "From about $16 for four sildenafil doses; daily tadalafil about $79–$82 a month." },
+      "perDose": { "low": 3, "high": 10, "note": "Generic sildenafil from about $4 a dose; daily tadalafil under $3 a day; Hard Mints about $8." },
+      "fdaGeneric": true,
+      "ongoingCare": { "level": 2, "note": "Messaging with a provider included, managed in the Hims app." },
+      "pe": { "offered": true, "note": "Offers premature ejaculation options, including sertraline prescribed off-label and a compounded ED + PE combination." },
+      "fastOnset": null,
+      "pros": ["FDA-approved generic tablets available", "Daily tadalafil option", "Ongoing provider messaging"],
+      "cons": ["Hard Mints and combination products are compounded", "Branded Viagra and Cialis are expensive"],
+      "products": [
+        { "id": "hims-sil", "name": "Generic sildenafil", "actives": ["sildenafil"], "format": "tablet", "dosing": ["as-needed"], "fda": "fda-generic", "multi": false, "perDose": { "low": 4, "high": 10 } },
+        { "id": "hims-tad", "name": "Generic tadalafil", "actives": ["tadalafil"], "format": "tablet", "dosing": ["as-needed", "daily"], "fda": "fda-generic", "multi": false, "perDose": { "low": 3, "high": 9 } },
+        { "id": "hims-mints", "name": "Hard Mints", "actives": ["sildenafil", "tadalafil"], "format": "chewable", "dosing": ["as-needed"], "fda": "compounded", "multi": true, "perDose": { "low": 8, "high": 8 } }
+      ],
+      "sources": [
+        { "title": "Hims: sildenafil", "url": "https://www.hims.com/erectile-dysfunction/sildenafil" },
+        { "title": "Hims: Cialis and tadalafil prices", "url": "https://www.hims.com/blog/cialis-price" },
+        { "title": "Hims: sertraline for PE", "url": "https://hims.com/premature-ejaculation/sertraline-for-pe" }
+      ]
+    },
+    {
+      "id": "rugiet",
+      "name": "Rugiet",
+      "site": "https://www.rugiet.com/",
+      "summary": "A premium under-the-tongue blend built for speed, plus a combination aimed at ED and lasting longer.",
+      "bestFor": "Men chasing speed or strength who are willing to pay more, and men who also want help with timing.",
+      "monthly": { "low": 87, "high": 180, "note": "Third-party estimates for 6–12 doses a month; depends on strength and plan length." },
+      "perDose": { "low": 7, "high": 24, "note": "Ready from about $7.29 a dose on a 3-month plan; higher strengths cost more." },
+      "fdaGeneric": false,
+      "ongoingCare": { "level": 1, "note": "Online consult included." },
+      "pe": { "offered": true, "note": "Go Long combines tadalafil and paroxetine for ED plus lasting longer (compounded)." },
+      "fastOnset": "Rugiet says Ready can work in about 15 minutes.",
+      "pros": ["Fast onset claimed by the provider", "Long window from tadalafil", "ED + lasting-longer option"],
+      "cons": ["Compounded, not FDA-approved", "Apomorphine has far less evidence than sildenafil or tadalafil", "One of the pricier options per dose"],
+      "products": [
+        { "id": "rugiet-ready", "name": "Rugiet Ready", "actives": ["sildenafil", "tadalafil", "apomorphine"], "format": "sublingual", "dosing": ["as-needed"], "fda": "compounded", "multi": true, "fast": true, "perDose": { "low": 7, "high": 24 } },
+        { "id": "rugiet-boost", "name": "Rugiet Daily Boost", "actives": ["tadalafil", "DHEA"], "format": "sublingual", "dosing": ["daily"], "fda": "compounded", "multi": true, "perDose": null }
+      ],
+      "sources": [
+        { "title": "Ro: Rugiet review", "url": "https://ro.co/erectile-dysfunction/rugiet-review/" },
+        { "title": "Innerbody: Rugiet reviews", "url": "https://www.innerbody.com/rugiet-reviews" }
+      ]
+    },
+    {
+      "id": "braverx",
+      "name": "BraveRx",
+      "site": "https://braverx.com/",
+      "summary": "Multi-ingredient tablets that dissolve under the tongue, in as-needed and daily versions.",
+      "bestFor": "Men who feel standard pills weren't enough and want a stronger blend, at a premium price.",
+      "monthly": { "low": 79, "high": 179, "note": "Lowest advertised rate is on longer plans; Surge Max is about $119 for 6 tablets." },
+      "perDose": { "low": 4, "high": 20, "note": "Daily tablets from about $4 a dose; Surge Max about $13–$20 a dose." },
+      "fdaGeneric": false,
+      "ongoingCare": { "level": 1, "note": "Online consult included." },
+      "pe": { "offered": false, "note": "" },
+      "fastOnset": "BraveRx says Surge Max dissolves under the tongue to work faster than a swallowed pill.",
+      "pros": ["Dissolves under the tongue", "Daily and as-needed blends", "Prices shown before you start"],
+      "cons": ["Compounded, not FDA-approved", "Apomorphine has far less evidence than sildenafil or tadalafil", "Premium price per dose"],
+      "products": [
+        { "id": "brave-surgemax", "name": "BraveRx Surge Max", "actives": ["sildenafil", "tadalafil", "apomorphine"], "format": "sublingual", "dosing": ["as-needed"], "fda": "compounded", "multi": true, "fast": true, "perDose": { "low": 13, "high": 20 } },
+        { "id": "brave-daily", "name": "BraveRx Surge Daily", "actives": ["tadalafil", "apomorphine"], "format": "sublingual", "dosing": ["daily"], "fda": "compounded", "multi": true, "perDose": { "low": 4, "high": 6 } }
+      ],
+      "sources": [
+        { "title": "BraveRx", "url": "https://braverx.com/" },
+        { "title": "WeightLossRankings: BraveRx review", "url": "https://www.weightlossrankings.org/reviews/braverx" }
+      ]
+    },
+    {
+      "id": "medvi-quad",
+      "name": "MEDVi Quad",
+      "site": "https://quad.medvi.org/",
+      "summary": "A four-ingredient liquid you take under the tongue, sold as a monthly plan.",
+      "bestFor": "Men who want an all-in-one blend and like a flat monthly price.",
+      "monthly": { "low": 114, "high": 199, "note": "Brand-stated from about $114–$119 a month; larger packs cost more." },
+      "perDose": null,
+      "fdaGeneric": false,
+      "ongoingCare": { "level": 1, "note": "MEDVi describes 24/7 medical support." },
+      "pe": { "offered": false, "note": "" },
+      "fastOnset": null,
+      "pros": ["Four actives in one dose", "Flat monthly price", "Under-the-tongue liquid"],
+      "cons": ["Compounded, not FDA-approved", "Formula changed in 2026 (now sildenafil, tadalafil, PT-141 and L-citrulline), so check the current label", "Highest starting monthly price here"],
+      "products": [
+        { "id": "medvi-quad", "name": "MEDVi Quad", "actives": ["sildenafil", "tadalafil", "PT-141", "L-citrulline"], "format": "sublingual", "dosing": ["as-needed"], "fda": "compounded", "multi": true, "perDose": null }
+      ],
+      "sources": [
+        { "title": "AccessNewswire: MEDVi Quad formula update (Jul 2026)", "url": "https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/medvi-quad-formula-now-includes-pt-141-and-l-citrulline-with-sildenaf-1192931" },
+        { "title": "Top10: MEDVi Quad review", "url": "https://www.top10.com/erectile-dysfunction/reviews/medvi-quad" }
+      ]
+    }
+  ]
+}

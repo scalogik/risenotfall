@@ -1,0 +1,104 @@
+{
+  "id": "physical-or-mental",
+  "title": "Physical or mental?",
+  "type": "archetype",
+  "scores": ["mind", "body"],
+  "questions": [
+    {
+      "id": "age",
+      "text": "How old are you?",
+      "hint": "Erection problems get more common with age, but they aren’t a routine part of getting older.",
+      "options": [
+        { "id": "18-29", "label": "18–29" },
+        { "id": "30-39", "label": "30–39" },
+        { "id": "40-49", "label": "40–49", "score": { "body": 1 } },
+        { "id": "50-59", "label": "50–59", "score": { "body": 2 } },
+        { "id": "60+", "label": "60 or older", "score": { "body": 2 } }
+      ]
+    },
+    {
+      "id": "when",
+      "text": "When does it happen?",
+      "options": [
+        { "id": "partner-only", "label": "Only with a partner. Alone it’s fine.", "score": { "mind": 3 } },
+        { "id": "both", "label": "With a partner and on my own", "score": { "body": 2 } },
+        { "id": "every-time", "label": "Pretty much every time", "score": { "body": 3 } },
+        { "id": "rarely", "label": "Rarely. I’m mostly curious." }
+      ]
+    },
+    {
+      "id": "morning",
+      "text": "Still getting morning or night-time erections?",
+      "hint": "Erections during sleep happen on autopilot. If they still show up, blood flow is often working fine.",
+      "layout": "tiles",
+      "options": [
+        { "id": "most-days", "label": "Most days", "score": { "mind": 2 } },
+        { "id": "sometimes", "label": "Sometimes", "score": { "mind": 1 } },
+        { "id": "rarely", "label": "Rarely or never", "score": { "body": 2 } },
+        { "id": "not-noticed", "label": "Haven’t noticed" }
+      ]
+    },
+    {
+      "id": "start",
+      "text": "How did it start?",
+      "layout": "tiles",
+      "options": [
+        { "id": "sudden", "label": "Suddenly", "score": { "mind": 2 } },
+        { "id": "gradual", "label": "Gradually, over months or years", "score": { "body": 2 } },
+        { "id": "always", "label": "It’s always been like this", "score": { "mind": 1 } },
+        { "id": "unsure", "label": "Hard to say" }
+      ]
+    },
+    {
+      "id": "triggers",
+      "text": "What makes it worse?",
+      "multi": true,
+      "options": [
+        { "id": "new-partner", "label": "A new partner", "score": { "mind": 1 } },
+        { "id": "stress", "label": "Stress or pressure to perform", "score": { "mind": 1 } },
+        { "id": "alcohol", "label": "Alcohol" },
+        { "id": "porn", "label": "After a lot of porn", "score": { "mind": 1 } },
+        { "id": "tired", "label": "Being tired" },
+        { "id": "nothing", "label": "Nothing in particular, it just happens", "score": { "body": 1 }, "exclusive": true }
+      ]
+    },
+    {
+      "id": "health",
+      "text": "Do any of these apply to you?",
+      "multi": true,
+      "options": [
+        { "id": "bp", "label": "High blood pressure", "score": { "body": 1 } },
+        { "id": "diabetes", "label": "Diabetes", "score": { "body": 2 } },
+        { "id": "heart", "label": "Heart or circulation problems", "score": { "body": 2 } },
+        { "id": "smoke", "label": "I smoke or vape", "score": { "body": 1 } },
+        { "id": "weight", "label": "Carrying extra weight", "score": { "body": 1 } },
+        { "id": "none", "label": "None of these", "exclusive": true }
+      ]
+    },
+    {
+      "id": "meds",
+      "text": "Do you take any of these medicines?",
+      "hint": "Some common medicines list erection problems as a side effect.",
+      "multi": true,
+      "options": [
+        { "id": "antidepressants", "label": "Antidepressants", "score": { "body": 1 } },
+        { "id": "bp-meds", "label": "Blood pressure medicine", "score": { "body": 1 } },
+        { "id": "hair-loss", "label": "Hair-loss medicine", "score": { "body": 1 } },
+        { "id": "none", "label": "None of these", "exclusive": true },
+        { "id": "unsure", "label": "Not sure", "exclusive": true }
+      ]
+    }
+  ],
+  "rules": [
+    { "if": { "answer": "when", "in": ["rarely"] }, "then": "all-systems-go" },
+    { "if": { "lead": ["mind", "body"], "by": 3 }, "then": "overthinker" },
+    { "if": { "lead": ["body", "mind"], "by": 3 }, "then": "flow-check" },
+    { "then": "mixed-signals" }
+  ],
+  "results": {
+    "overthinker": { "name": "The Overthinker", "url": "/quiz/physical-or-mental/overthinker" },
+    "flow-check": { "name": "The Flow Check", "url": "/quiz/physical-or-mental/flow-check" },
+    "mixed-signals": { "name": "Mixed Signals", "url": "/quiz/physical-or-mental/mixed-signals" },
+    "all-systems-go": { "name": "All Systems Go", "url": "/quiz/physical-or-mental/all-systems-go" }
+  }
+}

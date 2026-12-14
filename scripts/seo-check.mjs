@@ -60,6 +60,14 @@ function resolves(path) {
   return false;
 }
 
+// Affiliate redirects (/go/<provider>) are handled by the Worker, not by a file in public/.
+// A /go/ link is valid when the provider exists in data/providers.json and the link is marked sponsored.
+const providersPath = join(PUB, "data/providers.json");
+const providerIds = existsSync(providersPath)
+  ? JSON.parse(readFileSync(providersPath, "utf8")).providers.map((p) => p.id)
+  : [];
+const decodeEntities = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
 const titles = new Map();
 const descs = new Map();
 const indexable = [];
@@ -101,8 +109,15 @@ for (const file of htmlFiles) {
 
   // links
   for (const a of tags(body, "a")) {
-    const href = a.href;
+    const href = a.href === undefined ? undefined : decodeEntities(a.href);
     if (href === undefined) continue;
+    const go = href.match(/^\/go\/([^/?#]+)/);
+    if (go) {
+      if (!providerIds.includes(go[1])) err(f, `affiliate link ${href}: provider "${go[1]}" is not in data/providers.json`);
+      if (!/\bsponsored\b/.test(a.rel || "") || !/\bnofollow\b/.test(a.rel || "")) err(f, `affiliate link ${href} needs rel="sponsored nofollow"`);
+      if (!/Sponsored/.test(text(body))) err(f, `has affiliate links but no visible "Sponsored" label`);
+      continue;
+    }
     if (href === "#" || href === "") warn(f, `link with empty href="${href}" (placeholder?)`);
     else if (href.startsWith("#")) {
       if (!ids.includes(href.slice(1)) && href !== "#top") err(f, `anchor ${href} has no matching id`);

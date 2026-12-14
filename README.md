@@ -14,7 +14,9 @@ Static pages with a small Worker, no framework, no npm dependencies. Deployed on
 | `site/` | Page sources. `layout.mjs` (shared head, header, footer), `pages/*.mjs` (one file per page group), `quizzes/*.json` (quiz questions and scoring). |
 | `scripts/build-pages.mjs` | Writes the HTML pages and `sitemap.xml` into `public/` from `site/` and `providers.json`. |
 | `scripts/seo-check.mjs` | SEO gate. |
-| `src/worker.js` | Runs only for `/api/*` and `/go/*`: tracked affiliate redirects, anonymous counts, health check. |
+| `src/worker.js` | Runs only for `/api/*` and `/go/*`: tracked affiliate redirects, anonymous counts, newsletter endpoints, health check. Its minute cron sends newsletter email. |
+| `src/newsletter/` | Newsletter: settings, issues, email templates, Amazon SES signing, SNS verification. |
+| `aws/` | CloudFormation template for the newsletter's AWS side. |
 | `src/affiliates.js` | Affiliate base links per provider, network sub-ID format, result codes. |
 | `migrations/` | Numbered SQL files for the D1 database `risenotfall-db`. |
 | `docs/` | `plan.md` (approved build plan), `research.md`. `BRIEF.md` has the goals. |
@@ -42,7 +44,7 @@ Answers stay in the browser (sessionStorage). Only anonymous counts are sent.
 
 ## Tracking
 
-1. Social links carry a channel tag: `?s=tt` (tt, ig, fb, rd, qa, yt). It's kept for the visit in sessionStorage and added to every `/go/` link.
+1. Social links carry a channel tag: `?s=tt` (tt, ig, fb, rd, qa, yt; `em` is added automatically to links in our emails). It's kept for the visit in sessionStorage and added to every `/go/` link.
 2. Affiliate buttons link to `/go/<provider>?q=<quiz>&r=<result>&p=<placement>`.
 3. The Worker counts the click in D1 and redirects to the provider's tracking link from `src/affiliates.js`, adding `sub1`–`sub5` (Katalys and Everflow use the same names):
 
@@ -77,15 +79,19 @@ WHERE day >= date('now','-7 day') GROUP BY quiz, event ORDER BY quiz, event;
 
 ## Newsletter
 
-- Signup forms come from `site/newsletter.mjs` and post to `POST /api/subscribe` (works without JavaScript too).
-- Each signup stores: email, segment, page, the exact consent wording and time, and a random token. Status stays `pending` until the confirmation email (double opt-in) is sent and clicked. No IP addresses or user agents.
-- `GET /api/unsubscribe?t=<token>` deletes the subscriber completely.
-- Sending is not built yet: it will go through Amazon SES once the AWS account exists. Until then, signups wait as `pending`.
-- Needs `migrations/0002_subscribers.sql` run in the D1 console.
+Double opt-in newsletter sent through **Amazon SES**. Full guide, including how to switch it on: [`docs/newsletter.md`](docs/newsletter.md).
+
+- Signup forms come from `site/newsletter.mjs` and post to `POST /api/subscribe` (works without JavaScript too). Each signup stores email, segment, page, the exact consent wording and time, and a random token. No IP addresses or user agents.
+- A confirmation email goes out straight away; `/api/confirm` (a button, not an automatic confirm) moves the row to `confirmed`. Unconfirmed rows are deleted 7 days after their confirmation email.
+- Issues are written in `src/newsletter/issues.js` (`draft` → `test` → `send`) and sent by the Worker's minute cron, 20 a minute, only to confirmed subscribers in the issue's segments.
+- `GET /api/unsubscribe?t=<token>` shows a button; `POST` (also the one-click target for mail apps) deletes the subscriber. Bounces and spam complaints arrive from SES via SNS at `POST /api/ses-events` and delete the address.
+- AWS resources: `aws/newsletter-stack.yaml` (CloudFormation). Worker secrets: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ACCOUNT_ID`, `NEWSLETTER_TEST_TO`.
+- Needs `migrations/0002_subscribers.sql` and `migrations/0003_newsletter_sending.sql` run in the D1 console.
+- `node scripts/newsletter-check.mjs` checks every issue (part of the deploy gate); `--preview <id>` writes the email to `.newsletter-preview/`.
 
 ```sql
--- How many people are waiting, by list and page
-SELECT segment, source, COUNT(*) AS n FROM subscribers GROUP BY segment, source ORDER BY n DESC;
+-- Subscribers by list and status
+SELECT segment, status, COUNT(*) AS n FROM subscribers GROUP BY segment, status ORDER BY n DESC;
 ```
 
 ## Head-to-head pages
@@ -95,6 +101,7 @@ SELECT segment, source, COUNT(*) AS n FROM subscribers GROUP BY segment, source 
 ## Launch checklist
 
 - [ ] Run `migrations/0001_counts.sql` in the D1 console (until then, clicks redirect fine but aren't counted).
+- [ ] Newsletter: follow "Switching it on" in `docs/newsletter.md` (migrations, AWS stack, DNS, secrets, production access, postal address).
 - [ ] Paste each provider's tracking link into `src/affiliates.js` and set its `network`.
 - [ ] Have the privacy policy and terms reviewed by a lawyer.
 - [ ] Re-check every price in `providers.json` regularly and update `checked`.

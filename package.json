@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node scripts/seo-check.mjs"
+    "check": "node scripts/seo-check.mjs && node scripts/newsletter-check.mjs"
   }
 }

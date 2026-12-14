@@ -22,6 +22,13 @@ risenotfall.com is a judgment-free erectile dysfunction (ED) site that earns thr
 - `GET /api/health` checks the database connection.
 - Test locally before pushing Worker changes: `npx wrangler dev` (uses a local copy of the database, never production data).
 
+### Newsletter (Amazon SES)
+- Everything is in `src/newsletter/` and documented in `docs/newsletter.md`. The Worker's `scheduled` handler (cron every minute) sends confirmation emails and due issues.
+- Issues go `draft` → `test` → `send` in `src/newsletter/issues.js`, in **separate deploys**: the list only gets an issue whose test already reached the owner. Never set an issue to `send` without the owner's go-ahead in chat. Never reuse an issue id.
+- Emails link only to our own pages, never to `/go/` offers or other sites (`scripts/newsletter-check.mjs` enforces this in the deploy gate). No open or click tracking.
+- Never log email addresses or SES error messages (they can contain addresses); log error types only. A failed send must never delete a subscriber.
+- Secrets live only in the Cloudflare dashboard (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ACCOUNT_ID`, `NEWSLETTER_TEST_TO`), never in the repo or `wrangler.jsonc` `vars` (a deploy would overwrite dashboard values).
+
 ### Privacy rules for stored data (health data, GDPR)
 - Collect the minimum. Anonymous handles by default. Never store IP addresses or user agents, and never store names, emails or anything identifying unless the feature truly needs it and the user gave explicit, recorded consent.
 - Every stored item must be deletable on request, and the privacy policy must describe what is stored and why before a feature that stores data goes live.

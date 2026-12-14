@@ -3,9 +3,12 @@
 //
 // Privacy rules for anything stored (see CLAUDE.md): never store IP addresses,
 // user agents, real names or emails unless a feature truly needs them and the
-// user has consented. This file only stores anonymous daily counts.
+// user has consented. Counts are anonymous; newsletter emails are stored only with
+// recorded consent (see src/newsletter/).
 
 import { AFFILIATES, QUIZZES, RESULT_CODES, NETWORKS } from "./affiliates.js";
+import { afterSignup, confirmGet, confirmPost, runNewsletter, sesEvents, unsubscribeGet, unsubscribePost } from "./newsletter/index.js";
+import { SEGMENTS } from "./newsletter/config.js";
 
 const API_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -15,7 +18,7 @@ const API_HEADERS = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
 
-const CHANNELS = ["tt", "ig", "fb", "rd", "qa", "yt"];
+const CHANNELS = ["tt", "ig", "fb", "rd", "qa", "yt", "em"]; // em = links in our newsletter
 const EVENTS = ["quiz_start", "quiz_complete", "result_view", "subscribe"];
 const SLUG = /^[a-z0-9-]{1,40}$/;
 // Crawlers and link previewers still get redirected, but aren't counted. The user agent is only read, never stored.
@@ -73,7 +76,6 @@ async function go(request, env, ctx, url) {
 // ---------- newsletter ----------
 // Must match CONSENT in site/newsletter.mjs: this exact wording is recorded with each signup.
 const CONSENT_TEXT = "Email me the Rise Not Fall newsletter. I can unsubscribe any time.";
-const SEGMENTS = ["general", "performance", "confidence", "straight-talk"];
 const EMAIL = /^[^\s@<>()",;:]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,24}$/;
 
 function token() {
@@ -88,11 +90,6 @@ async function readForm(request) {
   if (type.includes("application/json")) { try { return JSON.parse(raw); } catch { return null; } }
   return Object.fromEntries(new URLSearchParams(raw));
 }
-
-const page = (title, text) =>
-  new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} | Rise Not Fall</title><link rel="stylesheet" href="/assets/site.css"></head><body><main class="hero"><div class="wrap narrow"><h1>${title}</h1><p class="lead">${text}</p><p><a class="btn btn-blue" href="/">Back to Rise Not Fall</a></p></div></main></body></html>`, {
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer" },
-  });
 
 const routes = {
   // Confirms the Worker can reach the database. Returns no stored data.
@@ -130,7 +127,7 @@ const routes = {
 
 // POST /api/subscribe: newsletter signup (JSON from site.js, or a plain form post without JavaScript).
 // Stores email, segment, page, consent wording and time, and a random token. Nothing else.
-routes["POST /api/subscribe"] = async (request, env) => {
+routes["POST /api/subscribe"] = async (request, env, ctx) => {
   const d = await readForm(request);
   const isForm = !(request.headers.get("Content-Type") || "").includes("application/json");
   const source = d && /^\/[a-z0-9/-]{0,80}$/.test(d.source || "") ? d.source : "/";
@@ -154,21 +151,18 @@ routes["POST /api/subscribe"] = async (request, env) => {
     console.error("subscribe failed", e.message);
     return isForm ? reply(false) : json({ ok: false, error: "unavailable" }, 503);
   }
+  // Confirmation email in the background: same reply and timing whether or not the address was already listed.
+  ctx.waitUntil(afterSignup(env, email));
   return reply(true);
 };
 
-// GET /api/unsubscribe?t=<token>: deletes the subscriber entirely.
-routes["GET /api/unsubscribe"] = async (request, env, ctx, url) => {
-  const t = url.searchParams.get("t") || "";
-  if (!/^[0-9a-f]{48}$/.test(t)) return page("Link not recognized", "This unsubscribe link isn’t valid. Email contact@risenotfall.com and we’ll remove you by hand.");
-  try {
-    await env.DB.prepare("DELETE FROM subscribers WHERE token = ?1").bind(t).run();
-  } catch (e) {
-    console.error("unsubscribe failed", e.message);
-    return page("Something went wrong", "We couldn’t process that just now. Try again, or email contact@risenotfall.com and we’ll remove you by hand.");
-  }
-  return page("You’re unsubscribed", "Your email address has been deleted from our list. You won’t hear from us again.");
-};
+// Double opt-in, unsubscribe (GET shows a button; POST deletes, which is also the one-click target),
+// and bounce/complaint notifications from Amazon SES. See src/newsletter/index.js.
+routes["GET /api/confirm"] = confirmGet;
+routes["POST /api/confirm"] = confirmPost;
+routes["GET /api/unsubscribe"] = unsubscribeGet;
+routes["POST /api/unsubscribe"] = unsubscribePost;
+routes["POST /api/ses-events"] = sesEvents;
 
 export default {
   async fetch(request, env, ctx) {
@@ -178,5 +172,15 @@ export default {
     if (handler) return handler(request, env, ctx, url);
     if (url.pathname.startsWith("/api/")) return json({ error: "not_found" }, 404);
     return env.ASSETS.fetch(request);
+  },
+
+  // Every minute (wrangler.jsonc "triggers"): sends due confirmation emails and newsletter issues,
+  // and deletes unconfirmed signups that have expired.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(
+      runNewsletter(env)
+        .then((r) => { if (r.confirmations || Object.keys(r.issues || {}).length || r.stopped || r.confirmationsPaused) console.log("newsletter", JSON.stringify(r)); })
+        .catch((e) => console.error("newsletter run failed", e.message)),
+    );
   },
 };

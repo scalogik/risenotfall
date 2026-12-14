@@ -207,7 +207,7 @@ Launch partners: BlueChew, Hims, Rugiet, BraveRx, MEDVi Quad. Others (Ro, Rex MD
 1. Quiz 2 "Performance profile" with share cards.
 2. Quiz 3 "Beat the nerves".
 3. Provider pages and the 6 guides.
-4. Email capture + D1 list + SES sending (once AWS is set up).
+4. Email capture + D1 list + SES sending (once AWS is set up). **Built 2026-12-14**: see `docs/newsletter.md`; waiting on the owner's AWS setup.
 
 **Phase 3: grow**
 - Funnel dashboard.
@@ -224,5 +224,5 @@ Launch partners: BlueChew, Hims, Rugiet, BraveRx, MEDVi Quad. Others (Ro, Rex MD
 1. Base affiliate tracking links per provider (Katalys / Everflow).
 2. Business name and contact email for legal pages.
 3. Social handles.
-4. ~~Amazon SES~~ **Approved.** Owner sets up the AWS account when we reach email (Phase 2).
+4. ~~Amazon SES~~ **Approved.** Sending is built; owner sets up AWS following `docs/newsletter.md`, and provides a **postal address** for the newsletter footer (required by CAN-SPAM).
 5. Confirm launch partners: BlueChew, Hims, Rugiet, BraveRx, MEDVi Quad. Add others?

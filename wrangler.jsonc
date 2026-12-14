@@ -6,9 +6,10 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   // Gates that run before every deploy. If either fails, nothing is deployed:
-  // generated pages must match their sources (site/, public/data/providers.json), then the SEO check.
+  // generated pages must match their sources (site/, public/data/providers.json), then the SEO check,
+  // then the newsletter check (src/newsletter/issues.js).
   "build": {
-    "command": "node scripts/build-pages.mjs --check && node scripts/seo-check.mjs"
+    "command": "node scripts/build-pages.mjs --check && node scripts/seo-check.mjs && node scripts/newsletter-check.mjs"
   },
   "assets": {
     "directory": "./public",
@@ -25,6 +26,10 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Newsletter sender (src/newsletter/): confirmation emails, due issues, expiry of unconfirmed signups.
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
   "observability": {
     "enabled": true
   }

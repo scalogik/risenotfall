@@ -2,16 +2,18 @@
 
 Source for [risenotfall.com](https://risenotfall.com/): private, judgment-free information, tools and anonymous community support for erectile dysfunction.
 
-Static site, no build step, no dependencies. Deployed on Cloudflare Workers (static assets): every push to `main` goes live in about a minute.
+Static pages with a small API, no build step, no dependencies. Deployed on Cloudflare Workers: every push to `main` goes live in about a minute.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
 | `public/` | Everything that gets served: pages, `404.html`, `robots.txt`, `sitemap.xml`, icons, share image, self-hosted fonts, `_headers`. |
+| `src/worker.js` | API for `/api/*` routes. Every other URL is served straight from `public/`. |
+| `migrations/` | Numbered SQL files for the D1 database `risenotfall-db`. |
 | `scripts/seo-check.mjs` | SEO gate. Cloudflare runs it before every deploy and aborts the deploy if it fails. |
 | `seo.config.json` | Site URL and the `prelaunch` switch (noindex everything until launch). |
-| `wrangler.jsonc` | Cloudflare config: Worker name, assets folder, 404 handling, pre-deploy check. |
+| `wrangler.jsonc` | Cloudflare config: Worker name, assets folder, API routing, database binding, 404 handling, pre-deploy check. |
 | `CLAUDE.md` | The full working rules and SEO standard for this repo. |
 
 ## Working on it

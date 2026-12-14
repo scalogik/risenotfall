@@ -4,12 +4,27 @@ risenotfall.com is a private, judgment-free erectile dysfunction (ED) informatio
 
 ## How it deploys
 
-- Static site in `public/`. No framework, no build step, no npm dependencies.
-- Hosted on **Cloudflare Workers (static assets)**, Worker name `risenotfall`, configured in `wrangler.jsonc`.
+- Pages are static files in `public/`. No framework, no build step, no npm dependencies.
+- Hosted on **Cloudflare Workers** (static assets plus a small Worker script), Worker name `risenotfall`, configured in `wrangler.jsonc`.
 - **Every push to `main` deploys to production** at https://risenotfall.com within about a minute.
 - Before deploying, Cloudflare runs `node scripts/seo-check.mjs` (`build.command` in `wrangler.jsonc`). **If the check fails, the deploy is aborted** and the live site stays as it was.
-- Only files inside `public/` are served. Anything else in the repo (this file, scripts, README) is never public.
-- `public/_headers` sets security and caching headers. `not_found_handling: "404-page"` serves `public/404.html` with a real 404 status.
+- Only files inside `public/` are served as pages. Anything else in the repo (this file, scripts, `src/`, README) is never public.
+- `public/_headers` sets security and caching headers for pages. `not_found_handling: "404-page"` serves `public/404.html` with a real 404 status.
+
+## API and database
+
+- `src/worker.js` handles **only `/api/*`** (`run_worker_first` in `wrangler.jsonc`). Every other URL is served straight from `public/` and never runs the Worker, so pages stay fast.
+- Database: **Cloudflare D1** `risenotfall-db`, bound as `env.DB`. Always use prepared statements with `.bind()`; never build SQL from strings.
+- Schema changes go in numbered files in `migrations/` (`0001_name.sql`, `0002_name.sql`, ...). Never edit a migration that has been applied; add a new one. Tell the owner the exact SQL to run in the D1 **Console** (dashboard: Storage & databases → D1 → risenotfall-db → Console) until migrations are applied automatically.
+- API responses send `X-Robots-Tag: noindex` and `Cache-Control: no-store`. API URLs never go in the sitemap.
+- `GET /api/health` checks the database connection.
+- Test locally before pushing Worker changes: `npx wrangler dev` (uses a local copy of the database, never production data).
+
+### Privacy rules for stored data (health data, GDPR)
+- Collect the minimum. Anonymous handles by default. Never store IP addresses or user agents, and never store names, emails or anything identifying unless the feature truly needs it and the user gave explicit, recorded consent.
+- Every stored item must be deletable on request, and the privacy policy must describe what is stored and why before a feature that stores data goes live.
+- Never log request bodies. Never send stored data to third parties.
+- Changes that start storing a new kind of personal data go on a branch and need the owner's approval.
 
 ## Mandatory workflow for every change
 

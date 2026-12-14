@@ -1,7 +1,9 @@
-// Cloudflare Workers config for risenotfall.com (static site, no Worker script).
+// Cloudflare Workers config for risenotfall.com.
+// Static pages are served straight from ./public. Only /api/* runs the Worker script.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "risenotfall",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   // The SEO gate runs before every deploy. If it fails, nothing is deployed.
   "build": {
@@ -9,7 +11,20 @@
   },
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "risenotfall-db",
+      "database_id": "f9682fe8-786c-4809-88ad-6e3ef3aecdd8",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
   }
 }

@@ -48,7 +48,9 @@ export const orgNode = () => ({
   "@type": "Organization",
   "@id": `${SITE}/#org`,
   name: BRAND,
+  legalName: "Scalogik LLC",
   url: `${SITE}/`,
+  email: "contact@risenotfall.com",
   logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png`, width: 512, height: 512 },
 });
 export const siteNode = () => ({

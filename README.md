@@ -76,7 +76,7 @@ WHERE day >= date('now','-7 day') GROUP BY quiz, event ORDER BY quiz, event;
 
 - [ ] Run `migrations/0001_counts.sql` in the D1 console (until then, clicks redirect fine but aren't counted).
 - [ ] Paste each provider's tracking link into `src/affiliates.js` and set its `network`.
-- [ ] Replace the placeholders on `/about`, `/contact`, `/privacy`, `/terms` (business name, contact email, governing state). Search for `class="todo"`.
+- [ ] Add the governing state to `/terms` (search `site/pages/legal.mjs` for `class="todo"`). Business name (Scalogik LLC) and contact@risenotfall.com are in.
 - [ ] Have the privacy policy and terms reviewed by a lawyer.
 - [ ] Re-check every price in `providers.json` and update `checked`.
 - [ ] Add a Cloudflare redirect rule from `www.risenotfall.com` to `risenotfall.com`.

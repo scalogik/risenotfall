@@ -40,6 +40,35 @@ Mainly social, not search: TikTok, Instagram, Facebook, Reddit, Quora, YouTube. 
 - Site stays closed to search engines until the owner says otherwise.
 - Privacy-first handling of anything users tell us.
 
-## Open questions for the owner
+## Owner decisions (2026-12-14)
 
-See the chat of 2026-12-14; answers to be recorded here.
+### Market and partners
+- **US only.** All content, prices, providers and legal pages are US-focused.
+- Affiliate partners: **BlueChew, Rugiet, Hims, BraveRx**, plus any other US telehealth brand selling ED treatment that has an affiliate program.
+- Paid **per sale**. Programs allow all traffic sources.
+- **Tracking is critical:** every provider gets a **separate tracking link per quiz** (and per placement), so every click and sale can be attributed to channel, quiz and placement.
+
+### Brand and audiences
+- Everything lives under **Rise Not Fall**, both audiences included.
+- No age gate on quizzes: providers verify identity and age at sign-up.
+- Safety: use the **standard disclaimers** providers and the industry use. Providers require a medical consultation before prescribing, so don't overdo warnings.
+
+### Newsletter and data
+- **Separate newsletters/segments by quiz or content type** (our call how to split).
+- Email tool not chosen yet: considering **Resend** or **Mailchimp**.
+- The email ask comes **near the end of the quiz** and must never reduce affiliate click-through.
+- **Assume ad pixels (Meta, TikTok) will be used.**
+
+### Credibility and content
+- **No medical reviewer** for now, so no "doctor-reviewed" or "medically reviewed" claims anywhere.
+- Owner does not need social scripts from us for now.
+- **Forum: v2**, not at launch.
+
+### Design
+- **Start fresh.** The current page was only a connection test.
+- Designs must be **modern, high-end and trustworthy**.
+- Quizzes must be **dynamic and interactive**.
+- Everything **mobile-first**, and all content **easy to crawl** (real HTML content, not hidden behind JavaScript).
+
+### Robots
+- The owner will say when to remove the robots lock. Until then it stays.

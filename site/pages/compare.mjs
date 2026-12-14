@@ -1,5 +1,6 @@
 // /compare (all providers side by side) and /how-we-rank (published method).
 import { esc, ARROW, pageNode, crumbsNode, sourcesList, niceDate, range, money, FORMAT_LABEL, fdaBadge } from "../layout.mjs";
+import { VS } from "./vs.mjs";
 
 const yesNo = (b) => (b ? "Yes" : "No");
 
@@ -105,7 +106,9 @@ ${rows}
 <section class="section-tight">
   <div class="wrap">
     <h2>Head to head</h2>
-    <a class="row-link" href="/compare/rugiet-vs-bluechew-vs-hims"><span><span class="t">Rugiet vs BlueChew vs Hims</span><span class="d">Price per dose, speed, format and FDA status, with a pick for every type of buyer.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
+    <div class="grid grid-2">
+${VS.map((x) => `      <a class="row-link" href="/compare/${x.slug}"><span><span class="t">${esc(x.h1)}</span><span class="d">${esc(x.card || "Price per dose, speed, format and FDA status, with a pick for every type of buyer.")}</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>`).join("\n")}
+    </div>
   </div>
 </section>
 <section class="section">

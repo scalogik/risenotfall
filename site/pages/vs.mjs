@@ -1,97 +1,21 @@
-// Head-to-head comparison pages ("X vs Y vs Z"). One entry in VS = one page at /compare/<slug>.
+// Head-to-head comparison pages ("X vs Y" or "X vs Y vs Z"), served at /compare/<slug>.
 // Facts and prices come from public/data/providers.json, so they stay in step with /compare.
 import { esc, ARROW, crumbsNode, sourcesList, niceDate, range, SITE, FORMAT_LABEL, fdaBadge } from "../layout.mjs";
 import { newsletterForm } from "../newsletter.mjs";
+import { readdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const VS = [
-  {
-    slug: "rugiet-vs-bluechew-vs-hims",
-    providers: ["hims", "bluechew", "rugiet"],
-    updated: "2026-12-14",
-    title: "Rugiet vs BlueChew vs Hims (2026 comparison) | Rise Not Fall",
-    h1: "Rugiet vs BlueChew vs Hims",
-    description: "Rugiet, BlueChew and Hims compared on price per dose, speed, format and FDA status, with a clear pick for every type of buyer. Prices checked this month.",
-    lead: "Three of the biggest names in online ED treatment, and they’re more different than their ads suggest. Here’s the short answer, then everything behind it.",
-    short: [
-      ["hims", "if you want FDA-approved generic tablets, a daily option or ongoing chats with a provider."],
-      ["bluechew", "if you want the cheapest, simplest chewable and don’t mind that it’s compounded."],
-      ["rugiet", "if you want a premium under-the-tongue blend built for speed, and you’ll pay more for it."],
-    ],
-    verdicts: {
-      hims: { tag: "Best for proven, standard treatment", tone: "blue", product: "hims-tad" },
-      bluechew: { tag: "Best for lowest price", tone: "lime", product: "bc-sil" },
-      rugiet: { tag: "Best for speed (provider’s claim)", tone: "ink", product: "rugiet-ready" },
-    },
-    rows: [
-      ["What they sell", { hims: "Generic sildenafil and tadalafil, Hard Mints, lasting-longer options", bluechew: "Chewable sildenafil, tadalafil, vardenafil, DailyTAD and GOLD combos", rugiet: "Ready (3-in-1 blend), Go Long, Daily Boost" }],
-      ["Format", "formats"],
-      ["FDA-approved generic?", "fda"],
-      ["Price per dose", "perDose"],
-      ["Price per month", "monthly"],
-      ["Speed", { hims: "Sildenafil: take about 1 hour before. Tadalafil: works for up to 36 hours", bluechew: "Depends on the drug you choose, as with tablets", rugiet: "Rugiet says Ready can work in about 15 minutes" }],
-      ["Daily option", { hims: "Yes, daily tadalafil", bluechew: "Yes, DailyTAD", rugiet: "Yes, Daily Boost" }],
-      ["Lasting longer", { hims: "Yes, separate options", bluechew: "No", rugiet: "Yes, Go Long" }],
-      ["Ongoing care", { hims: "Provider messaging in the app", bluechew: "Consult included, 24/7 support advertised", rugiet: "Consult included" }],
-    ],
-    sections: (P) => `
-<h2>The biggest difference: what’s actually in the box</h2>
-<p>This is the part most comparisons skip, and it matters more than price.</p>
-<ul>
-<li><strong>Hims</strong> sells <strong>FDA-approved generic</strong> sildenafil and tadalafil. They contain the same active ingredient as Viagra and Cialis and meet the same FDA standards. Hims also sells Hard Mints, which are compounded.</li>
-<li><strong>BlueChew</strong> sells only <strong>compounded</strong> chewables. A pharmacy mixes the active drug into a chewable tablet. In September 2025 the FDA sent BlueChew a warning letter over marketing lines that compared its chews to branded drugs.</li>
-<li><strong>Rugiet</strong> sells <strong>compounded</strong> blends that dissolve under the tongue. Its flagship, Ready, combines sildenafil, tadalafil and apomorphine in one dose.</li>
-</ul>
-<p>Compounded products aren’t FDA-approved, and the FDA doesn’t review them for safety, effectiveness or quality before they’re sold. Extra ingredients such as apomorphine also have far less evidence for ED than sildenafil or tadalafil. That doesn’t make BlueChew or Rugiet bad choices: plenty of men like a chewable, or a blend that feels faster. It means you should choose them knowing what they are.</p>
-
-<h2>Price: which is cheapest?</h2>
-<p>Per dose, BlueChew and Hims start in roughly the same place. Rugiet is the premium option.</p>
-${priceBars(P)}
-<ul>
-<li><strong>BlueChew</strong> has the lowest way in: plans from about ${P.bluechew.monthly.low ? `$${P.bluechew.monthly.low}` : ""} a month, and roughly $2–$5 per chew for the single-drug options. The GOLD combination costs much more.</li>
-<li><strong>Hims</strong> generic sildenafil starts at about $4 a dose, and daily tadalafil works out under $3 a day (about $79–$82 a month).</li>
-<li><strong>Rugiet</strong> Ready starts at about $7.29 a dose on a 3-month plan and climbs with strength, so expect to pay two to five times more per dose than a standard generic.</li>
-</ul>
-<p>With all three, longer plans lower the price per dose, and plans renew automatically, so check the renewal date before you buy.</p>
-
-<h2>Speed and how long it lasts</h2>
-<p>How fast any of these works depends mostly on the drug inside it, not the brand. Sildenafil is usually taken about an hour before sex and lasts a few hours. Tadalafil can improve erections for up to 36 hours after a dose, according to its FDA label, which is why it suits a spontaneous weekend.</p>
-<p>Rugiet’s pitch is speed: it says Ready can work in about 15 minutes because it dissolves under the tongue. That’s the company’s claim; we haven’t seen independent trials of the blend. BlueChew’s chewables contain the same drug classes as the tablets, so pick sildenafil for a shorter window or tadalafil for a longer one.</p>
-
-<h2>Format and everyday experience</h2>
-<ul>
-<li><strong>Hims:</strong> tablets you swallow, managed in an app where you can message a provider. Good if you want follow-up and dose changes.</li>
-<li><strong>BlueChew:</strong> flavored chewables, no water needed, sent monthly. BlueChew says you can pause or cancel any time.</li>
-<li><strong>Rugiet:</strong> a dose that melts under the tongue. Easy to take discreetly; the blend is made for you by a compounding pharmacy.</li>
-</ul>
-<p>All three require a short online consultation. A licensed clinician checks your health and other medicines before prescribing anything, and none of these can be combined with nitrates.</p>
-
-<h2>Daily use and lasting longer</h2>
-<p>If you’d rather not time a dose, all three offer a daily option: generic daily tadalafil from Hims, DailyTAD from BlueChew and Daily Boost from Rugiet. Only the Hims option is an FDA-approved generic.</p>
-<p>If you also want to last longer, BlueChew doesn’t offer a treatment for that. Rugiet’s Go Long combines tadalafil with paroxetine, and Hims offers options such as sertraline. Both of those uses are off-label: no medicine is FDA-approved specifically for early ejaculation.</p>`,
-    picks: [
-      ["hims", "Pick Hims", "You want the standard, well-studied option (FDA-approved generics), a daily tablet, or a provider you can message when something needs adjusting.", "hims-tad"],
-      ["bluechew", "Pick BlueChew", "You want the lowest monthly price, you like the idea of a chewable, and you’re fine with a compounded product.", "bc-sil"],
-      ["rugiet", "Pick Rugiet", "You want something that feels fast and premium, you’re comfortable with a compounded blend, and price isn’t the main concern.", "rugiet-ready"],
-    ],
-    faq: [
-      ["Is BlueChew the same as Viagra?", "No. BlueChew’s SIL chew contains sildenafil, the active ingredient in Viagra, but it’s a compounded chewable made by a pharmacy, not an FDA-approved drug. The FDA has warned BlueChew about marketing that suggested otherwise."],
-      ["Is Rugiet FDA-approved?", "No. Rugiet’s products are compounded. Their main ingredients are used in FDA-approved medicines, but the blends themselves haven’t been through FDA approval."],
-      ["Is Hims legit?", "Hims is a US telehealth company whose licensed clinicians prescribe after an online consultation. Its generic sildenafil and tadalafil are FDA-approved; some of its other products, like Hard Mints, are compounded."],
-      ["Which is cheapest?", "For the lowest monthly bill, BlueChew. Per dose, BlueChew and Hims generics start at similar prices. Rugiet usually costs the most per dose."],
-      ["Do I need a prescription?", "Yes, for all three. Each includes an online consultation, and a licensed clinician decides whether a prescription is right for you."],
-    ],
-    sources: [
-      { title: "FDA warning letter to BlueChew (Sep 2025)", url: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dermacare-llc-dba-bluechew-716698-09092025" },
-      { title: "FDA: Compounding and the FDA, questions and answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
-      { title: "FDA: Generic drug facts", url: "https://www.fda.gov/drugs/generic-drugs/generic-drug-facts" },
-      { title: "FDA label: Cialis (tadalafil), on DailyMed", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6a6aa912-9a5d-4614-a2ce-53afb212aa12" },
-      { title: "Ro: Rugiet review (products and prices)", url: "https://ro.co/erectile-dysfunction/rugiet-review/" },
-      { title: "BlueChew: cost, what you need to know", url: "https://bluechew.com/our-stories/bluechew-cost-what-you-need-to-know" },
-      { title: "Hims: Cialis and tadalafil prices", url: "https://www.hims.com/blog/cialis-price" },
-      { title: "Hims: sildenafil", url: "https://www.hims.com/erectile-dysfunction/sildenafil" },
-    ],
-  },
-];
+// Every file in site/vs/*.mjs is one page (see site/vs/README.md). Newest first.
+const DIR = join(dirname(fileURLToPath(import.meta.url)), "../vs");
+export const VS = (
+  await Promise.all(
+    readdirSync(DIR)
+      .filter((f) => f.endsWith(".mjs"))
+      .sort()
+      .map((f) => import(pathToFileURL(join(DIR, f)).href).then((m) => ({ file: f, ...m.default }))),
+  )
+).sort((a, b) => b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug));
 
 // Per-dose price ranges drawn as bars on a shared $0–$25 scale.
 function priceBars(P) {
@@ -109,9 +33,33 @@ ${order
 </div>`;
 }
 
+// Catches mistakes in a page file with a clear message instead of a crash mid-build.
+function validate(v, ctx) {
+  const where = `site/vs/${v.file}`;
+  const need = ["slug", "providers", "updated", "title", "h1", "description", "lead", "short", "verdicts", "rows", "sections", "picks", "faq", "sources"];
+  for (const k of need) if (v[k] == null) throw new Error(`${where}: missing "${k}"`);
+  if (`${v.slug}.mjs` !== v.file) throw new Error(`${where}: file name must be ${v.slug}.mjs`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.updated)) throw new Error(`${where}: "updated" must be YYYY-MM-DD`);
+  if (v.providers.length < 2 || v.providers.length > 3) throw new Error(`${where}: compare 2 or 3 providers`);
+  for (const id of v.providers) {
+    const p = ctx.provider(id);
+    if (!p) throw new Error(`${where}: provider "${id}" is not in providers.json`);
+    const vd = v.verdicts[id];
+    if (!vd) throw new Error(`${where}: no verdict for "${id}"`);
+    if (!p.products.some((x) => x.id === vd.product)) throw new Error(`${where}: verdict product "${vd.product}" is not a ${id} product`);
+  }
+  const ids = new Set(v.providers);
+  for (const [id] of v.short) if (!ids.has(id)) throw new Error(`${where}: "short" names "${id}", which isn't compared on this page`);
+  for (const [id] of v.picks) if (!ids.has(id)) throw new Error(`${where}: "picks" names "${id}", which isn't compared on this page`);
+  if (v.picks.length !== v.providers.length) throw new Error(`${where}: one pick per provider`);
+  for (const [label, key] of v.rows) if (typeof key === "object") for (const id of v.providers) if (!key[id]) throw new Error(`${where}: row "${label}" has no text for "${id}"`);
+}
+
 export function pages(ctx) {
+  for (const v of VS) validate(v, ctx);
   return VS.map((v) => {
     const path = `/compare/${v.slug}`;
+    const og = existsSync(join(dirname(fileURLToPath(import.meta.url)), `../../public/og/${v.slug}.png`)) ? `/og/${v.slug}.png` : "/og/compare.png";
     const P = Object.fromEntries(v.providers.map((id) => [id, ctx.provider(id)]));
     const go = (id, place) => `/go/${id}?q=vs&amp;r=${v.slug}&amp;p=${place}`;
     const formats = (p) => [...new Set(p.products.filter((x) => x.use !== "pe").map((x) => x.format))].map((f) => FORMAT_LABEL[f]).join(", ");
@@ -132,7 +80,7 @@ export function pages(ctx) {
   <h3>${esc(p.name)}</h3>
   <p class="product">${esc(prod.name)} · ${esc(FORMAT_LABEL[prod.format])}</p>
   <div>${fdaBadge(prod.fda)}</div>
-  <ul class="facts"><li><span>Per dose</span><strong>${range(prod.perDose || p.perDose)}</strong></li><li><span>Per month</span><strong>${range(p.monthly)}</strong></li><li><span>Daily option</span><strong>Yes</strong></li></ul>
+  <ul class="facts"><li><span>Per dose</span><strong>${range(prod.perDose || p.perDose)}</strong></li><li><span>Per month</span><strong>${range(p.monthly)}</strong></li><li><span>Daily option</span><strong>${p.products.some((x) => x.dosing.includes("daily")) ? "Yes" : "No"}</strong></li></ul>
   <a class="btn ${i === 0 ? "btn-blue" : "btn-line"} btn-block" href="${go(id, `card-${i + 1}`)}" rel="sponsored nofollow">See ${esc(p.name)} ${ARROW}</a>
 </article>`;
       })
@@ -140,7 +88,7 @@ export function pages(ctx) {
 
     const table = `<div class="table-block" data-table-block>
   <div class="scroll-bar"><span class="note">Prices checked ${niceDate(ctx.providers.checked)}.</span><button type="button" class="scroll-cue" data-scroll-more aria-label="Scroll the table to see more columns"><span>More columns</span> ${ARROW}</button></div>
-  <div class="table-wrap"><div class="table-scroll sticky-first" role="region" aria-label="Rugiet, BlueChew and Hims compared. Scrolls sideways." tabindex="0">
+  <div class="table-wrap"><div class="table-scroll sticky-first" role="region" aria-label="${esc(v.h1)} compared. Scrolls sideways." tabindex="0">
     <table class="vs-table">
       <thead><tr><th scope="col"><span class="vh">Feature</span></th>${v.providers.map((id) => `<th scope="col">${esc(P[id].name)}</th>`).join("")}</tr></thead>
       <tbody>
@@ -171,13 +119,14 @@ ${v.rows.map(([label, key]) => `        <tr><th scope="row">${esc(label)}</th>${
         inLanguage: "en-US",
         author: { "@id": `${SITE}/#org` },
         publisher: { "@id": `${SITE}/#org` },
-        image: `${SITE}/og/${v.slug}.png`,
+        image: `${SITE}${og}`,
         about: v.providers.map((id) => ({ "@type": "Organization", name: P[id].name, url: P[id].site })),
         isPartOf: { "@id": `${SITE}/#website` },
       },
       crumbsNode(path, [["Compare", "/compare"], [v.h1, path]]),
     ];
 
+    const more = VS.filter((x) => x.slug !== v.slug).slice(0, 6);
     return {
       path,
       updated: v.updated,
@@ -185,7 +134,7 @@ ${v.rows.map(([label, key]) => `        <tr><th scope="row">${esc(label)}</th>${
       description: v.description,
       ogType: "article",
       ogTitle: `${v.h1}: which one fits you?`,
-      ogImage: `/og/${v.slug}.png`,
+      ogImage: og,
       ogImageAlt: `${v.h1}, compared by Rise Not Fall`,
       jsonld,
       body: `
@@ -201,7 +150,7 @@ ${v.rows.map(([label, key]) => `        <tr><th scope="row">${esc(label)}</th>${
 <section class="section-tight">
   <div class="wrap">
     <h2>At a glance</h2>
-    <div class="verdicts">
+    <div class="verdicts${v.providers.length === 2 ? " two" : ""}">
 ${verdictCards}
     </div>
     <p class="disclose">Sponsored: we may earn a commission if you sign up through these buttons. A licensed clinician decides whether any prescription is right for you.</p>
@@ -215,13 +164,13 @@ ${table}
 </section>
 <section class="section">
   <div class="wrap narrow prose">
-${v.sections(P).trim()}
+${v.sections(P, { priceBars }).trim()}
   </div>
 </section>
 <section class="section">
   <div class="wrap">
     <h2>Which should you pick?</h2>
-    <div class="grid grid-3">
+    <div class="grid ${v.providers.length === 2 ? "grid-2" : "grid-3"}">
 ${picks}
     </div>
     <a class="row-link" href="/quiz/find-your-match#start" style="margin-top:16px"><span><span class="t">Still not sure? Get matched in 1 minute</span><span class="d">Six questions rank all five services we cover by how well they fit you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
@@ -236,6 +185,7 @@ ${v.faq.map(([q, a]) => `      <details><summary>${esc(q)}</summary><div class="
     </div>
     <h2>How we compared</h2>
     <p>We compared each service on what it sells, FDA status, price, speed, format and extras, using provider pages and published reviews checked on ${niceDate(ctx.providers.checked)}. Prices change often and vary by dose and plan, so the provider sets your final price. See <a href="/compare">all five services side by side</a> or read <a href="/how-we-rank">how we rank</a>.</p>
+    ${more.length ? `<h2>More comparisons</h2>\n    <ul>${more.map((x) => `<li><a href="/compare/${x.slug}">${esc(x.h1)}</a></li>`).join("")}</ul>` : ""}
     ${sourcesList(v.sources)}
     <p class="note">General information, not medical advice. Prescription treatment requires a licensed clinician’s approval. Never combine ED medicines with nitrates or poppers.</p>
   </div>

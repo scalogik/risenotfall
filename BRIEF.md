@@ -70,5 +70,13 @@ Mainly social, not search: TikTok, Instagram, Facebook, Reddit, Quora, YouTube. 
 - Quizzes must be **dynamic and interactive**.
 - Everything **mobile-first**, and all content **easy to crawl** (real HTML content, not hidden behind JavaScript).
 
+### Chosen visual direction (2026-12-14): **C · Bold, light background**
+Mockups: https://claude.ai/artifact/WawQGELTVfzMu1HhUjGKY5 (row "C · Bold"; the "C · Black" row was considered and rejected).
+- **Background:** off-white `#F5F5F0`. Ink/black `#111111`, secondary text `#3B3B3B`, white cards `#FFFFFF`.
+- **Accents:** electric blue `#2B4BFF` (primary buttons, highlights, full-screen quiz question background) and fluorescent lime `#D4F25A` (stickers, progress, newsletter blocks, selected answers).
+- **Type:** Archivo 800/900 for headlines (uppercase for big statements), Inter 400–700 for body. Self-host both (latin subset), per CLAUDE.md.
+- **Style:** big uppercase headlines, chunky rounded cards (radius ~24px), 2px black outlines, hard offset shadows on the featured card, rotated sticker labels, pill-shaped chips.
+- **Quiz questions:** full blue screen with white/lime answer tiles. **Results:** shareable archetype ("You're a Sprinter") with simple stat blocks, provider matches first, newsletter offer after.
+
 ### Robots
 - The owner will say when to remove the robots lock. Until then it stays.

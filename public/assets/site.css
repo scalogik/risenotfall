@@ -46,8 +46,8 @@ strong{font-weight:700}
 .logo:hover{color:#fff}
 .logo .not{color:var(--lime)}
 .logo-mark{width:32px;height:32px;flex:none}
-.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;flex:none}
-.menu-btn:hover{background:#fff;color:var(--ink)}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin-right:-10px;border:0;border-radius:12px;background:none;color:var(--lime);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+.menu-btn svg{width:28px;height:28px}
 .menu-btn .cross{display:none}
 .site-head.open .menu-btn .bars{display:none}
 .site-head.open .menu-btn .cross{display:inline}
@@ -251,13 +251,18 @@ td.products{min-width:240px}
 .qlist{padding-left:1.4em}
 .qlist li{margin:.35em 0}
 
-/* footer */
-.site-foot{border-top:2px solid var(--ink);padding:36px 0 44px;margin-top:40px;font-size:.9rem;color:var(--ink2)}
+/* footer: always black */
+.site-foot{background:var(--ink);color:#D9D9D9;padding:40px 0 48px;margin-top:40px;font-size:.9rem}
 .site-foot p{max-width:80ch}
+.site-foot a{color:var(--lime)}
+.site-foot a:hover{color:#fff}
+.site-foot :focus-visible{outline-color:var(--lime)}
 .foot-nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 18px;padding:0;list-style:none}
 .foot-nav li{margin:0}
-.foot-nav a{color:var(--ink);font-weight:600;display:inline-block;padding:10px 0}
-.urgent{background:#fff;border:2px solid var(--ink);border-radius:var(--r-sm);padding:12px 16px;color:var(--ink)}
+.foot-nav a{color:#fff;font-weight:600;display:inline-block;padding:10px 0}
+.foot-nav a:hover{color:var(--lime)}
+.urgent{background:transparent;border:2px solid var(--lime);border-radius:var(--r-sm);padding:12px 16px;color:#fff}
+.urgent strong{color:var(--lime)}
 
 /* quiz overlay (built by /assets/quiz.js) */
 /* While a direct quiz link loads, show the quiz colour instead of flashing the page underneath. */

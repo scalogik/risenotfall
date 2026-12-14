@@ -1,0 +1,307 @@
+{
+  "id": "performance-anxiety",
+  "title": "Beat the nerves",
+  "type": "archetype",
+  "scores": [
+    "spectator",
+    "pressure-cooker",
+    "new-partner-nerves",
+    "bad-night-loop"
+  ],
+  "questions": [
+    {
+      "id": "when",
+      "text": "When do the nerves hit hardest?",
+      "options": [
+        {
+          "id": "during",
+          "label": "During sex, when I start checking how it’s going",
+          "score": {
+            "spectator": 3
+          }
+        },
+        {
+          "id": "before",
+          "label": "Before, wondering if I’ll perform",
+          "score": {
+            "pressure-cooker": 2
+          }
+        },
+        {
+          "id": "new",
+          "label": "With someone new",
+          "score": {
+            "new-partner-nerves": 3
+          }
+        },
+        {
+          "id": "after-bad",
+          "label": "The time after a bad night",
+          "score": {
+            "bad-night-loop": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "thought",
+      "text": "Which thought sounds most like you?",
+      "options": [
+        {
+          "id": "working",
+          "label": "“Is it working? Is it staying?”",
+          "score": {
+            "spectator": 3
+          }
+        },
+        {
+          "id": "enough",
+          "label": "“Am I doing enough for them?”",
+          "score": {
+            "pressure-cooker": 3
+          }
+        },
+        {
+          "id": "think",
+          "label": "“What will they think of me?”",
+          "score": {
+            "new-partner-nerves": 2,
+            "spectator": 1
+          }
+        },
+        {
+          "id": "last-time",
+          "label": "“Please, not like last time.”",
+          "score": {
+            "bad-night-loop": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "text": "Where does the pressure come from?",
+      "options": [
+        {
+          "id": "me",
+          "label": "Me. I hold myself to a high standard.",
+          "score": {
+            "pressure-cooker": 2,
+            "spectator": 1
+          }
+        },
+        {
+          "id": "partner",
+          "label": "My partner’s expectations, or what I think they are",
+          "score": {
+            "pressure-cooker": 3
+          }
+        },
+        {
+          "id": "newness",
+          "label": "Not knowing the other person yet",
+          "score": {
+            "new-partner-nerves": 2
+          }
+        },
+        {
+          "id": "history",
+          "label": "Times it went wrong before",
+          "score": {
+            "bad-night-loop": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "text": "What’s your situation right now?",
+      "layout": "tiles",
+      "options": [
+        {
+          "id": "dating",
+          "label": "Dating or seeing someone new",
+          "score": {
+            "new-partner-nerves": 3
+          }
+        },
+        {
+          "id": "relationship",
+          "label": "In a relationship",
+          "score": {
+            "pressure-cooker": 1
+          }
+        },
+        {
+          "id": "single",
+          "label": "Single for now",
+          "score": {
+            "new-partner-nerves": 1
+          }
+        },
+        {
+          "id": "complicated",
+          "label": "It’s complicated",
+          "score": {
+            "pressure-cooker": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bad-night",
+      "text": "Is there a bad night that stuck with you?",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, I still think about it",
+          "score": {
+            "bad-night-loop": 3
+          }
+        },
+        {
+          "id": "some",
+          "label": "A couple, but I’ve mostly moved on",
+          "score": {
+            "bad-night-loop": 1
+          }
+        },
+        {
+          "id": "no",
+          "label": "Not really",
+          "score": {
+            "spectator": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade",
+      "text": "When it starts to fade, what do you do?",
+      "options": [
+        {
+          "id": "focus",
+          "label": "Concentrate harder on getting it back",
+          "score": {
+            "spectator": 2
+          }
+        },
+        {
+          "id": "apologize",
+          "label": "Panic or apologize",
+          "score": {
+            "pressure-cooker": 1
+          }
+        },
+        {
+          "id": "stop",
+          "label": "Stop, and avoid trying again for a while",
+          "score": {
+            "bad-night-loop": 2
+          }
+        },
+        {
+          "id": "switch",
+          "label": "Switch to something else and keep going"
+        }
+      ]
+    },
+    {
+      "id": "how-long",
+      "text": "How long has this been going on?",
+      "layout": "tiles",
+      "options": [
+        {
+          "id": "weeks",
+          "label": "A few weeks",
+          "score": {
+            "new-partner-nerves": 1
+          }
+        },
+        {
+          "id": "months",
+          "label": "Months",
+          "score": {
+            "bad-night-loop": 1,
+            "spectator": 1
+          }
+        },
+        {
+          "id": "always",
+          "label": "As long as I can remember",
+          "score": {
+            "pressure-cooker": 1,
+            "spectator": 1
+          }
+        },
+        {
+          "id": "on-off",
+          "label": "On and off",
+          "score": {
+            "new-partner-nerves": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "want",
+      "text": "What would help most?",
+      "layout": "tiles",
+      "options": [
+        {
+          "id": "out-of-head",
+          "label": "Getting out of my head",
+          "score": {
+            "spectator": 2
+          }
+        },
+        {
+          "id": "less-pressure",
+          "label": "Less pressure",
+          "score": {
+            "pressure-cooker": 2
+          }
+        },
+        {
+          "id": "comfortable",
+          "label": "Feeling at ease with someone new",
+          "score": {
+            "new-partner-nerves": 2
+          }
+        },
+        {
+          "id": "streak",
+          "label": "Breaking the bad streak",
+          "score": {
+            "bad-night-loop": 2
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "if": {
+        "top": true
+      }
+    }
+  ],
+  "results": {
+    "spectator": {
+      "name": "The Spectator",
+      "url": "/quiz/performance-anxiety/spectator"
+    },
+    "pressure-cooker": {
+      "name": "The Pressure Cooker",
+      "url": "/quiz/performance-anxiety/pressure-cooker"
+    },
+    "new-partner-nerves": {
+      "name": "New-Partner Nerves",
+      "url": "/quiz/performance-anxiety/new-partner-nerves"
+    },
+    "bad-night-loop": {
+      "name": "The Bad-Night Loop",
+      "url": "/quiz/performance-anxiety/bad-night-loop"
+    }
+  }
+}

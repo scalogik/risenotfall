@@ -26,6 +26,8 @@ export const QUIZZES = ["physical-or-mental", "find-your-match", "performance", 
 // which are not health information, so they pass through unchanged.
 export const RESULT_CODES = {
   "physical-or-mental": { overthinker: "pm1", "flow-check": "pm2", "mixed-signals": "pm3", "all-systems-go": "pm4" },
+  performance: { sprinter: "pf1", maximizer: "pf2", "weekend-warrior": "pf3", "daily-driver": "pf4", overthinker: "pf5" },
+  "performance-anxiety": { spectator: "pa1", "pressure-cooker": "pa2", "new-partner-nerves": "pa3", "bad-night-loop": "pa4" },
 };
 
 // Builds the outgoing URL for each network's sub-ID format.

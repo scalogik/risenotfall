@@ -27,9 +27,9 @@ export function pages(ctx) {
     <h2 class="vh">Quizzes</h2>
     <div class="grid grid-2">
       <a class="card-link c-blue" href="/quiz/physical-or-mental#start"><span class="kicker">Quiz 01 · 2 min</span><span class="title">Physical or mental?</span><span class="desc">Find out what’s really going on, and what to do about it.</span><span class="go" style="color:var(--ink)">${ARROW}</span></a>
-      <a class="card-link c-white" href="/quiz/find-your-match#start"><span class="kicker">Quiz 02 · 1 min</span><span class="title">Which service fits me?</span><span class="desc">${n} US services ranked by fit, not by who pays most.</span><span class="go" style="color:#fff">${ARROW}</span></a>
-      <div class="card-soon"><span class="kicker">Coming soon</span><span class="title">Your performance profile</span><span>Stamina, confidence and what actually works.</span></div>
-      <div class="card-soon"><span class="kicker">Coming soon</span><span class="title">Beat the nerves</span><span>Performance anxiety, decoded.</span></div>
+      <a class="card-link c-dark" href="/quiz/performance#start"><span class="kicker">Quiz 02 · 90 sec</span><span class="title">Your performance profile</span><span class="desc">Stamina, confidence and what actually works.</span><span class="go" style="color:var(--ink)">${ARROW}</span></a>
+      <a class="card-link c-lime" href="/quiz/performance-anxiety#start"><span class="kicker">Quiz 03 · 3 min</span><span class="title">Beat the nerves</span><span class="desc">Performance anxiety, decoded, with techniques that work.</span><span class="go" style="color:var(--lime)">${ARROW}</span></a>
+      <a class="card-link c-white" href="/quiz/find-your-match#start"><span class="kicker">Quiz 04 · 1 min</span><span class="title">Which service fits me?</span><span class="desc">${n} US services ranked by fit, not by who pays most.</span><span class="go" style="color:#fff">${ARROW}</span></a>
     </div>
     <a class="row-link" href="/compare" style="margin-top:14px"><span><span class="t">Compare ${n} services</span><span class="d">Prices, formats and FDA status, side by side.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
   </div>

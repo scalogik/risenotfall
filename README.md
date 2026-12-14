@@ -54,7 +54,10 @@ Answers stay in the browser (sessionStorage). Only anonymous counts are sent.
    | sub4 | Placement | `result-1`, `match-2`, `table`, `card` |
    | sub5 | Random click ID | `k3f9x2` |
 
-   Result codes keep health labels away from the networks. Physical or mental?: `pm1` Overthinker, `pm2` Flow Check, `pm3` Mixed Signals, `pm4` All Systems Go. Unknown results become `x`.
+   Result codes keep health labels away from the networks. Unknown results become `x`.
+   - Physical or mental?: `pm1` Overthinker, `pm2` Flow Check, `pm3` Mixed Signals, `pm4` All Systems Go
+   - Performance profile: `pf1` Sprinter, `pf2` Maximizer, `pf3` Weekend Warrior, `pf4` Daily Driver, `pf5` Overthinker
+   - Beat the nerves: `pa1` Spectator, `pa2` Pressure Cooker, `pa3` New-Partner Nerves, `pa4` Bad-Night Loop
 
 4. Until a provider's `link` is set, `/go/` sends visitors to the provider's homepage untracked (and still counts the click).
 

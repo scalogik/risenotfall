@@ -150,6 +150,12 @@
       if (!c) return r.then;
       if (c.answer && (state.answers[c.answer] || []).some(function (a) { return c["in"].indexOf(a) !== -1; })) return r.then;
       if (c.lead && t[c.lead[0]] - t[c.lead[1]] >= c.by) return r.then;
+      if (c.top) {
+        // Highest score wins; ties go to the score listed first in quiz.scores.
+        var best = null;
+        quiz.scores.forEach(function (k) { if (best === null || t[k] > t[best]) best = k; });
+        return best;
+      }
     }
   }
 
@@ -178,7 +184,7 @@
   })();
   var FORMAT = { tablet: "Tablet you swallow", chewable: "Chewable", sublingual: "Dissolves under the tongue" };
   function money(n) { return "$" + (n % 1 ? n.toFixed(2) : n); }
-  function rng(r) { return !r ? "Not published" : r.low === r.high ? "~" + money(r.low) : money(r.low) + "–" + money(r.high); }
+  function rng(r) { return !r ? "Not published" : r.high == null ? "From " + money(r.low) : r.low === r.high ? "~" + money(r.low) : money(r.low) + "–" + money(r.high); }
 
   function scoreProduct(pr, prod, a) {
     var w = quiz.scoring, s = 0, why = [], miss = [];
@@ -220,6 +226,7 @@
     var best = providers.providers.map(function (pr) {
       var top = null;
       pr.products.forEach(function (prod) {
+        if (prod.use === "pe") return; // lasting-longer-only products aren't ED treatments
         var r = scoreProduct(pr, prod, a);
         if (!top || r.score > top.score) top = { provider: pr, product: prod, score: r.score, why: r.why, miss: r.miss };
       });
@@ -245,7 +252,7 @@
         "<div>" + (prod.fda === "fda-generic" ? '<span class="badge fda">FDA-approved generic</span>' : '<span class="badge comp">Compounded · not FDA-approved</span>') + "</div>" +
         '<ul class="why">' + why.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" +
         m.miss.slice(0, 2).map(function (x) { return '<p class="miss"><strong>Heads-up:</strong> ' + esc(x) + "</p>"; }).join("") +
-        '<p class="price">Per dose: <strong>' + rng(prod.perDose || pr.perDose) + "</strong> · Per month: <strong>" + rng(pr.monthly) + "</strong></p>" +
+        '<p class="price">Per dose: <strong>' + rng(prod.perDose || pr.perDose) + "</strong>" + ("monthly" in prod && !prod.monthly ? "" : " · Per month: <strong>" + rng(prod.monthly || pr.monthly) + "</strong>") + "</p>" +
         '<p class="checked">Price ranges checked ' + esc(box.getAttribute("data-checked")) + ". Final price is set by " + esc(pr.name) + ".</p>" +
         '<a class="btn ' + (i === 0 ? "btn-blue" : "btn-line") + ' btn-block" href="' + esc(href) + '" rel="sponsored nofollow">See ' + esc(pr.name) + " →</a>" +
         "</article>";

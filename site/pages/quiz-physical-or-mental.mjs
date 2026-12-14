@@ -1,5 +1,6 @@
 // Quiz 1 "Physical or mental?": landing page + one static page per result.
-import { esc, ARROW, pageNode, crumbsNode, sourcesList, matchCard } from "../layout.mjs";
+import { esc, ARROW, pageNode, crumbsNode, sourcesList } from "../layout.mjs";
+import { resultPage } from "../results.mjs";
 
 const QUIZ = "physical-or-mental";
 const BASE = `/quiz/${QUIZ}`;
@@ -42,6 +43,7 @@ const RESULTS = [
 </ol>
 <h2>When to see a doctor</h2>
 <p>See a doctor if things don’t improve within a few months, if it starts happening on your own too, if you notice pain or a new bend, or if you have any heart symptoms.</p>`,
+    next: { href: "/quiz/performance-anxiety#start", title: "Beat the nerves", desc: "A 3-minute quiz that finds your anxiety type and three techniques that fit it." },
     sources: [SRC.niddkCauses, SRC.niddkFacts, SRC.young],
   },
   {
@@ -119,10 +121,11 @@ const RESULTS = [
 <p>You said it rarely happens. Almost every man has the odd night where things don’t cooperate: too much to drink, too tired, too stressed, too distracted. That isn’t erectile dysfunction. ED means trouble getting or keeping an erection firm enough for sex that keeps happening, not a one-off.</p>
 <p>If you ticked health factors like diabetes, high blood pressure or heart problems, a routine check-up is still a good idea. Erections can be one of the first places changes in blood flow show up, so mention any change early.</p>
 <h2>Want an extra edge?</h2>
-<p>Some men without ED use prescription options for confidence or a longer window, especially with a new partner. Whether that’s appropriate is a decision for a licensed clinician, who will ask about your health and medicines first. If you’re curious, the options above are the ones men in your position most often look at.</p>
+<p>Some men without ED use prescription options for confidence or a longer window, especially with a new partner. Whether that’s appropriate is a decision for a licensed clinician, who will ask about your health and medicines first. If you’re curious, the options above are the ones men in your position most often look at, and the performance profile quiz below goes deeper.</p>
 <p>Prefer to work on it without medicine? Sleep, exercise, less alcohol and less pressure on yourself all help, and they cost nothing.</p>
 <h2>When to see a doctor</h2>
 <p>If it starts happening regularly, if morning erections disappear, or if you notice pain or a new bend, see a doctor.</p>`,
+    next: { href: "/quiz/performance#start", title: "Your performance profile", desc: "90 seconds to find out what kind of performer you are, and what fits." },
     sources: [SRC.niddkFacts, SRC.niddkCauses],
   },
 ];
@@ -200,56 +203,7 @@ ${ctx.jsonScript("quiz-def", quiz)}`,
   });
 
   // ---------- results ----------
-  for (const r of RESULTS) {
-    const path = `${BASE}/${r.id}`;
-    const others = RESULTS.filter((x) => x.id !== r.id);
-    const cards = r.matches.map((m, i) => matchCard({ ...m, providerData: ctx.provider(m.provider) }, i, { quiz: QUIZ, result: r.id, checked }));
-    out.push({
-      path,
-      title: r.title,
-      description: r.description,
-      ogTitle: `I’m ${r.name.replace(/^The /, "a ").replace(/^a ([AEIOU])/, "an $1")}. Physical or mental?`,
-      ogImage: `/og/${QUIZ}-${r.id}.png`,
-      ogImageAlt: `${r.name}: a result from the Physical or mental? quiz`,
-      bodyData: { quiz: QUIZ, result: r.id },
-      jsonld: [
-        pageNode({ path, name: `${r.name}: Physical or mental? quiz result`, description: r.description }),
-        crumbsNode(path, [["Physical or mental? quiz", BASE], [r.name, path]]),
-      ],
-      body: `
-<section class="hero hero-result dark on-dark">
-  <div class="wrap">
-    <p data-shared-result class="note">Someone shared this result? <a href="${BASE}#start">Take the 2-minute quiz</a> to get your own.</p>
-    <span class="sticker" data-own-result hidden>Your result</span>
-    <h1>${esc(r.name)}</h1>
-    <p class="lead">${esc(r.lead)}</p>
-  </div>
-</section>
-<section class="section matches-first">
-  <div class="wrap">
-    <h2>Your matches</h2>
-    <p class="sub">${esc(r.matchIntro)}</p>
-    <div class="matches ${r.matches.length === 3 ? "three" : "two"}">
-${cards.join("\n")}
-    </div>
-    <p class="disclose">Sponsored: we may earn a commission if you sign up through these buttons. It never changes which services we show. A licensed clinician decides whether any prescription is right for you.</p>
-    <a class="row-link" href="/quiz/find-your-match#start" style="margin-top:20px"><span><span class="t">Match on price and format</span><span class="d">The 1-minute “Which service fits me?” quiz ranks all five services for you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
-  </div>
-</section>
-<section class="section">
-  <div class="wrap narrow prose">
-    <ul class="stats light" aria-label="Your result at a glance">${r.stats.map(([k, v]) => `<li><span class="k">${k}</span><span class="v">${v}</span></li>`).join("")}</ul>
-${r.body.trim()}
-    <h2>Other results</h2>
-    <ul>
-      ${others.map((o) => `<li><a href="${BASE}/${o.id}">${o.name}</a>: ${esc(o.lead.split(". ")[0])}.</li>`).join("\n      ")}
-    </ul>
-    <div class="btns"><a class="btn btn-dark" href="${BASE}#start">Retake the quiz</a><a class="btn btn-line" href="/compare">Compare all services</a></div>
-    ${sourcesList(r.sources)}
-    <p class="note">General information, not a diagnosis. Prescription treatment requires a licensed clinician’s approval. Never combine ED medicines with nitrates or poppers.</p>
-  </div>
-</section>`,
-    });
-  }
+  const q = { id: QUIZ, title: "Physical or mental?", base: BASE, length: "2-minute" };
+  for (const r of RESULTS) out.push(resultPage(ctx, q, r, RESULTS));
   return out;
 }

@@ -38,7 +38,7 @@ export function pages(ctx) {
   <p>${esc(p.summary)}</p>
   <p><strong>Best for:</strong> ${esc(p.bestFor)}</p>
   <h4>Products</h4>
-  <ul>${p.products.map((x) => `<li><strong>${esc(x.name)}</strong>: ${esc(x.actives.join(" + "))} · ${esc(FORMAT_LABEL[x.format])} · ${x.dosing.join(" or ")} ${fdaBadge(x.fda)}</li>`).join("")}</ul>
+  <ul>${p.products.map((x) => `<li><strong>${esc(x.name)}</strong>: ${esc(x.actives.join(" + "))} · ${esc(FORMAT_LABEL[x.format])} · ${x.dosing.join(" or ")} ${fdaBadge(x.fda)}${x.offLabel ? ` <span class="note">${esc(x.offLabel)}</span>` : ""}</li>`).join("")}</ul>
   <h4>Price</h4>
   <p>Per dose: <strong>${range(p.perDose)}</strong>${p.perDose?.note ? `. ${esc(p.perDose.note)}` : ""}<br>Per month: <strong>${range(p.monthly)}</strong>. ${esc(p.monthly.note)}</p>
   ${p.fastOnset ? `<p><strong>Onset:</strong> ${esc(p.fastOnset)} That’s the provider’s claim, not ours.</p>` : ""}

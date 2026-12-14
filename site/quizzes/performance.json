@@ -1,0 +1,79 @@
+{
+  "id": "performance",
+  "title": "Your performance profile",
+  "type": "archetype",
+  "scores": ["sprinter", "maximizer", "weekend-warrior", "daily-driver", "overthinker"],
+  "questions": [
+    {
+      "id": "upgrade",
+      "text": "What would you upgrade first?",
+      "layout": "tiles",
+      "options": [
+        { "id": "longer", "label": "Lasting longer", "score": { "sprinter": 4 } },
+        { "id": "firmer", "label": "Firmer erections", "score": { "maximizer": 3 } },
+        { "id": "confidence", "label": "Confidence", "score": { "overthinker": 4 } },
+        { "id": "recovery", "label": "Faster recovery", "score": { "maximizer": 2, "weekend-warrior": 1 } }
+      ]
+    },
+    {
+      "id": "confidence",
+      "text": "How confident do you feel before sex?",
+      "hint": "Be honest. Nobody sees this.",
+      "layout": "tiles",
+      "options": [
+        { "id": "low", "label": "Low", "score": { "overthinker": 3 } },
+        { "id": "so-so", "label": "So-so", "score": { "overthinker": 1 } },
+        { "id": "good", "label": "Pretty good" },
+        { "id": "high", "label": "Sky high", "score": { "maximizer": 1 } }
+      ]
+    },
+    {
+      "id": "timing",
+      "text": "Planned or spontaneous?",
+      "options": [
+        { "id": "planned", "label": "Mostly planned", "score": { "maximizer": 1 } },
+        { "id": "spontaneous", "label": "Mostly spontaneous", "score": { "weekend-warrior": 3 } },
+        { "id": "mix", "label": "A mix of both", "score": { "weekend-warrior": 1, "daily-driver": 1 } }
+      ]
+    },
+    {
+      "id": "frequency",
+      "text": "How often are you having sex?",
+      "options": [
+        { "id": "weekly", "label": "Once a week or less", "score": { "weekend-warrior": 1 } },
+        { "id": "few", "label": "A few times a week", "score": { "weekend-warrior": 1, "daily-driver": 1 } },
+        { "id": "most-days", "label": "Most days", "score": { "daily-driver": 3 } }
+      ]
+    },
+    {
+      "id": "format",
+      "text": "Which format sounds best?",
+      "layout": "tiles",
+      "options": [
+        { "id": "chewable", "label": "Chewable" },
+        { "id": "sublingual", "label": "Dissolves under the tongue", "score": { "maximizer": 1 } },
+        { "id": "tablet", "label": "Tablet you swallow", "score": { "daily-driver": 1 } },
+        { "id": "any", "label": "No preference" }
+      ]
+    },
+    {
+      "id": "budget",
+      "text": "Budget per month?",
+      "layout": "tiles",
+      "options": [
+        { "id": "under-40", "label": "Under $40", "score": { "maximizer": -2 } },
+        { "id": "40-100", "label": "$40–$100" },
+        { "id": "over-100", "label": "$100+", "score": { "maximizer": 2 } },
+        { "id": "unsure", "label": "Not sure" }
+      ]
+    }
+  ],
+  "rules": [{ "if": { "top": true } }],
+  "results": {
+    "sprinter": { "name": "The Sprinter", "url": "/quiz/performance/sprinter" },
+    "maximizer": { "name": "The Maximizer", "url": "/quiz/performance/maximizer" },
+    "weekend-warrior": { "name": "The Weekend Warrior", "url": "/quiz/performance/weekend-warrior" },
+    "daily-driver": { "name": "The Daily Driver", "url": "/quiz/performance/daily-driver" },
+    "overthinker": { "name": "The Overthinker", "url": "/quiz/performance/overthinker" }
+  }
+}

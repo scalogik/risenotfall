@@ -33,6 +33,8 @@ const NAV = [
 
 const FOOT_NAV = [
   ["/quiz/physical-or-mental#start", "Physical or mental? quiz"],
+  ["/quiz/performance#start", "Performance profile quiz"],
+  ["/quiz/performance-anxiety#start", "Beat the nerves quiz"],
   ["/quiz/find-your-match#start", "Which service fits me? quiz"],
   ["/compare", "Compare services"],
   ["/how-we-rank", "How we rank"],
@@ -163,7 +165,7 @@ ${sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"
 }
 
 export const money = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
-export const range = (r) => (!r ? "Not published" : r.low === r.high ? `~${money(r.low)}` : `${money(r.low)}–${money(r.high)}`);
+export const range = (r) => (!r ? "Not published" : r.high == null ? `From ${money(r.low)}` : r.low === r.high ? `~${money(r.low)}` : `${money(r.low)}–${money(r.high)}`);
 
 export const FORMAT_LABEL = { tablet: "Tablet you swallow", chewable: "Chewable", sublingual: "Dissolves under the tongue" };
 export const fdaBadge = (fda) =>
@@ -183,8 +185,9 @@ export function matchCard(m, i, { quiz, result, checked }) {
   <h3>${esc(pr.name)}</h3>
   <p class="product">${esc(prod.name)} · ${esc(FORMAT_LABEL[prod.format])}</p>
   <div>${fdaBadge(prod.fda)}</div>
+  ${prod.offLabel ? `<p class="checked">${esc(prod.offLabel)}</p>` : ""}
   <ul class="why">${m.why.map((w) => `<li>${w}</li>`).join("")}</ul>
-  <p class="price">Per dose: <strong>${range(prod.perDose || pr.perDose)}</strong> · Per month: <strong>${range(pr.monthly)}</strong></p>
+  ${prod.priceText ? `<p class="price">${esc(prod.priceText)}</p>` : `<p class="price">Per dose: <strong>${range(prod.perDose || pr.perDose)}</strong>${"monthly" in prod && !prod.monthly ? "" : ` · Per month: <strong>${range(prod.monthly || pr.monthly)}</strong>`}</p>`}
   <p class="checked">Price ranges checked ${niceDate(checked)}. Final price is set by ${esc(pr.name)}.</p>
   <a class="btn ${i === 0 ? "btn-blue" : "btn-line"} btn-block" href="${esc(go)}" rel="sponsored nofollow">See ${esc(pr.name)} ${ARROW}</a>
 </article>`;

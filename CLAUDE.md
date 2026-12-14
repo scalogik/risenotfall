@@ -1,6 +1,6 @@
 # Rise Not Fall: rules for working on this repo
 
-risenotfall.com is a private, judgment-free erectile dysfunction (ED) information and community site. It is a **health (YMYL) site**, so Google holds it to the strictest quality bar. Every change must keep it fast, honest, accessible and search-friendly.
+risenotfall.com is a judgment-free erectile dysfunction (ED) site that earns through telehealth affiliate links and grows through social channels, quizzes and a newsletter. **Read `BRIEF.md` for the goals and audiences before planning work.** It is a **health (YMYL) site**, so Google holds it to the strictest quality bar. Every change must keep it fast, honest, accessible and search-friendly.
 
 ## How it deploys
 

@@ -1,6 +1,6 @@
 # Rise Not Fall: rules for working on this repo
 
-risenotfall.com is a judgment-free erectile dysfunction (ED) site that earns through telehealth affiliate links and grows through social channels, quizzes and a newsletter. **Read `BRIEF.md` for the goals and audiences, and `docs/research.md` for market, provider, regulatory and audience findings, before planning work.** It is a **health (YMYL) site**, so Google holds it to the strictest quality bar. Every change must keep it fast, honest, accessible and search-friendly.
+risenotfall.com is a judgment-free erectile dysfunction (ED) site that earns through telehealth affiliate links and grows through social channels, quizzes and a newsletter. **Read `BRIEF.md` for the goals and audiences, `docs/research.md` for market, provider, regulatory and audience findings, and `docs/plan.md` for the owner-approved build plan, before planning work.** It is a **health (YMYL) site**, so Google holds it to the strictest quality bar. Every change must keep it fast, honest, accessible and search-friendly.
 
 ## How it deploys
 

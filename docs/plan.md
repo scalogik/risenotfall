@@ -1,6 +1,6 @@
 # Rise Not Fall: quiz, content and tracking plan (v1)
 
-Status: **draft for owner approval**, 2026-12-14. Built on `BRIEF.md` and `docs/research.md`. Nothing here is built yet.
+Status: **approved by the owner**, 2026-12-14 (with the changes below). Built on `BRIEF.md` and `docs/research.md`. Nothing here is built yet.
 
 ---
 
@@ -26,11 +26,11 @@ All questions and scoring are **our own** (no licensed instruments). Results are
 - the **interactive quiz** in the blue full-screen style;
 - **one static page per result type**, which is shareable and crawlable.
 
-Every quiz ends with the same **safety check**: "Do you take nitrate medicines or use poppers, or have you had a heart attack or stroke in the last 6 months?" If yes, the result shows **"Talk to a doctor first"** with no provider links. It's one line, the standard industry disclaimer, not a lecture.
+Medical screening (nitrates, heart conditions and so on) is done by the providers' clinicians during their consultation, so the quizzes don't include a safety screen. Results carry the standard short disclaimer only (section 7).
 
 ### Quiz 1: "Physical or mental?" (the flagship)
 - **For:** men worried something is wrong, all ages. **Channels:** TikTok, Reddit, Facebook, Quora.
-- **Length:** 8 questions, about 2 minutes. **URL:** `/quiz/physical-or-mental`
+- **Length:** 7 questions, about 2 minutes. **URL:** `/quiz/physical-or-mental`
 - **Questions (draft):**
   1. Age range
   2. When does it happen? (only with a partner / also alone / every time)
@@ -39,7 +39,6 @@ Every quiz ends with the same **safety check**: "Do you take nitrate medicines o
   5. Situations that make it worse (new partner, stress, alcohol, after lots of porn, tiredness, none)
   6. Health factors (high blood pressure, diabetes, heart issues, smoking, overweight, none)
   7. Medicines (antidepressants, blood pressure meds, hair-loss meds, none, not sure)
-  8. Safety check
 - **Results (archetypes):**
 
   | Result | Signal | Message | Matches |
@@ -47,7 +46,7 @@ Every quiz ends with the same **safety check**: "Do you take nitrate medicines o
   | **The Overthinker** | Situational, alone OK, morning OK, sudden | "Your body works; pressure gets in first." | BlueChew (cheap, as-needed), Hims (generic sildenafil) |
   | **The Flow Check** | Gradual, every time, health factors | "Likely physical. Very treatable, and worth a check-up, because ED can be an early heart signal." | Hims (FDA-approved generics, daily tadalafil), BlueChew |
   | **Mixed Signals** | Some of both | "Both are at play, which is the most common picture." | Hims, BlueChew, Rugiet |
-  | **All Systems Go** | No real issue | "Sounds normal. Want an edge?" → link to Quiz 2 | Performance quiz, then matches |
+  | **All Systems Go** | No real issue | "Sounds normal. Want an extra edge?" | BlueChew, Rugiet, Hims (performance-oriented picks), plus a link to Quiz 2 |
 
 - **Email offer:** "The 7-day confidence reset" (Overthinker), "What to ask your doctor" (Flow Check).
 
@@ -61,7 +60,6 @@ Every quiz ends with the same **safety check**: "Do you take nitrate medicines o
   4. How often? (weekly or less / a few times a week / most days)
   5. Format preference (chewable, dissolving, tablet, no preference)
   6. Budget per month (under $40 / $40–100 / $100+ / not sure)
-  7. Safety check
 - **Results (archetypes):**
 
   | Result | Profile | Matches |
@@ -96,7 +94,6 @@ Every quiz ends with the same **safety check**: "Do you take nitrate medicines o
   4. Budget per month
   5. What matters most (lowest price / fastest onset / ongoing doctor chat / strongest option)
   6. Also want help lasting longer? (yes / no)
-  7. Safety check
 - **Result:** top 3 providers ranked by our published scoring (see `/how-we-rank`), each with "why it fits you", per-dose price range, "last checked" date, and a tracked button.
 
 ---
@@ -220,10 +217,12 @@ Launch partners: BlueChew, Hims, Rugiet, BraveRx, MEDVi Quad. Others (Ro, Rex MD
 
 ---
 
+**Rule: every quiz result leads to affiliate matches.** No result ends without provider options.
+
 ## 9. Open items for the owner
 
 1. Base affiliate tracking links per provider (Katalys / Everflow).
 2. Business name and contact email for legal pages.
 3. Social handles.
-4. Amazon SES: OK to use it? Needs an AWS account in the business's name.
+4. ~~Amazon SES~~ **Approved.** Owner sets up the AWS account when we reach email (Phase 2).
 5. Confirm launch partners: BlueChew, Hims, Rugiet, BraveRx, MEDVi Quad. Add others?

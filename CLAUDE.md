@@ -98,6 +98,10 @@ To launch, only after that explicit instruction, in one commit:
 
 Before launching, the "Doctor-reviewed" claims, "Verified" badges and sample threads must be true or removed (see YMYL rules).
 
+## Working with the owner
+- When the owner needs to check or approve something, give **direct URLs** to open, not click-by-click paths through dashboards. Cloudflare links use `https://dash.cloudflare.com/?to=/:account/...` so they work without the account ID, for example the deployments list: https://dash.cloudflare.com/?to=/:account/workers/services/view/risenotfall/production/deployments
+- Approval to merge a branch or take a risky step can be given in chat ("yes, merge it").
+
 ## Conventions
 - Edit files in place. Keep the site dependency-free unless the owner agrees otherwise.
 - Font licences (OFL) live next to the fonts in `public/fonts/`.

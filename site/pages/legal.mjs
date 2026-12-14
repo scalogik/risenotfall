@@ -1,10 +1,9 @@
 // About, contact, privacy, terms and affiliate disclosure.
-// Placeholder in <span class="todo"> is waiting on the owner: the governing state in the terms.
 import { pageNode, crumbsNode, niceDate } from "../layout.mjs";
 
 const BIZ = "Scalogik LLC";
 const EMAIL = `<a href="mailto:contact@risenotfall.com">contact@risenotfall.com</a>`;
-const STATE = `<span class="todo">[State]</span>`;
+const STATE = "Wyoming";
 const UPDATED = "2026-12-14";
 
 function legal(path, name, title, description, inner) {

@@ -13,6 +13,8 @@ export function pages(ctx) {
       ogTitle: "Rise Not Fall: let’s talk about it",
       ogDescription: "Quick quizzes, straight answers and an honest look at the ED telehealth services men actually use.",
       ogImageAlt: "Rise Not Fall: let’s talk about it",
+      // Google Search Console ownership check (keep while the property is verified this way).
+      head: `<meta name="google-site-verification" content="e3DHySZQenU_59KyfcU0mdXHd03TbwZ9CpPv29L6Ojk">\n`,
       jsonld: [siteNode(), pageNode({ path: "/", name: "Rise Not Fall", description })],
       body: `
 <section class="hero">

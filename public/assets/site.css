@@ -44,7 +44,7 @@ strong{font-weight:700}
 .site-head :focus-visible{outline-color:var(--lime)}
 .logo{font:900 1.2rem/1 var(--head);letter-spacing:-.02em;color:#fff;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;min-height:48px}
 .logo:hover{color:#fff}
-.logo .not{color:var(--lime)}
+.logo .not{color:var(--blue)}
 .logo-mark{width:32px;height:32px;flex:none}
 .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin-right:-10px;border:0;border-radius:12px;background:none;color:var(--lime);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
 .menu-btn svg{width:28px;height:28px}

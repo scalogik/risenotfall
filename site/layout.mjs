@@ -30,7 +30,7 @@ export function niceDate(iso) {
 
 export const ARROW = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-const MARK = `<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#D4F25A"/><path d="M20 40 32 24l12 16" stroke="#111111" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// The logo (icon + RISE NOT FALL) is one SVG drawn from the Archivo glyph outlines: public/assets/logo.svg.
 
 // On quiz pages: if the visitor came by a direct quiz link (#start or a social ?s= tag), paint the quiz
 // colour until quiz.js opens the first question. Removed after 3s as a safety net if the script fails.
@@ -153,7 +153,7 @@ ${(p.scripts || []).includes("quiz.js") ? QUIZ_PENDING : ""}${p.head || ""}</hea
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Rise Not Fall, home">${MARK}<span class="wordmark" aria-hidden="true">Rise<span class="not">Not</span>Fall</span></a>
+    <a class="logo" href="/"><img src="/assets/logo.svg?v=${ctx.v["logo.svg"]}" width="282" height="22" alt="Rise Not Fall, home"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bars" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="cross" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <nav class="main-nav" id="main-nav" aria-label="Main">${NAV.map(([h, t, only]) => `<a href="${h}"${current(h)}${only ? ` class="${only}-only"` : ""}>${t}</a>`).join("")}</nav>
   </div>

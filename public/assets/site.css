@@ -42,12 +42,10 @@ strong{font-weight:700}
 .site-head{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
 .site-head :focus-visible{outline-color:var(--lime)}
-.logo{font:900 1.2rem/1 var(--head);letter-spacing:-.02em;color:#fff;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;min-height:48px}
-.logo:hover{color:#fff}
-/* Dark blue on black reads thinner than white, so a hairline stroke in the same blue evens out the weight. */
-.logo .not{color:var(--blue);-webkit-text-stroke:.06em var(--blue);paint-order:stroke fill}
-.logo .wordmark,.logo .wordmark .not{font:inherit;letter-spacing:inherit}
-.logo-mark{width:32px;height:32px;flex:none}
+.logo{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}
+/* One SVG: icon and capital letters share the same height, so they always line up. */
+.logo img{display:block;height:22px;width:auto}
+@media(min-width:860px){.logo img{height:30px}}
 .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin-right:-10px;border:0;border-radius:12px;background:none;color:var(--lime);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
 .menu-btn svg{width:28px;height:28px}
 .menu-btn .cross{display:none}

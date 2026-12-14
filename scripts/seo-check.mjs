@@ -103,7 +103,7 @@ for (const file of htmlFiles) {
   for (const img of tags(body, "img")) {
     if (!("alt" in img)) err(f, `<img src="${img.src}"> has no alt attribute (use alt="" if decorative)`);
     if (!img.width || !img.height) warn(f, `<img src="${img.src}"> missing width/height (layout shift)`);
-    if (img.src && !/^(https?:|data:)/.test(img.src) && !resolves(posix.join(posix.dirname(servedPath(file) + "x"), img.src)))
+    if (img.src && !/^(https?:|data:)/.test(img.src) && !resolves(img.src.startsWith("/") ? img.src : posix.join(posix.dirname(servedPath(file) + "x"), img.src)))
       err(f, `<img src="${img.src}"> file not found`);
   }
 

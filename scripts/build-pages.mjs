@@ -32,7 +32,7 @@ const quizzes = Object.fromEntries(
 );
 // Cache-busting versions for /assets files (they are served with a long cache lifetime).
 const v = Object.fromEntries(
-  ["site.css", "site.js", "quiz.js"].map((f) => [f, createHash("sha256").update(readFileSync(join(PUB, "assets", f))).digest("hex").slice(0, 10)]),
+  ["site.css", "site.js", "quiz.js", "logo.svg"].map((f) => [f, createHash("sha256").update(readFileSync(join(PUB, "assets", f))).digest("hex").slice(0, 10)]),
 );
 const ctx = { prelaunch: cfg.prelaunch === true, providers, quizzes, v, provider: (id) => providers.providers.find((p) => p.id === id) };
 
@@ -68,7 +68,8 @@ for (const p of pages) {
   const html = readFileSync(f, "utf8");
   const next = html
     .replace(/\/assets\/site\.css(\?v=[0-9a-f]*)?"/, `/assets/site.css?v=${v["site.css"]}"`)
-    .replace(/\/assets\/site\.js(\?v=[0-9a-f]*)?"/, `/assets/site.js?v=${v["site.js"]}"`);
+    .replace(/\/assets\/site\.js(\?v=[0-9a-f]*)?"/, `/assets/site.js?v=${v["site.js"]}"`)
+    .replace(/\/assets\/logo\.svg(\?v=[0-9a-f]*)?"/, `/assets/logo.svg?v=${v["logo.svg"]}"`);
   if (check && next !== html) { console.log("out of date: 404.html"); stale++; }
   else if (!check) writeFileSync(f, next);
 }

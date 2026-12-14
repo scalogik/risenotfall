@@ -1,0 +1,126 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Rise Not Fall newsletter: Amazon SES sending for risenotfall.com (domain identity with DKIM and a
+  custom MAIL FROM domain), a configuration set that routes bounces and complaints to an SNS topic,
+  the HTTPS subscription that delivers them to the site, and a send-only IAM user for the Worker.
+  Create in us-east-1. See docs/newsletter.md.
+
+Parameters:
+  Domain:
+    Type: String
+    Default: risenotfall.com
+  MailFromSubdomain:
+    Type: String
+    Default: mail
+    Description: Bounce-handling subdomain (mail.risenotfall.com). Must not be used for anything else.
+  EventsEndpoint:
+    Type: String
+    Default: https://risenotfall.com/api/ses-events
+    Description: Where SNS delivers bounce and complaint notices. The Worker must be deployed with AWS_ACCOUNT_ID set first.
+
+Resources:
+  ConfigurationSet:
+    Type: AWS::SES::ConfigurationSet
+    Properties:
+      Name: risenotfall-newsletter
+      ReputationOptions:
+        ReputationMetricsEnabled: true
+      SendingOptions:
+        SendingEnabled: true
+      SuppressionOptions:
+        SuppressedReasons: [BOUNCE, COMPLAINT]
+      # No open or click tracking: links in our emails go straight to our pages.
+
+  Identity:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !Ref Domain
+      DkimSigningAttributes:
+        NextSigningKeyLength: RSA_2048_BIT
+      MailFromAttributes:
+        MailFromDomain: !Sub "${MailFromSubdomain}.${Domain}"
+        BehaviorOnMxFailure: USE_DEFAULT_VALUE
+      ConfigurationSetAttributes:
+        ConfigurationSetName: !Ref ConfigurationSet
+
+  EventsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: risenotfall-ses-events
+      DisplayName: Rise Not Fall SES bounces and complaints
+      SignatureVersion: "2"
+
+  EventsTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref EventsTopic]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowSesToPublish
+            Effect: Allow
+            Principal:
+              Service: ses.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref EventsTopic
+            Condition:
+              StringEquals:
+                AWS:SourceAccount: !Ref AWS::AccountId
+
+  BounceComplaintDestination:
+    Type: AWS::SES::ConfigurationSetEventDestination
+    DependsOn: EventsTopicPolicy
+    Properties:
+      ConfigurationSetName: !Ref ConfigurationSet
+      EventDestination:
+        Name: bounces-and-complaints
+        Enabled: true
+        MatchingEventTypes: [bounce, complaint]
+        SnsDestination:
+          TopicARN: !Ref EventsTopic
+
+  EventsSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref EventsTopic
+      Protocol: https
+      Endpoint: !Ref EventsEndpoint
+
+  SenderUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: risenotfall-ses-sender
+      Policies:
+        - PolicyName: send-newsletter-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: SendOnly
+                Effect: Allow
+                Action: ses:SendEmail
+                Resource:
+                  - !Sub "arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/*"
+                  - !Sub "arn:aws:ses:${AWS::Region}:${AWS::AccountId}:configuration-set/${ConfigurationSet}"
+
+Outputs:
+  DkimRecord1:
+    Description: "DNS record 1 of 3: type CNAME, DNS only (grey cloud)"
+    Value: !Sub "${Identity.DkimDNSTokenName1}  ->  ${Identity.DkimDNSTokenValue1}"
+  DkimRecord2:
+    Description: "DNS record 2 of 3: type CNAME, DNS only (grey cloud)"
+    Value: !Sub "${Identity.DkimDNSTokenName2}  ->  ${Identity.DkimDNSTokenValue2}"
+  DkimRecord3:
+    Description: "DNS record 3 of 3: type CNAME, DNS only (grey cloud)"
+    Value: !Sub "${Identity.DkimDNSTokenName3}  ->  ${Identity.DkimDNSTokenValue3}"
+  MailFromMx:
+    Description: "DNS: type MX, priority 10"
+    Value: !Sub "${MailFromSubdomain}.${Domain}  ->  feedback-smtp.${AWS::Region}.amazonses.com"
+  MailFromSpf:
+    Description: "DNS: type TXT"
+    Value: !Sub "${MailFromSubdomain}.${Domain}  ->  v=spf1 include:amazonses.com ~all"
+  EventsTopicArn:
+    Description: SNS topic for bounces and complaints
+    Value: !Ref EventsTopic
+  SenderUserName:
+    Description: Create an access key for this user and paste it into the Worker's secrets
+    Value: !Ref SenderUser

@@ -5,7 +5,7 @@
    - On result pages, tells a visitor who just finished the quiz apart from one opening a shared link. */
 (function () {
   "use strict";
-  var CHANNELS = ["tt", "ig", "fb", "rd", "qa", "yt"];
+  var CHANNELS = ["tt", "ig", "fb", "rd", "qa", "yt", "em"];
   var store = {
     get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },

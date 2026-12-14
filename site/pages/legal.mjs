@@ -109,9 +109,12 @@ ${ADDRESS_HTML}
   <li>your email address;</li>
   <li>which newsletter you chose and the page you signed up on;</li>
   <li>the exact wording you agreed to and when;</li>
-  <li>a random code used in confirmation and unsubscribe links.</li>
+  <li>a random code used in confirmation and unsubscribe links;</li>
+  <li>when we sent your confirmation email, and when you confirmed.</li>
 </ul>
-<p>We use your email only to send the newsletter. We’ll send a confirmation email first, and nothing else until you confirm. We never sell or share your address. Emails will be sent through Amazon Web Services’ email service, which handles your address only to deliver them. Every email has an unsubscribe link that deletes your address from our list straight away, or you can email ${EMAIL} to be removed.</p>
+<p>We use your email only to send the newsletter. We send one confirmation email first, and nothing else until you tap the button in it. If you don’t confirm within 7 days of that email, we delete your address. We never sell or share your address.</p>
+<p>Emails are sent through Amazon Simple Email Service (Amazon Web Services), which handles your address only to deliver them. If an email to you bounces permanently, or you mark one as spam, Amazon tells us and we delete your address. We don’t track whether you open our emails or which links you click. Links back to this site carry a short tag (<code>?s=em</code>) so we can count visits from email in the same anonymous daily totals as everything else.</p>
+<p>Every newsletter email has an unsubscribe link (and your mail app may show a one-tap unsubscribe button) that deletes your address from our list straight away, or you can email ${EMAIL} to be removed.</p>
 <h2>Analytics</h2>
 <p>We don’t use any analytics service or advertising pixels. If we add cookie-less analytics, we’ll update this page first and explain exactly what’s stored and why.</p>
 <h2>Your rights</h2>

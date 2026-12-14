@@ -46,7 +46,7 @@ const RESULTS = [
   {
     id: "maximizer",
     name: "The Maximizer",
-    title: "The Maximizer: strongest, fastest options | Rise Not Fall",
+    title: "The Maximizer: strongest ED options compared | Rise Not Fall",
     description: "Your profile: you want the strongest, fastest option. What the multi-ingredient blends are, what the evidence says, and the services that offer them.",
     lead: "You want the strongest, fastest option on the menu, and you don’t mind paying for it.",
     stats: [["Upgrade", "Power"], ["Style", "Premium"], ["Know this", "Compounded"]],
@@ -72,7 +72,7 @@ const RESULTS = [
   {
     id: "weekend-warrior",
     name: "The Weekend Warrior",
-    title: "The Weekend Warrior: ready all weekend | Rise Not Fall",
+    title: "The Weekend Warrior: tadalafil’s long window | Rise Not Fall",
     description: "Your profile: spontaneous, not scheduled. Why a long-window option suits you, how tadalafil differs from sildenafil, and the services that offer it.",
     lead: "Spontaneous, not scheduled. You want something that’s ready when the moment is, not one you have to time.",
     stats: [["Upgrade", "Freedom"], ["Window", "Long"], ["Planning", "Minimal"]],
@@ -101,7 +101,7 @@ const RESULTS = [
   {
     id: "daily-driver",
     name: "The Daily Driver",
-    title: "The Daily Driver: always ready, no timing | Rise Not Fall",
+    title: "The Daily Driver: daily tadalafil explained | Rise Not Fall",
     description: "Your profile: frequent and spontaneous. How daily low-dose tadalafil works, who it suits, and the services that offer a daily option.",
     lead: "Frequent and ready to go. You’d rather not think about timing at all.",
     stats: [["Upgrade", "Readiness"], ["Dosing", "Daily"], ["Timing", "None"]],
@@ -126,7 +126,7 @@ const RESULTS = [
   {
     id: "overthinker",
     name: "The Overthinker",
-    title: "The Overthinker: confidence is the upgrade | Rise Not Fall",
+    title: "The Overthinker: building sexual confidence | Rise Not Fall",
     description: "Your profile: your body’s up for it, your head isn’t sure. Why confidence is the most fixable upgrade, what helps, and low-cost safety-net options.",
     lead: "Your body’s up for it. Your head isn’t sure yet. Confidence is the upgrade, and it’s the most fixable one.",
     stats: [["Upgrade", "Confidence"], ["Fixability", "High"], ["Next step", "Beat the nerves"]],
@@ -153,7 +153,7 @@ const RESULTS = [
 
 export function pages(ctx) {
   const quiz = ctx.quizzes[QUIZ];
-  const title = "Performance profile quiz: what kind are you? | Rise Not Fall";
+  const title = "Sexual performance quiz: what kind are you? | Rise Not Fall";
   const description = "Six quick questions on what you’d upgrade, your timing and your budget. Find your performance profile, what actually works for it, and options that fit.";
   const q = { id: QUIZ, title: "Performance profile", base: BASE, length: "90-second" };
   const out = [

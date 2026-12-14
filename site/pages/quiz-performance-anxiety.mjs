@@ -44,7 +44,7 @@ const RESULTS = [
   {
     id: "pressure-cooker",
     name: "The Pressure Cooker",
-    title: "The Pressure Cooker: expectations in bed | Rise Not Fall",
+    title: "The Pressure Cooker: pressure to perform | Rise Not Fall",
     description: "Your anxiety type: pressure to perform, from yourself or a partner. Why expectations backfire in bed, and three techniques to turn the heat down.",
     lead: "Expectations are doing the damage, whether they’re yours or your partner’s. Turn the heat down and things start working again.",
     stats: [["Anxiety type", "Pressure"], ["Where it hits", "Before sex"], ["Fix", "Expectations"]],
@@ -113,7 +113,7 @@ const RESULTS = [
 
 export function pages(ctx) {
   const quiz = ctx.quizzes[QUIZ];
-  const title = "Beat the nerves: performance anxiety quiz | Rise Not Fall";
+  const title = "Performance anxiety quiz: beat the nerves | Rise Not Fall";
   const description = "Eight questions about when nerves hit and what goes through your head. Find your anxiety type and three practical techniques that fit it.";
   const q = { id: QUIZ, title: "Beat the nerves", base: BASE, length: "3-minute" };
   const out = [

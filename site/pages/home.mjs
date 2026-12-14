@@ -3,7 +3,7 @@ import { ARROW, siteNode, pageNode } from "../layout.mjs";
 
 export function pages(ctx) {
   const n = ctx.providers.providers.length;
-  const title = "ED quizzes and honest comparisons | Rise Not Fall";
+  const title = "ED quizzes, answers and honest comparisons | Rise Not Fall";
   const description = "Judgment-free help for erectile dysfunction: 2-minute quizzes, straight answers and an honest comparison of US telehealth services like BlueChew and Hims.";
   return [
     {

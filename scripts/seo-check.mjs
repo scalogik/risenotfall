@@ -175,14 +175,14 @@ for (const file of htmlFiles) {
     err(f, `page is noindex after launch; add ${path} to noindexAllowed in seo.config.json if intended`);
   }
 
-  if (title.length < 25 || title.length > 60) warn(f, `title is ${title.length} chars (aim for 25-60): "${title}"`);
-  if (!/Rise Not Fall/.test(title)) warn(f, "title does not include the brand name");
+  if (title.length < 25 || title.length > 60) err(f, `title is ${title.length} chars (must be 25-60): "${title}"`);
+  if (!/ \| Rise Not Fall$/.test(title)) err(f, "title must end with \" | Rise Not Fall\"");
   if (titles.has(title)) err(f, `duplicate title with ${titles.get(title)}`);
   titles.set(title, f);
 
   const desc = meta(html, "name", "description")?.content || "";
   if (!desc) err(f, "missing meta description");
-  else if (desc.length < 70 || desc.length > 160) warn(f, `meta description is ${desc.length} chars (aim for 70-160)`);
+  else if (desc.length < 70 || desc.length > 160) err(f, `meta description is ${desc.length} chars (must be 70-160)`);
   if (desc && descs.has(desc)) err(f, `duplicate meta description with ${descs.get(desc)}`);
   descs.set(desc, f);
 

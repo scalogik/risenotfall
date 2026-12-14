@@ -13,7 +13,7 @@ Compiled 2026-12-14 for Rise Not Fall. Read with `BRIEF.md`. Prices and program 
    - **Multi-ingredient "performance" blends** (Rugiet Ready, BraveRx Surge, Quad, Hims 3-in-1) suit men chasing speed, strength or arousal. Note: their extra ingredients, such as apomorphine, have far less evidence than sildenafil or tadalafil.
 4. **Young men are a real ED audience, not just "performance" buyers.** One clinic study found about 1 in 4 men with new ED were 40 or younger. Young men talk about porn, anxiety and "is it in my head?". Fewer than a third of Reddit posters had seen a doctor.
 5. **Paid social for prescription drugs is mostly closed to affiliates.** Meta only allows LegitScript-certified telehealth or pharmacies to promote prescription drugs. Ads promoting our quizzes or education (not the drugs) must target 18+ and avoid sexual framing. **Organic content is the main engine; plan for that.**
-6. **Big email tools ban this category.** Mailchimp prohibits pharmaceutical products and affiliate marketing. Resend prohibits pharmaceutical products. **We need a different provider, or to keep emails strictly educational and link to the site rather than to products.** This needs a decision before building sign-up.
+6. **Mainstream email tools ban this category** (Mailchimp, Resend, Kit and beehiiv all prohibit promoting prescription medicines). **Plan: educational newsletters that link to our own pages, a subscriber list we own in D1, and sending through a raw service such as Amazon SES** (see section 4).
 7. **Validated self-assessment exists, but it's licensed.** The SHIM/IIEF-5 is the standard 5-question ED screener. Clinical copies note it is "adapted by permission" of the publisher. Either get permission, or write our own clearly non-diagnostic questions.
 
 ---
@@ -91,10 +91,17 @@ These were seen listed on affiliate networks. Status and payouts change, so conf
 ### Privacy (from earlier analysis)
 - Ad pixels on ED pages risk FTC action (GoodRx, BetterHelp precedents) and state health-data laws (e.g., Washington). If pixels are used: load them only after consent, never send them quiz answers, and only fire neutral events.
 
-### Email providers
-- **Mailchimp:** prohibits "pharmaceutical products" and lists affiliate marketing among restricted industries. **Not usable.**
-- **Resend:** prohibits "pharmaceutical products, including supplements". Risky for any email that promotes or links to ED medicines.
-- **Action:** pick a provider whose policy allows health or affiliate content, or keep emails purely educational and link to our own pages. Research options before building sign-up.
+### Email providers (checked 2026-12-14)
+Every mainstream newsletter tool checked bans promoting prescription medicines:
+- **Mailchimp:** prohibits "pharmaceutical products"; affiliate marketing is a restricted industry.
+- **Resend:** prohibits "pharmaceutical products, including supplements".
+- **Kit (ConvertKit):** prohibits "online pharmacies or the sale of prescription medicine" and "CPA affiliate type sites".
+- **beehiiv:** prohibits "the promotion or sale of prescription medications" and content "created primarily for affiliate marketing".
+
+**Recommended approach:**
+1. **Newsletter content stays educational** (confidence, anxiety, lifestyle, how treatment works) and links to **our own pages**, never directly to affiliate offers or product sales pages. The affiliate step happens on the site, with disclosure.
+2. **Own the list:** store subscribers in our D1 database (double opt-in, consent recorded, one-click unsubscribe) and send through a raw sending service such as **Amazon SES**. AWS's policy targets spam, abuse and illegal content rather than naming this category, and SES monitors complaint and bounce rates. This keeps us portable if any provider objects.
+3. Re-check the chosen provider's policy before launch, and describe the use case honestly when applying (e.g., for SES production access).
 
 ---
 
@@ -156,7 +163,8 @@ These were seen listed on affiliate networks. Status and payouts change, so conf
 - Affiliate listings: https://www.flexoffers.com/affiliate-programs/bluechew-affiliate-program/ · https://affi.io/m/bluechew · https://affi.io/m/hims-inc- · https://www.cuelinks.com/campaigns/braverx-affiliate-program · https://www.flexoffers.com/affiliate-programs/rugiet-health-affiliate-program/ · https://affi.io/m/rex-md · https://affi.io/m/medvi · https://affi.io/m/lemonaid-health · https://www.affilitizer.com/programs/mangorx.com · https://www.flexoffers.com/affiliate-programs/ro-affiliate-program/ · https://ui.awin.com/merchant-profile/119043
 - Meta drugs and pharmaceuticals ad policy: https://transparency.meta.com/en-us/policies/ad-standards/restricted-goods-services/drugs-pharmaceuticals/ · Health and wellness: https://transparency.meta.com/en-gb/policies/ad-standards/restricted-goods-services/health-wellness
 - TikTok ads healthcare policy: https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals · Community guidelines (integrity): https://www.tiktok.com/community-guidelines/integrity-authenticity/
-- Mailchimp AUP: https://mailchimp.com/legal/acceptable_use/ · Resend AUP: https://resend.com/legal/acceptable-use
+- Mailchimp AUP: https://mailchimp.com/legal/acceptable_use/ · Resend AUP: https://resend.com/legal/acceptable-use · Kit AUP: https://help.kit.com/en/articles/3038130 · beehiiv AUP: https://www.beehiiv.com/aup · Amazon SES review process: https://docs.aws.amazon.com/ses/latest/DeveloperGuide/faqs-enforcement.html
+- Sub-ID formats: Everflow sub1–sub5 https://helpdesk.everflow.io/en/articles/6173403-a-guide-to-parameters-and-macros · Katalys sub_id 1–5 + source https://kb.katalys.com/kb/sourcing-affiliate-links
 - NIDDK ED facts and causes: https://niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/definition-facts · https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/symptoms-causes
 - Young men (Capogrosso 2013): https://www.eurekalert.org/news-releases/757639 · https://medicalxpress.com/news/2013-06-patients-newly-diagnosed-erectile-dysfunction-young.pdf
 - Reddit studies: https://pubmed.ncbi.nlm.nih.gov/32437776/ · https://www.urotoday.com/recent-abstracts/men-s-health/erectile-dysfunction/121660-is-it-all-in-my-head-self-reported-psychogenic-erectile-dysfunction-and-depression-are-common-among-young-men-seeking-advice-on-social-media.html · https://nowtoronto.com/lifestyle/erectile-dysfunction-toronto-men-reddit-mens-health/

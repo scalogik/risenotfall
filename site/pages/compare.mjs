@@ -19,7 +19,7 @@ export function pages(ctx) {
       .map(
         (p) => `<tr>
   <th scope="row">${esc(p.name)}</th>
-  <td class="visit"><a class="btn btn-blue" href="/go/${p.id}?q=compare&amp;p=table" rel="sponsored nofollow">Visit<span class="nm">&nbsp;${esc(p.name)}</span></a><span class="tag">Sponsored</span></td>
+  <td class="visit"><a class="btn btn-blue" href="/go/${p.id}?q=compare&amp;p=table" rel="sponsored nofollow">Visit<span class="nm">${esc(p.name)}</span></a><span class="tag">Sponsored</span></td>
   <td><strong>${range(p.perDose)}</strong></td>
   <td><strong>${range(p.monthly)}</strong></td>
   <td>${p.fdaGeneric ? `<span class="badge fda">Yes, generic tablets</span>` : `<span class="badge comp">Compounded only</span>`}</td>
@@ -100,6 +100,12 @@ ${rows}
     </ul>
     <p>Compounded isn’t automatically worse, and plenty of men prefer a chew or a faster-feeling blend. But you should choose it knowing what it is. The FDA has warned several telehealth brands, including BlueChew in 2025, about marketing compounded ED products as if they were the same as branded drugs.</p>
     <p>Whatever you pick, a licensed clinician reviews your health and medicines before prescribing. ED tablets must never be combined with nitrates.</p>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="wrap">
+    <h2>Head to head</h2>
+    <a class="row-link" href="/compare/rugiet-vs-bluechew-vs-hims"><span><span class="t">Rugiet vs BlueChew vs Hims</span><span class="d">Price per dose, speed, format and FDA status, with a pick for every type of buyer.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
   </div>
 </section>
 <section class="section">

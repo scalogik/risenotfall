@@ -56,6 +56,38 @@
 
   decorate();
 
+  // Newsletter: send without leaving the page, and say plainly what happened.
+  var MSG = {
+    ok: "You’re on the list. We’ll email you to confirm before we send anything.",
+    invalid_email: "That email address doesn’t look right. Check it and try again.",
+    consent_required: "Tick the box to say you’d like the newsletter.",
+    error: "Something went wrong on our side. Please try again in a minute."
+  };
+  var forms = document.querySelectorAll("[data-newsletter]");
+  for (var nf = 0; nf < forms.length; nf++) (function (f) {
+    var msg = f.querySelector(".nl-msg"), btn = f.querySelector('button[type="submit"]');
+    try {
+      var q = new URL(location.href).searchParams;
+      if (q.get("subscribed") === "1") msg.textContent = MSG.ok;
+      if (q.get("subscribe_error") === "1") msg.textContent = MSG.error;
+    } catch (e) {}
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = {};
+      new FormData(f).forEach(function (v, k) { data[k] = v; });
+      btn.disabled = true;
+      fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (r) {
+          msg.textContent = r.ok ? MSG.ok : (MSG[r.error] || MSG.error);
+          f.classList.toggle("done", !!r.ok);
+          if (r.ok) track("subscribe", { q: "newsletter" });
+        })
+        .catch(function () { msg.textContent = MSG.error; })
+        .then(function () { btn.disabled = false; });
+    });
+  })(forms[nf]);
+
   // Phone menu: the three-bar button opens and closes it; Escape, a link or a tap outside closes it.
   var head = document.querySelector(".site-head"), menuBtn = document.querySelector(".menu-btn");
   if (head && menuBtn) {

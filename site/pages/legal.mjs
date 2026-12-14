@@ -4,7 +4,7 @@ import { pageNode, crumbsNode, niceDate, ADDRESS_HTML } from "../layout.mjs";
 const BIZ = "Scalogik LLC";
 const EMAIL = `<a href="mailto:contact@risenotfall.com">contact@risenotfall.com</a>`;
 const STATE = "Wyoming";
-const UPDATED = "2026-12-14";
+const UPDATED = "2026-12-14"; // bump when a policy changes
 
 function legal(path, name, title, description, inner) {
   return {
@@ -82,7 +82,7 @@ ${ADDRESS_HTML}
       "Privacy policy: we collect very little | Rise Not Fall",
       "Rise Not Fall has no accounts, cookies or ad trackers. Quiz answers stay on your device. Here’s the little we do count, and what affiliate links pass on.",
       `
-<p class="callout lime"><strong>The short version:</strong> no accounts, no cookies, no ad pixels. Your quiz answers stay in your browser. We count anonymous daily totals (like “12 clicks to Hims from TikTok today”) that can’t be linked to you.</p>
+<p class="callout lime"><strong>The short version:</strong> no accounts, no cookies, no ad pixels. Your quiz answers stay in your browser. We count anonymous daily totals (like “12 clicks to Hims from TikTok today”) that can’t be linked to you. If you sign up for the newsletter, we keep your email address until you unsubscribe.</p>
 <p>This policy covers risenotfall.com, run by ${BIZ} (“we”). Questions: ${EMAIL}, or write to us at:</p>
 ${ADDRESS_HTML}
 <h2>What stays in your browser</h2>
@@ -103,8 +103,17 @@ ${ADDRESS_HTML}
 <p>Buttons marked Sponsored go through our own short link (/go/…) and then to the service’s affiliate network. The link carries five labels so we can see which pages are useful: channel, quiz or page, a short code for the quiz result (not its name), button position, and a random click number. It never includes your answers or anything that identifies you. Once you reach the service’s site, its own privacy policy applies, including to anything you give it when you sign up.</p>
 <h2>Hosting and security</h2>
 <p>The site is hosted by Cloudflare. Like any web host, Cloudflare processes technical data such as IP addresses to deliver pages and block attacks, under its <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">privacy policy</a>. We don’t copy that data into our database.</p>
-<h2>Analytics and email</h2>
-<p>We don’t use any analytics service or advertising pixels. If we add cookie-less analytics, or start a newsletter, we’ll update this page first and explain exactly what’s stored and why.</p>
+<h2 id="newsletter">Newsletter</h2>
+<p>If you sign up for our newsletter, and only then, we store:</p>
+<ul>
+  <li>your email address;</li>
+  <li>which newsletter you chose and the page you signed up on;</li>
+  <li>the exact wording you agreed to and when;</li>
+  <li>a random code used in confirmation and unsubscribe links.</li>
+</ul>
+<p>We use your email only to send the newsletter. We’ll send a confirmation email first, and nothing else until you confirm. We never sell or share your address. Emails will be sent through Amazon Web Services’ email service, which handles your address only to deliver them. Every email has an unsubscribe link that deletes your address from our list straight away, or you can email ${EMAIL} to be removed.</p>
+<h2>Analytics</h2>
+<p>We don’t use any analytics service or advertising pixels. If we add cookie-less analytics, we’ll update this page first and explain exactly what’s stored and why.</p>
 <h2>Your rights</h2>
 <p>US privacy laws, including state health-data laws such as Washington’s My Health My Data Act, give you rights over personal and consumer health data, such as access and deletion. Because we don’t collect data that identifies you, there is usually nothing to request, but you can contact us any time.</p>
 <h2>Children</h2>

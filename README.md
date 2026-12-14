@@ -75,6 +75,23 @@ SELECT quiz, event, SUM(n) AS n FROM funnel_counts
 WHERE day >= date('now','-7 day') GROUP BY quiz, event ORDER BY quiz, event;
 ```
 
+## Newsletter
+
+- Signup forms come from `site/newsletter.mjs` and post to `POST /api/subscribe` (works without JavaScript too).
+- Each signup stores: email, segment, page, the exact consent wording and time, and a random token. Status stays `pending` until the confirmation email (double opt-in) is sent and clicked. No IP addresses or user agents.
+- `GET /api/unsubscribe?t=<token>` deletes the subscriber completely.
+- Sending is not built yet: it will go through Amazon SES once the AWS account exists. Until then, signups wait as `pending`.
+- Needs `migrations/0002_subscribers.sql` run in the D1 console.
+
+```sql
+-- How many people are waiting, by list and page
+SELECT segment, source, COUNT(*) AS n FROM subscribers GROUP BY segment, source ORDER BY n DESC;
+```
+
+## Head-to-head pages
+
+`site/pages/vs.mjs` holds the "X vs Y vs Z" pages (one entry each, served at `/compare/<slug>`). Prices and products come from `providers.json`. Affiliate clicks from these pages are tracked with sub2 `vs` and sub3 = the page slug.
+
 ## Launch checklist
 
 - [ ] Run `migrations/0001_counts.sql` in the D1 console (until then, clicks redirect fine but aren't counted).

@@ -290,4 +290,6 @@
   // and /quiz/x?s=tt from social bios (site.js records the tag, then tidies the URL).
   if (location.hash === "#start" || RNF.fromSocialLink) open();
   else document.documentElement.classList.remove("qz-pending");
+  // A quiz link clicked while already on this quiz's page only changes the #hash, so open from here too.
+  window.addEventListener("hashchange", function () { if (location.hash === "#start" && !overlay) open(); });
 })();

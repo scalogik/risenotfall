@@ -38,17 +38,36 @@ strong{font-weight:700}
 .skip:focus{left:8px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* header */
-.site-head{position:sticky;top:0;z-index:20;background:rgba(245,245,240,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:2px solid var(--ink)}
+/* header: black bar, lime mark, white wordmark with a lime "Not" */
+.site-head{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.logo{font:900 1.2rem/1 var(--head);letter-spacing:-.02em;color:var(--ink);text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;min-height:48px}
-.logo:hover{color:var(--ink)}
-.logo-mark{width:30px;height:30px;flex:none}
-.main-nav{display:none;gap:4px}
-.main-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding:12px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
-.main-nav a:hover,.main-nav a[aria-current=page]{background:var(--ink);color:#fff}
-.head-right{display:flex;align-items:center;gap:8px}
-@media(min-width:860px){.main-nav{display:flex}}
+.site-head :focus-visible{outline-color:var(--lime)}
+.logo{font:900 1.2rem/1 var(--head);letter-spacing:-.02em;color:#fff;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;min-height:48px}
+.logo:hover{color:#fff}
+.logo .not{color:var(--lime)}
+.logo-mark{width:32px;height:32px;flex:none}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;flex:none}
+.menu-btn:hover{background:#fff;color:var(--ink)}
+.menu-btn .cross{display:none}
+.site-head.open .menu-btn .bars{display:none}
+.site-head.open .menu-btn .cross{display:inline}
+/* phone menu: a black panel under the bar */
+.main-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--ink);padding:4px 20px 20px;border-top:1px solid #2A2A2A;max-height:calc(100vh - 68px);overflow-y:auto}
+.site-head.open .main-nav{display:flex}
+.main-nav a{color:#fff;text-decoration:none;font:600 1.1rem/1.2 var(--body);padding:15px 4px;min-height:52px;display:flex;align-items:center;border-bottom:1px solid #2A2A2A}
+.main-nav a:last-child{border-bottom:0}
+.main-nav a:hover{color:var(--lime)}
+.main-nav a[aria-current=page]{color:var(--lime)}
+.main-nav .desktop-only{display:none}
+@media(min-width:860px){
+  .menu-btn{display:none}
+  .main-nav{display:flex;position:static;flex-direction:row;gap:4px;padding:0;border:0;background:none;max-height:none;overflow:visible}
+  .main-nav a{font-size:.95rem;padding:12px 14px;min-height:48px;border:0;border-radius:999px}
+  .main-nav a:hover{background:var(--lime);color:var(--ink)}
+  .main-nav a[aria-current=page]{background:#fff;color:var(--ink)}
+  .main-nav .mobile-only{display:none}
+  .main-nav .desktop-only{display:flex}
+}
 
 /* stickers, chips, labels */
 .sticker{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--lime);color:var(--ink);font:700 .85rem/1.2 var(--body);transform:rotate(-2deg);margin-bottom:18px}

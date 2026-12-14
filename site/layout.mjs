@@ -30,17 +30,23 @@ export function niceDate(iso) {
 
 export const ARROW = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-const MARK = `<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#2B4BFF"/><path d="M20 40 32 24l12 16" stroke="#D4F25A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const MARK = `<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#D4F25A"/><path d="M20 40 32 24l12 16" stroke="#111111" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 // On quiz pages: if the visitor came by a direct quiz link (#start or a social ?s= tag), paint the quiz
 // colour until quiz.js opens the first question. Removed after 3s as a safety net if the script fails.
 const QUIZ_PENDING = `<script>(function(){var l=location,d=document.documentElement;if(l.hash==="#start"||/[?&]s=(tt|ig|fb|rd|qa|yt)(&|$)/.test(l.search)){d.classList.add("qz-pending");setTimeout(function(){d.classList.remove("qz-pending")},3000)}})()</script>
 `;
 
+// Main menu. Items marked mobile only show in the phone menu, where there's room for every quiz.
 const NAV = [
-  ["/#quizzes", "Quizzes"],
+  ["/quiz/physical-or-mental#start", "Physical or mental?", "mobile"],
+  ["/quiz/performance#start", "Performance profile", "mobile"],
+  ["/quiz/performance-anxiety#start", "Beat the nerves", "mobile"],
+  ["/quiz/find-your-match#start", "Which service fits me?", "mobile"],
+  ["/#quizzes", "Quizzes", "desktop"],
   ["/compare", "Compare"],
   ["/how-we-rank", "How we rank"],
+  ["/about", "About", "mobile"],
 ];
 
 const FOOT_NAV = [
@@ -123,7 +129,7 @@ export function render(p, ctx) {
 ${robots}<title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#F5F5F0">
+<meta name="theme-color" content="#111111">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -147,8 +153,9 @@ ${(p.scripts || []).includes("quiz.js") ? QUIZ_PENDING : ""}${p.head || ""}</hea
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="/">${MARK}<span>Rise Not Fall</span></a>
-    <nav class="main-nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${current(h)}>${t}</a>`).join("")}</nav>
+    <a class="logo" href="/">${MARK}<span>Rise <span class="not">Not</span> Fall</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bars" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="cross" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">${NAV.map(([h, t, only]) => `<a href="${h}"${current(h)}${only ? ` class="${only}-only"` : ""}>${t}</a>`).join("")}</nav>
   </div>
 </header>
 <main id="main">

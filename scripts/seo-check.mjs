@@ -263,6 +263,12 @@ for (const must of ["favicon.svg", "apple-touch-icon.png", "site.webmanifest", "
   if (!existsSync(join(PUB, must))) err(must, "missing");
 }
 
+// ---------- scripts ----------
+// A syntax error in a shared script would break every quiz, so it blocks the deploy.
+for (const file of files.filter((f) => f.endsWith(".js"))) {
+  try { new Function(readFileSync(file, "utf8")); } catch (e) { err(rel(file), `JavaScript syntax error: ${e.message}`); }
+}
+
 // ---------- report ----------
 const mode = PRELAUNCH ? "PRELAUNCH (noindex enforced)" : "LIVE (indexing enforced)";
 console.log(`SEO check: ${htmlFiles.length} page(s), mode ${mode}`);

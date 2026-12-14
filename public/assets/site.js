@@ -56,6 +56,21 @@
 
   decorate();
 
+  // Phone menu: the three-bar button opens and closes it; Escape, a link or a tap outside closes it.
+  var head = document.querySelector(".site-head"), menuBtn = document.querySelector(".menu-btn");
+  if (head && menuBtn) {
+    var setMenu = function (open) {
+      head.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    menuBtn.addEventListener("click", function () { setMenu(!head.classList.contains("open")); });
+    head.addEventListener("keydown", function (e) { if (e.key === "Escape" && head.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+    document.addEventListener("click", function (e) { if (head.classList.contains("open") && !head.contains(e.target)) setMenu(false); });
+    var navLinks = head.querySelectorAll(".main-nav a");
+    for (var nl = 0; nl < navLinks.length; nl++) navLinks[nl].addEventListener("click", function () { setMenu(false); });
+  }
+
   // Wide tables: show the "More columns" cue and edge fade only while there is more to see.
   var blocks = document.querySelectorAll("[data-table-block]");
   for (var t = 0; t < blocks.length; t++) (function (b) {

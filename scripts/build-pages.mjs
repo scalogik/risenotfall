@@ -62,11 +62,13 @@ for (const p of pages) {
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
 }
-// 404.html is hand-written; keep its stylesheet link on the current version.
+// 404.html is hand-written; keep its stylesheet and script links on the current version.
 {
   const f = join(PUB, "404.html");
   const html = readFileSync(f, "utf8");
-  const next = html.replace(/\/assets\/site\.css(\?v=[0-9a-f]*)?"/, `/assets/site.css?v=${v["site.css"]}"`);
+  const next = html
+    .replace(/\/assets\/site\.css(\?v=[0-9a-f]*)?"/, `/assets/site.css?v=${v["site.css"]}"`)
+    .replace(/\/assets\/site\.js(\?v=[0-9a-f]*)?"/, `/assets/site.js?v=${v["site.js"]}"`);
   if (check && next !== html) { console.log("out of date: 404.html"); stale++; }
   else if (!check) writeFileSync(f, next);
 }

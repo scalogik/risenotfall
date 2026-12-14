@@ -43,9 +43,9 @@ strong{font-weight:700}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
 .site-head :focus-visible{outline-color:var(--lime)}
 .logo{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}
-/* One SVG: icon and capital letters share the same height, so they always line up. */
-.logo img{display:block;height:22px;width:auto}
-@media(min-width:860px){.logo img{height:30px}}
+/* One SVG: the icon is 1.45x the capital height and the words are centred on it. */
+.logo img{display:block;height:30px;width:auto}
+@media(min-width:860px){.logo img{height:40px}}
 .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin-right:-10px;border:0;border-radius:12px;background:none;color:var(--lime);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
 .menu-btn svg{width:28px;height:28px}
 .menu-btn .cross{display:none}

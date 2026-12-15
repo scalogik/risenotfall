@@ -1,0 +1,35 @@
+{
+ "out": "out/full/Theo k - Veo 3.1 Fast.mp4",
+ "workdir": "out/full/tmp_veo",
+ "hook": [
+  "She replied \u201ck\u201d.",
+  "I've drafted my will."
+ ],
+ "hook_until": 2.6,
+ "shots": [
+  {
+   "file": "out/full/clips/veo-3.1-fast_1.mp4",
+   "start": 0,
+   "end": 7.0,
+   "line": "She replied *\u201ck\u201d*. Just *\u201ck\u201d*. I've already drafted my *will.*"
+  },
+  {
+   "file": "out/full/clips/veo-3.1-fast_2b.mp4",
+   "start": 0,
+   "end": 8.0,
+   "line": "Lowercase *k?* Annoyed. No period? *Furious.* Two hours later? She's telling her *mom.*"
+  },
+  {
+   "file": "out/full/clips/veo-3.1-fast_3.mp4",
+   "start": 0,
+   "end": 5.9,
+   "line": "She sent a *heart.* Is that *sarcastic?*"
+  }
+ ],
+ "endcard": {
+  "title": "Overthinker?",
+  "sub": "Take the free 2-minute quiz",
+  "cta": "LINK IN BIO",
+  "dur": 2.2
+ }
+}

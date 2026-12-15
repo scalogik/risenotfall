@@ -30,3 +30,17 @@ Stylized 3D test (S1 on Grok Lite and Veo Lite): both clean and consistent. Phot
 ## Spend
 
 Total on the key after round 1: $10.35 (images $1.54, video $8.81).
+
+# Round 2: full video "Theo Overthinks: 'k'" (2026-12-15)
+
+Same 3 shots (8 + 8 + 6 s) per model, edited with `social/pipeline/assemble.py` (hook text 0–2.6 s, captions, end card, -14 LUFS). Specs: `social/pipeline/specs/theo_k_*.json`.
+
+| Model | Shots | Cost | Problems | Final length |
+|---|---|---|---|---|
+| Veo 3.1 Fast | 3 + 1 redo | $3.00 | Shot 2 first take: single-finger count with the back of the hand reads as a middle finger. Redone with "palm facing camera, index finger first". | 23.2 s |
+| HappyWan | 3 | $2.20 | None seen; slow (about 6 min per shot) | 22.7 s |
+| Seedance 2.5 | 0 | $0 | Refused the Seedream-made Theo frame (realistic-face filter). Not pursued. | — |
+
+**QC rule added:** zoom into every hand gesture before publishing. A model counting on its fingers can produce a single raised middle finger.
+
+Round 2 total: $5.30 (incl. 2 Seedream frames $0.09, transcription $0.01).

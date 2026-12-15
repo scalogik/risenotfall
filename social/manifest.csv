@@ -1,0 +1,3 @@
+creative_id,series,character,angle,hook,model,cost_usd,recycled_from,channel_tag,status,date
+TT-OVT-001-A,S1 Theo Overthinks,theo,Overthinker / texting spiral,"She replied ""k"". I've drafted my will.",google/veo-3.1-fast,3.00,keyframes theo_phone/theo_talking/theo_tic,tt|ig|yt|fb,draft - model test,2026-12-15
+TT-OVT-001-B,S1 Theo Overthinks,theo,Overthinker / texting spiral,"She replied ""k"". I've drafted my will.",alibaba/happywan,2.20,keyframes theo_phone/theo_talking/theo_tic,tt|ig|yt|fb,draft - model test,2026-12-15

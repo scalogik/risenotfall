@@ -1,22 +1,22 @@
 {
   "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "providers": [
     {
       "id": "bluechew",
       "name": "BlueChew",
       "site": "https://bluechew.com/",
-      "summary": "Chewable tablets you take when you need them. The cheapest, simplest first step.",
-      "bestFor": "First-timers, as-needed use, and men whose issue is mostly nerves or situational.",
+      "summary": "Compounded tablets that dissolve under the tongue, plus a daily chewable. Plans start at about $30 a month.",
+      "bestFor": "Men who want a simple monthly plan and an under-the-tongue tablet, and don’t mind a compounded product.",
       "monthly": {
-        "low": 20,
+        "low": 30,
         "high": 135,
-        "note": "Plans by tablet count; combination chews cost more."
+        "note": "BlueChew says plans start at $30 a month and larger SIL, TAD, MAX or VMAX packs reach about $135. GOLD costs more (about $75–$269 a month on BlueChew’s cost page)."
       },
       "perDose": {
-        "low": 2,
-        "high": 18,
-        "note": "About $2–$5 per chew for SIL/TAD/DailyTAD; GOLD combo about $7–$18."
+        "low": 3,
+        "high": 20,
+        "note": "Approximate. BlueChew lists sildenafil from about $2.65–$2.94 a dose, but its own plan examples work out nearer $4–$5; MAX from $5.63; GOLD from $7.30, and up to about $20 for the strongest GOLD."
       },
       "fdaGeneric": false,
       "ongoingCare": {
@@ -27,69 +27,124 @@
         "offered": false,
         "note": ""
       },
-      "fastOnset": null,
+      "fastOnset": "BlueChew says its under-the-tongue tablets can start working in about 15 minutes.",
       "pros": [
-        "Lowest entry price",
-        "Chewable, no water needed",
-        "Simple monthly plans you can pause"
+        "Plans from about $30 a month",
+        "Dissolves under the tongue, no water needed",
+        "Plans you can pause or cancel, BlueChew says"
       ],
       "cons": [
         "All products are compounded, not FDA-approved",
-        "No standard swallowed generic tablets"
+        "No FDA-approved generic tablets",
+        "BlueChew’s own pages disagree on which products new customers can choose"
       ],
       "products": [
         {
-          "id": "bc-sil",
-          "name": "BlueChew SIL",
-          "actives": [
-            "sildenafil"
-          ],
-          "format": "chewable",
           "dosing": [
             "as-needed"
           ],
           "fda": "compounded",
           "multi": false,
+          "id": "bc-sil",
+          "name": "BlueChew SIL",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "sublingual",
           "perDose": {
             "low": 3,
             "high": 5
           }
         },
         {
-          "id": "bc-tad",
-          "name": "BlueChew TAD",
-          "actives": [
-            "tadalafil"
-          ],
-          "format": "chewable",
           "dosing": [
             "as-needed"
           ],
           "fda": "compounded",
           "multi": false,
+          "id": "bc-tad",
+          "name": "BlueChew TAD",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "sublingual",
           "perDose": {
             "low": 3,
             "high": 6
           }
         },
         {
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": false,
+          "id": "bc-var",
+          "name": "BlueChew VAR",
+          "actives": [
+            "vardenafil"
+          ],
+          "format": "sublingual",
+          "perDose": null,
+          "priceText": "About $30–$130 a month, BlueChew says"
+        },
+        {
+          "dosing": [
+            "daily"
+          ],
+          "fda": "compounded",
+          "multi": false,
           "id": "bc-dailytad",
           "name": "BlueChew DailyTAD",
           "actives": [
             "tadalafil"
           ],
           "format": "chewable",
-          "dosing": [
-            "daily"
-          ],
-          "fda": "compounded",
-          "multi": false,
           "perDose": {
-            "low": 2,
-            "high": 3
+            "low": 3,
+            "high": 4
           }
         },
         {
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "id": "bc-max",
+          "name": "BlueChew MAX",
+          "actives": [
+            "sildenafil",
+            "tadalafil"
+          ],
+          "format": "sublingual",
+          "perDose": {
+            "low": 5.63,
+            "high": 10
+          }
+        },
+        {
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "id": "bc-vmax",
+          "name": "BlueChew VMAX",
+          "actives": [
+            "vardenafil",
+            "tadalafil"
+          ],
+          "format": "sublingual",
+          "perDose": null,
+          "priceText": "About $40–$135 a month, BlueChew says"
+        },
+        {
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
           "id": "bc-gold",
           "name": "BlueChew GOLD",
           "actives": [
@@ -99,14 +154,9 @@
             "apomorphine"
           ],
           "format": "sublingual",
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": true,
           "perDose": {
-            "low": 7,
-            "high": 18
+            "low": 7.3,
+            "high": 20
           }
         }
       ],
@@ -116,8 +166,12 @@
           "url": "https://bluechew.com/our-stories/bluechew-cost-what-you-need-to-know"
         },
         {
-          "title": "BlueChew: GOLD cost per dose",
-          "url": "https://bluechew.com/our-stories/bluechew-gold-worth-price-cost"
+          "title": "BlueChew: what is BlueChew (Dec 2026)",
+          "url": "https://bluechew.com/blogs/lifestyle/what-is-bluechew"
+        },
+        {
+          "title": "The ED Watch: BlueChew review (checked Dec 2026)",
+          "url": "https://www.theedwatch.com/reviews/providers/bluechew"
         },
         {
           "title": "FDA warning letter to BlueChew (Sep 2025)",
@@ -132,14 +186,14 @@
       "summary": "The widest range, including FDA-approved generic sildenafil and tadalafil, with ongoing provider messaging.",
       "bestFor": "Men who want the standard, well-studied option, daily tadalafil, or ongoing check-ins with a provider.",
       "monthly": {
-        "low": 16,
-        "high": 82,
-        "note": "From about $16 for four sildenafil doses; daily tadalafil about $79–$82 a month."
+        "low": 22,
+        "high": 80,
+        "note": "Hims lists generic sildenafil from $22 a month and daily tadalafil from $40 a month; 10 as-needed tadalafil doses are about $80."
       },
       "perDose": {
-        "low": 3,
+        "low": 1,
         "high": 10,
-        "note": "Generic sildenafil from about $4 a dose; daily tadalafil under $3 a day; Hard Mints about $8."
+        "note": "Daily tadalafil works out under $2 a day; generic sildenafil about $4–$10 a dose; Hard Mints about $2–$6 a use."
       },
       "fdaGeneric": true,
       "ongoingCare": {
@@ -192,8 +246,8 @@
           "fda": "fda-generic",
           "multi": false,
           "perDose": {
-            "low": 3,
-            "high": 9
+            "low": 1,
+            "high": 10
           }
         },
         {
@@ -210,8 +264,8 @@
           "fda": "compounded",
           "multi": true,
           "perDose": {
-            "low": 8,
-            "high": 8
+            "low": 2,
+            "high": 6
           }
         },
         {
@@ -236,6 +290,14 @@
         {
           "title": "Hims: sildenafil",
           "url": "https://www.hims.com/erectile-dysfunction/sildenafil"
+        },
+        {
+          "title": "Hims: tadalafil",
+          "url": "https://www.hims.com/erectile-dysfunction/tadalafil"
+        },
+        {
+          "title": "Hims: Hard Mints",
+          "url": "https://www.hims.com/erectile-dysfunction/chewable-ed-meds"
         },
         {
           "title": "Hims: Cialis and tadalafil prices",

@@ -26,6 +26,9 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Keep variables set in the Cloudflare dashboard when deploying. Without this, every deploy deletes
+  // plain-text dashboard variables (Secrets always survive), which silently stopped the newsletter once.
+  "keep_vars": true,
   // Newsletter sender (src/newsletter/): confirmation emails, due issues, expiry of unconfirmed signups.
   "triggers": {
     "crons": ["* * * * *"]

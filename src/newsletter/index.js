@@ -146,7 +146,10 @@ export async function runNewsletter(env) {
   // Unconfirmed signups whose confirmation email went out more than PENDING_DAYS ago.
   await env.DB.prepare("DELETE FROM subscribers WHERE status = 'pending' AND confirm_sent_at IS NOT NULL AND confirm_sent_at < ?1")
     .bind(ago(PENDING_DAYS * 24 * HOUR)).run();
-  if (!sesConfigured(env)) return { status: "not_configured" };
+  if (!sesConfigured(env)) {
+    console.warn("newsletter: not sending, AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY is missing from the Worker's variables");
+    return { status: "not_configured" };
+  }
 
   let budget = BATCH;
   const report = { confirmations: 0, issues: {} };

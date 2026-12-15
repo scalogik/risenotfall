@@ -15,8 +15,8 @@
 export const ISSUES = [
   {
     id: "2026-12-welcome",
-    status: "draft",
-    sendAfter: "2026-12-21T16:00:00Z",
+    status: "test",
+    sendAfter: "2026-12-15T14:00:00Z",
     segments: ["all"],
     subject: "Straight answers, no awkwardness",
     title: "Welcome to Rise Not Fall",

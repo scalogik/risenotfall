@@ -155,7 +155,14 @@ export function pages(ctx) {
   const quiz = ctx.quizzes[QUIZ];
   const title = "Sexual performance quiz: what kind are you? | Rise Not Fall";
   const description = "Six quick questions on what you’d upgrade, your timing and your budget. Find your performance profile, what actually works for it, and options that fit.";
-  const q = { id: QUIZ, title: "Performance profile", base: BASE, length: "90-second" };
+  const q = {
+    id: QUIZ, title: "Performance profile", base: BASE, length: "90-second",
+    newsletter: {
+      segment: "performance",
+      title: "The performance playbook",
+      text: "Five short emails over the next 10 days: lasting longer, timing, what actually works and what’s hype. Then our occasional newsletter. Discreet subject lines, no spam, unsubscribe any time.",
+    },
+  };
   const out = [
     {
       path: BASE,

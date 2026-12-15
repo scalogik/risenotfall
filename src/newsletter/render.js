@@ -126,14 +126,15 @@ How we handle your email: ${SITE}/privacy#newsletter`;
 }
 
 /** A newsletter issue for one subscriber. token is theirs (unsubscribe link). */
-export function issueEmail(issue, { token, test = false }) {
+export function issueEmail(issue, { token, test = false, series }) {
   const unsub = `${SITE}/api/unsubscribe?t=${token}`;
   const body = renderBody(issue.body);
   const subject = (test ? "[TEST] " : "") + issue.subject;
   const address = POSTAL_ADDRESS || "[postal address missing: issues can’t be sent until it’s added]";
   const content = `<h1 style="${HEAD}font-size:28px;line-height:1.15;margin:0 0 16px;">${esc(issue.title || issue.subject)}</h1>\n${body.html}`;
+  const seriesLine = series ? `Welcome email ${series.n} of ${series.of}. ` : "";
   const footer = `<p style="margin:0 0 8px;">${esc(DISCLAIMER)}</p>
-<p style="margin:0 0 8px;">You’re getting this because you signed up for the Rise Not Fall newsletter at risenotfall.com and confirmed your email. <a href="${esc(unsub)}" style="color:${C.soft};font-weight:700;">Unsubscribe</a> and we delete your address straight away.</p>
+<p style="margin:0 0 8px;">${seriesLine}You’re getting this because you signed up for the Rise Not Fall newsletter at risenotfall.com and confirmed your email. <a href="${esc(unsub)}" style="color:${C.soft};font-weight:700;">Unsubscribe</a> and we delete your address straight away.</p>
 <p style="margin:0;">Rise Not Fall · ${esc(address)}</p>`;
   const text = `${(issue.title || issue.subject).toUpperCase()}
 
@@ -142,7 +143,7 @@ ${body.text}
 ---
 ${DISCLAIMER_TEXT}
 
-You're getting this because you signed up for the Rise Not Fall newsletter at risenotfall.com and confirmed your email. Unsubscribe (deletes your address straight away): ${unsub}
+${seriesLine}You're getting this because you signed up for the Rise Not Fall newsletter at risenotfall.com and confirmed your email. Unsubscribe (deletes your address straight away): ${unsub}
 
 Rise Not Fall · ${address.replace(/’/g, "'")}`;
   return {

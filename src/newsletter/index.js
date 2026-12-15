@@ -4,6 +4,7 @@
 
 import { AWS_REGION, BATCH, EVENTS_TOPIC, PENDING_DAYS, POSTAL_ADDRESS, RESEND_HOURS, SEGMENTS } from "./config.js";
 import { ISSUES } from "./issues.js";
+import { SEQUENCES } from "./sequences.js";
 import { confirmEmail, issueEmail, esc } from "./render.js";
 import { sendEmail, sesConfigured } from "./ses.js";
 import { isSnsUrl, verifySns } from "./sns.js";
@@ -12,6 +13,7 @@ const TOKEN = /^[0-9a-f]{48}$/;
 const TEST_TOKEN = "0".repeat(48); // used in test sends; matches no subscriber
 const ago = (ms) => new Date(Date.now() - ms).toISOString();
 const HOUR = 3600e3;
+const DAY = 24 * HOUR;
 
 // ---------- pages shown by /api/confirm and /api/unsubscribe ----------
 export function page(title, text, extra = "") {
@@ -76,12 +78,17 @@ export async function confirmPost(request, env, ctx, url) {
     if (r.meta.changes !== 1) {
       const row = await findByToken(env, t);
       if (!row) return page("Link not recognized", EXPIRED);
+    } else {
+      // Start the welcome chain: email 1 goes out on the next run (within a minute) once it's approved.
+      await env.DB.prepare("UPDATE subscribers SET seq_step = 0, seq_next_at = ?1 WHERE token = ?2")
+        .bind(new Date().toISOString(), t).run()
+        .catch((e) => console.error("welcome chain start failed", e.message));
     }
   } catch (e) {
     console.error("confirm failed", e.message);
     return page("Something went wrong", "We couldn’t confirm that just now. Please try the link again in a minute.");
   }
-  return page("You’re in", "Thanks for confirming. Our next email will be the newsletter itself. Every email has a one-click unsubscribe link.");
+  return page("You’re in", "Thanks for confirming. You’re on the list, and every email we send has a one-click unsubscribe link.");
 }
 
 // ---------- /api/unsubscribe ----------
@@ -141,18 +148,42 @@ export async function sesEvents(request, env) {
   return ok();
 }
 
-// ---------- the cron: confirmations backlog, then issues ----------
+// ---------- the cron: confirmations, tests, welcome chains, then issues ----------
+
+const PLACEHOLDER = "TOKENPLACEHOLDERTOKENPLACEHOLDERTOKENPLACEHOLDER"; // swapped for each subscriber's token
+
+/** Renders an email once per run; personalise() swaps in each subscriber's unsubscribe token. */
+function renderOnce(cache, item, opts) {
+  if (!cache.has(item.id)) cache.set(item.id, issueEmail(item, { ...opts, token: PLACEHOLDER }));
+  const m = cache.get(item.id);
+  return (token) => ({
+    subject: m.subject,
+    html: m.html.replaceAll(PLACEHOLDER, token),
+    text: m.text.replaceAll(PLACEHOLDER, token),
+    headers: m.headers.map((h) => ({ Name: h.Name, Value: h.Value.replaceAll(PLACEHOLDER, token) })),
+  });
+}
+
+/** Every chain email, with its list and position, for tests and checks. */
+export function chainEmails() {
+  const out = [];
+  for (const [segment, emails] of Object.entries(SEQUENCES)) emails.forEach((e, i) => out.push({ ...e, segment, step: i, of: emails.length }));
+  return out;
+}
+
 export async function runNewsletter(env) {
   // Unconfirmed signups whose confirmation email went out more than PENDING_DAYS ago.
   await env.DB.prepare("DELETE FROM subscribers WHERE status = 'pending' AND confirm_sent_at IS NOT NULL AND confirm_sent_at < ?1")
-    .bind(ago(PENDING_DAYS * 24 * HOUR)).run();
+    .bind(ago(PENDING_DAYS * DAY)).run();
   if (!sesConfigured(env)) {
     console.warn("newsletter: not sending, AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY is missing from the Worker's variables");
     return { status: "not_configured" };
   }
 
   let budget = BATCH;
-  const report = { confirmations: 0, issues: {} };
+  const report = { confirmations: 0, tests: [], welcome: 0, issues: {} };
+  const stop = (r) => ({ ...report, stopped: r.code || r.status });
+  const now = Date.now();
 
   // 1. Confirmation emails not sent yet (signups from before AWS was connected, or a failed first try).
   const { results: waiting } = await env.DB.prepare(
@@ -162,61 +193,96 @@ export async function runNewsletter(env) {
     const r = await sendConfirmation(env, row);
     budget--;
     if (r.ok && !r.skipped) report.confirmations++;
-    // Stop confirmations for this run but still try issues: in the SES sandbox, confirmations to unverified
-    // addresses fail while the owner's (verified) test address still works.
+    // Stop confirmations for this run but go on: in the SES sandbox, confirmations to unverified addresses
+    // fail while the owner's test address still works.
     if (!r.ok && r.retry) { report.confirmationsPaused = r.code || r.status; break; }
   }
 
-  // 2. Issues that are due.
-  const now = Date.now();
+  // 2. Test copies to the owner: every issue or chain email set to "test" that hasn't had its test yet.
+  const { results: testRows } = await env.DB.prepare("SELECT issue FROM newsletter_runs WHERE mode = 'test' AND finished_at IS NOT NULL").all();
+  const tested = new Set(testRows.map((x) => x.issue));
+  const chain = chainEmails();
+  const toTest = [
+    ...ISSUES.filter((x) => x.status === "test" && Date.parse(x.sendAfter) <= now),
+    ...chain.filter((x) => x.status === "test"),
+  ].filter((x) => !tested.has(x.id));
+  if (toTest.length && !env.NEWSLETTER_TEST_TO) console.error("newsletter: NEWSLETTER_TEST_TO not set, so no tests (and nothing new goes live)");
+  for (const item of toTest) {
+    if (!env.NEWSLETTER_TEST_TO || budget <= 0) break;
+    const series = item.segment ? { n: item.step + 1, of: item.of } : undefined;
+    const r = await sendEmail(env, { to: env.NEWSLETTER_TEST_TO.trim(), ...issueEmail(item, { token: TEST_TOKEN, test: true, series }), tag: "test" });
+    budget--;
+    if (!r.ok) { if (r.retry) return stop(r); continue; }
+    const t = new Date().toISOString();
+    await env.DB.prepare(
+      `INSERT INTO newsletter_runs (issue, mode, last_id, sent, failed, started_at, finished_at) VALUES (?1, 'test', 0, 1, 0, ?2, ?2)
+       ON CONFLICT (issue, mode) DO UPDATE SET sent = sent + 1, finished_at = ?2`,
+    ).bind(item.id, t).run();
+    tested.add(item.id);
+    report.tests.push(item.id);
+  }
+
+  // 3. Welcome chains: each confirmed subscriber gets the next email of their list's chain when it's due,
+  //    but only emails set to "send" whose test already went out in an earlier run.
+  const live = chain.filter((x) => x.status === "send" && tested.has(x.id) && !report.tests.includes(x.id));
+  if (live.length && budget > 0 && POSTAL_ADDRESS) {
+    const { results: due } = await env.DB.prepare(
+      `SELECT id, email, token, segment, seq_step FROM subscribers
+       WHERE status = 'confirmed' AND seq_next_at IS NOT NULL AND seq_next_at <= ?1
+         AND (segment || ':' || seq_step) IN (SELECT value FROM json_each(?2))
+       ORDER BY seq_next_at LIMIT ?3`,
+    ).bind(new Date(now).toISOString(), JSON.stringify(live.map((x) => `${x.segment}:${x.step}`)), budget).all();
+    const cache = new Map();
+    let failedInRow = 0;
+    for (const s of due) {
+      const emails = SEQUENCES[s.segment];
+      const item = emails[s.seq_step];
+      const mail = renderOnce(cache, item, { series: { n: s.seq_step + 1, of: emails.length } })(s.token);
+      const r = await sendEmail(env, { to: s.email, ...mail, tag: "welcome" });
+      budget--;
+      failedInRow = r.ok ? 0 : failedInRow + 1;
+      // Several final failures in a row point at a problem with the email, not the addresses: pause, don't skip people.
+      if (!r.ok && (r.retry || failedInRow >= 3)) return stop(r);
+      const next = emails[s.seq_step + 1];
+      const nextAt = next ? new Date(Date.now() + next.afterDays * DAY).toISOString() : null; // null: chain finished
+      await env.DB.prepare("UPDATE subscribers SET seq_step = seq_step + 1, seq_next_at = ?1 WHERE id = ?2 AND seq_step = ?3")
+        .bind(nextAt, s.id, s.seq_step).run();
+      if (r.ok) report.welcome++;
+    }
+  } else if (live.length && !POSTAL_ADDRESS) console.error("newsletter: POSTAL_ADDRESS is empty in src/newsletter/config.js, welcome emails not sent");
+
+  // 4. One-off issues set to "send", to every confirmed subscriber in their lists, at most once each.
   for (const issue of ISSUES) {
     if (budget <= 0) break;
-    if (!["test", "send"].includes(issue.status) || !(Date.parse(issue.sendAfter) <= now)) continue;
-    const run = (mode) => env.DB.prepare("SELECT last_id, finished_at FROM newsletter_runs WHERE issue = ?1 AND mode = ?2").bind(issue.id, mode).first();
-
-    const test = await run("test");
-    if (issue.status === "send" && (!test || !test.finished_at)) {
-      // Safety: the list only gets an issue whose test the owner has already received (status "test" deployed first).
+    if (issue.status !== "send" || !(Date.parse(issue.sendAfter) <= now)) continue;
+    if (!tested.has(issue.id) || report.tests.includes(issue.id)) {
+      // Safety: the list only gets an issue whose test the owner already received (status "test" deployed first).
       console.error(`issue ${issue.id}: set to "send" but its test was never sent. Deploy it with status "test" first.`);
-      continue;
-    }
-    if (issue.status === "test") {
-      if (test && test.finished_at) continue;
-      if (!env.NEWSLETTER_TEST_TO) { console.error(`issue ${issue.id}: NEWSLETTER_TEST_TO not set, so no test (and no send)`); continue; }
-      const r = await sendEmail(env, { to: env.NEWSLETTER_TEST_TO, ...issueEmail(issue, { token: TEST_TOKEN, test: true }), tag: "test" });
-      budget--;
-      if (!r.ok) { if (r.retry) return { ...report, stopped: r.code || r.status }; continue; }
-      const t = new Date().toISOString();
-      await env.DB.prepare(
-        `INSERT INTO newsletter_runs (issue, mode, last_id, sent, failed, started_at, finished_at) VALUES (?1, 'test', 0, 1, 0, ?2, ?2)
-         ON CONFLICT (issue, mode) DO UPDATE SET sent = sent + 1, finished_at = ?2`,
-      ).bind(issue.id, t).run();
-      report.issues[issue.id] = "test sent";
       continue;
     }
     if (!POSTAL_ADDRESS) { console.error(`issue ${issue.id}: POSTAL_ADDRESS is empty in src/newsletter/config.js, not sending`); continue; }
 
-    let live = await run("send");
-    if (live && live.finished_at) continue;
-    if (!live) {
+    let run = await env.DB.prepare("SELECT last_id, finished_at FROM newsletter_runs WHERE issue = ?1 AND mode = 'send'").bind(issue.id).first();
+    if (run && run.finished_at) continue;
+    if (!run) {
       await env.DB.prepare("INSERT OR IGNORE INTO newsletter_runs (issue, mode, last_id, sent, failed, started_at) VALUES (?1, 'send', 0, 0, 0, ?2)")
         .bind(issue.id, new Date().toISOString()).run();
-      live = { last_id: 0 };
+      run = { last_id: 0 };
     }
     const segments = issue.segments.includes("all") ? SEGMENTS : issue.segments;
     const { results: batch } = await env.DB.prepare(
       `SELECT id, email, token FROM subscribers
        WHERE status = 'confirmed' AND id > ?1 AND segment IN (SELECT value FROM json_each(?2))
        ORDER BY id LIMIT ?3`,
-    ).bind(live.last_id, JSON.stringify(segments), budget).all();
+    ).bind(run.last_id, JSON.stringify(segments), budget).all();
 
+    const cache = new Map();
     let sent = 0;
     let failedInRow = 0;
     for (const s of batch) {
-      const r = await sendEmail(env, { to: s.email, ...issueEmail(issue, { token: s.token }), tag: "issue" });
+      const r = await sendEmail(env, { to: s.email, ...renderOnce(cache, issue, {})(s.token), tag: "issue" });
       budget--;
       failedInRow = r.ok ? 0 : failedInRow + 1;
-      // Several final failures in a row point at a problem with the issue, not the addresses: pause, don't skip people.
       if (!r.ok && (r.retry || failedInRow >= 3))
         return { ...report, issues: { ...report.issues, [issue.id]: `${sent} sent, paused` }, stopped: r.code || r.status };
       await env.DB.prepare(`UPDATE newsletter_runs SET last_id = ?1, sent = sent + ?2, failed = failed + ?3 WHERE issue = ?4 AND mode = 'send'`)
@@ -224,7 +290,7 @@ export async function runNewsletter(env) {
       if (r.ok) sent++;
     }
     if (budget > 0) {
-      // Fewer than a full batch left: everyone in these segments has had it.
+      // Fewer than a full batch left: everyone in these lists has had it.
       await env.DB.prepare("UPDATE newsletter_runs SET finished_at = ?1 WHERE issue = ?2 AND mode = 'send'").bind(new Date().toISOString(), issue.id).run();
       report.issues[issue.id] = `${sent} sent, finished`;
     } else report.issues[issue.id] = `${sent} sent, continuing`;

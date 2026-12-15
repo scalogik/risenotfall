@@ -1,5 +1,6 @@
 // Quiz 4 "Which service fits me?": the money quiz. Results are drawn in the page by /assets/quiz.js.
 import { esc, ARROW, pageNode, crumbsNode, niceDate } from "../layout.mjs";
+import { newsletterForm } from "../newsletter.mjs";
 
 const QUIZ = "find-your-match";
 const PATH = `/quiz/${QUIZ}`;
@@ -55,6 +56,7 @@ export function pages(ctx) {
     <div class="btns"><button type="button" class="btn btn-blue" data-quiz-start>Find my match ${ARROW}</button></div>
   </div>
 </section>
+${newsletterForm({ segment: "general", source: PATH, title: "Prices change. We’ll tell you.", text: "A few short welcome emails with straight answers you can actually use, then an email when prices or products change at the big ED services. Discreet subject lines, no spam, unsubscribe any time." })}
 ${ctx.jsonScript("quiz-def", quiz)}
 ${ctx.jsonScript("providers-data", data)}`,
     },

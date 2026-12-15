@@ -25,6 +25,7 @@ risenotfall.com is a judgment-free erectile dysfunction (ED) site that earns thr
 ### Newsletter (Amazon SES)
 - Everything is in `src/newsletter/` and documented in `docs/newsletter.md`. The Worker's `scheduled` handler (cron every minute) sends confirmation emails and due issues.
 - Issues go `draft` → `test` → `send` in `src/newsletter/issues.js`, in **separate deploys**: the list only gets an issue whose test already reached the owner. Never set an issue to `send` without the owner's go-ahead in chat. Never reuse an issue id.
+- Welcome chains (one per list) live in `src/newsletter/sequences.js` and follow the same `draft` → `test` → `send` rule per email. The list is set by the signup page or chosen by the person, never from quiz answers (no health data). Subject and preview lines stay discreet: no medical words.
 - Emails link only to our own pages, never to `/go/` offers or other sites (`scripts/newsletter-check.mjs` enforces this in the deploy gate). No open or click tracking.
 - Never log email addresses or SES error messages (they can contain addresses); log error types only. A failed send must never delete a subscriber.
 - Secrets live only in the Cloudflare dashboard (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ACCOUNT_ID`, `NEWSLETTER_TEST_TO`), never in the repo or `wrangler.jsonc` `vars` (a deploy would overwrite dashboard values). `keep_vars: true` in `wrangler.jsonc` stops deploys from deleting dashboard variables; keep it.

@@ -115,7 +115,14 @@ export function pages(ctx) {
   const quiz = ctx.quizzes[QUIZ];
   const title = "Performance anxiety quiz: beat the nerves | Rise Not Fall";
   const description = "Eight questions about when nerves hit and what goes through your head. Find your anxiety type and three practical techniques that fit it.";
-  const q = { id: QUIZ, title: "Beat the nerves", base: BASE, length: "3-minute" };
+  const q = {
+    id: QUIZ, title: "Beat the nerves", base: BASE, length: "3-minute",
+    newsletter: {
+      segment: "confidence",
+      title: "The 7-day confidence reset",
+      text: "Five short emails over 7 days, each with one small practice that takes the pressure off. Then our occasional newsletter. Discreet subject lines, no spam, unsubscribe any time.",
+    },
+  };
   const out = [
     {
       path: BASE,

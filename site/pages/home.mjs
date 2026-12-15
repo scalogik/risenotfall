@@ -1,5 +1,6 @@
 // Homepage: the link hub for social bios (design C).
 import { ARROW, siteNode, pageNode } from "../layout.mjs";
+import { newsletterForm } from "../newsletter.mjs";
 
 export function pages(ctx) {
   const n = ctx.providers.providers.length;
@@ -86,7 +87,8 @@ export function pages(ctx) {
       <div class="card"><h3>Honest labels</h3><p>Sponsored links are marked, and compounded products are always called compounded.</p></div>
     </div>
   </div>
-</section>`,
+</section>
+${newsletterForm({ segment: "general", source: "/", title: "Straight answers, in your inbox", text: "Five short welcome emails over two weeks, then our occasional newsletter: what works, what it costs, and when it’s worth seeing a doctor. Discreet subject lines, no spam, unsubscribe any time." })}`,
     },
   ];
 }

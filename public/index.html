@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=fdba25df4f">
+<link rel="stylesheet" href="/assets/site.css?v=2d7a923269">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://risenotfall.com/#org","name":"Rise Not Fall","legalName":"Scalogik LLC","url":"https://risenotfall.com/","email":"contact@risenotfall.com","address":{"@type":"PostalAddress","streetAddress":"63 N. Burritt Ave, Room 100 East PMB1295","addressLocality":"Buffalo","addressRegion":"WY","postalCode":"82834","addressCountry":"US"},"logo":{"@type":"ImageObject","url":"https://risenotfall.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://risenotfall.com/#website","name":"Rise Not Fall","url":"https://risenotfall.com/","inLanguage":"en-US","publisher":{"@id":"https://risenotfall.com/#org"}},{"@type":"WebPage","@id":"https://risenotfall.com/#webpage","url":"https://risenotfall.com/","name":"Rise Not Fall","description":"Judgment-free help for erectile dysfunction: 2-minute quizzes, straight answers and an honest comparison of US telehealth services like BlueChew and Hims.","isPartOf":{"@id":"https://risenotfall.com/#website"},"inLanguage":"en-US","about":{"@type":"MedicalCondition","name":"Erectile dysfunction","alternateName":"ED"}}]}</script>
 <meta name="google-site-verification" content="e3DHySZQenU_59KyfcU0mdXHd03TbwZ9CpPv29L6Ojk">
 </head>
@@ -106,6 +106,25 @@
       <div class="card"><h3>Your answers stay with you</h3><p>Quiz answers stay on your device. No account, no cookies, no ad trackers. <a href="/privacy">Privacy</a>.</p></div>
       <div class="card"><h3>Honest labels</h3><p>Sponsored links are marked, and compounded products are always called compounded.</p></div>
     </div>
+  </div>
+</section>
+<section class="section" id="newsletter">
+  <div class="wrap">
+    <form class="newsletter" data-newsletter method="post" action="/api/subscribe">
+      <span class="sticker ink">Newsletter</span>
+      <h2>Straight answers, in your inbox</h2>
+      <p>Five short welcome emails over two weeks, then our occasional newsletter: what works, what it costs, and when it’s worth seeing a doctor. Discreet subject lines, no spam, unsubscribe any time.</p>
+      <input type="hidden" name="segment" value="general">
+      <input type="hidden" name="source" value="/">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="nl-label" for="nl-email">Email</label>
+      <div class="nl-row">
+        <input id="nl-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+        <button class="btn btn-dark" type="submit">Sign me up</button>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>Email me the Rise Not Fall newsletter, starting with a few welcome emails. I can unsubscribe any time. <a href="/privacy#newsletter">How we handle your email</a></span></label>
+      <p class="nl-msg" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 </main>

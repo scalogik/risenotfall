@@ -4,6 +4,8 @@
 import { esc, ARROW, pageNode, crumbsNode, sourcesList, matchCard } from "./layout.mjs";
 
 // "The Overthinker" -> "an Overthinker", "Mixed Signals" -> "Mixed Signals"
+import { newsletterForm } from "./newsletter.mjs";
+
 export function asIAm(name) {
   return name.replace(/^The ([AEIOU])/, "an $1").replace(/^The /, "a ");
 }
@@ -64,7 +66,7 @@ ${cards.join("\n")}
     <p class="disclose">Sponsored: we may earn a commission if you sign up through these buttons. It never changes which services we show. A licensed clinician decides whether any prescription is right for you.</p>
     <a class="row-link" href="/quiz/find-your-match#start" style="margin-top:20px"><span><span class="t">Match on price and format</span><span class="d">The 1-minute “Which service fits me?” quiz ranks all five services for you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
   </div>
-</section>${techniques}
+</section>${techniques}${q.newsletter ? "\n" + newsletterForm({ ...q.newsletter, source: path }) : ""}
 <section class="section">
   <div class="wrap narrow prose">
     <ul class="stats light" aria-label="Your result at a glance">${r.stats.map(([k, v]) => `<li><span class="k">${k}</span><span class="v">${v}</span></li>`).join("")}</ul>

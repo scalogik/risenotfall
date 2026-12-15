@@ -14,8 +14,9 @@
 
 export const ISSUES = [
   {
+    // Superseded by the General welcome chain (welcome-general-1 in sequences.js). Kept as a draft: ids are never reused.
     id: "2026-12-welcome",
-    status: "test",
+    status: "draft",
     sendAfter: "2026-12-15T14:00:00Z",
     segments: ["all"],
     subject: "Straight answers, no awkwardness",

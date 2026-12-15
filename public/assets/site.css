@@ -292,7 +292,13 @@ td.products{min-width:240px}
 .consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:.9rem;line-height:1.45;cursor:pointer}
 .consent input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
 .nl-msg{margin:12px 0 0;font-weight:700;min-height:1.4em}
-.newsletter.done .nl-row,.newsletter.done .consent,.newsletter.done .nl-label{display:none}
+.nl-choice{border:0;margin:4px 0 16px;padding:0;display:grid;gap:8px}
+.nl-choice legend{font-weight:700;font-size:.92rem;margin:0 0 8px;padding:0}
+.nl-choice label{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;background:#fff;border:2px solid var(--ink);border-radius:14px;cursor:pointer;font-weight:600;line-height:1.35}
+.nl-choice input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}
+.nl-choice label:has(input:checked){background:var(--ink);color:#fff}
+.nl-choice label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.newsletter.done .nl-row,.newsletter.done .consent,.newsletter.done .nl-label,.newsletter.done .nl-choice{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* footer: always black */

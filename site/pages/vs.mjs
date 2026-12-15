@@ -176,7 +176,7 @@ ${picks}
     <a class="row-link" href="/quiz/find-your-match#start" style="margin-top:16px"><span><span class="t">Still not sure? Get matched in 1 minute</span><span class="d">Six questions rank all five services we cover by how well they fit you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
   </div>
 </section>
-${newsletterForm({ segment: "general", source: path, title: "Prices change. We’ll tell you.", text: "One email when prices or products change at the big ED services, plus straight answers you can actually use. No spam, unsubscribe any time." })}
+${newsletterForm({ segment: "general", source: path, title: "Prices change. We’ll tell you.", text: "A few short welcome emails with straight answers you can actually use, then an email when prices or products change at the big ED services. Discreet subject lines, no spam, unsubscribe any time." })}
 <section class="section">
   <div class="wrap narrow prose">
     <h2>Questions people ask</h2>

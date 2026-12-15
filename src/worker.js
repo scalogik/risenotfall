@@ -75,7 +75,7 @@ async function go(request, env, ctx, url) {
 
 // ---------- newsletter ----------
 // Must match CONSENT in site/newsletter.mjs: this exact wording is recorded with each signup.
-const CONSENT_TEXT = "Email me the Rise Not Fall newsletter. I can unsubscribe any time.";
+const CONSENT_TEXT = "Email me the Rise Not Fall newsletter, starting with a few welcome emails. I can unsubscribe any time.";
 const EMAIL = /^[^\s@<>()",;:]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,24}$/;
 
 function token() {
@@ -179,7 +179,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(
       runNewsletter(env)
-        .then((r) => { if (r.confirmations || Object.keys(r.issues || {}).length || r.stopped || r.confirmationsPaused) console.log("newsletter", JSON.stringify(r)); })
+        .then((r) => { if (r.confirmations || r.welcome || (r.tests && r.tests.length) || Object.keys(r.issues || {}).length || r.stopped || r.confirmationsPaused) console.log("newsletter", JSON.stringify(r)); })
         .catch((e) => console.error("newsletter run failed", e.message)),
     );
   },

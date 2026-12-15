@@ -203,7 +203,18 @@ ${ctx.jsonScript("quiz-def", quiz)}`,
   });
 
   // ---------- results ----------
-  const q = { id: QUIZ, title: "Physical or mental?", base: BASE, length: "2-minute" };
+  const q = {
+    id: QUIZ, title: "Physical or mental?", base: BASE, length: "2-minute",
+    // The person picks their list; it is never chosen from their quiz answers.
+    newsletter: {
+      choices: [
+        ["confidence", "Calming the nerves: the 7-day confidence reset"],
+        ["straight-talk", "Getting checked and treated: what to ask your doctor"],
+      ],
+      title: "Your next steps, by email",
+      text: "Pick the one that fits. You’ll get five short emails over the next two weeks, then our occasional newsletter. Discreet subject lines, no spam, unsubscribe any time.",
+    },
+  };
   for (const r of RESULTS) out.push(resultPage(ctx, q, r, RESULTS));
   return out;
 }

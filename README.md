@@ -83,6 +83,7 @@ Double opt-in newsletter sent through **Amazon SES**. Full guide, including how 
 
 - Signup forms come from `site/newsletter.mjs` and post to `POST /api/subscribe` (works without JavaScript too). Each signup stores email, segment, page, the exact consent wording and time, and a random token. No IP addresses or user agents.
 - A confirmation email goes out straight away; `/api/confirm` (a button, not an automatic confirm) moves the row to `confirmed`. Unconfirmed rows are deleted 7 days after their confirmation email.
+- Each list has a five-email welcome chain in `src/newsletter/sequences.js`, started on confirmation (needs `migrations/0004_welcome_chains.sql`).
 - Issues are written in `src/newsletter/issues.js` (`draft` → `test` → `send`) and sent by the Worker's minute cron, 20 a minute, only to confirmed subscribers in the issue's segments.
 - `GET /api/unsubscribe?t=<token>` shows a button; `POST` (also the one-click target for mail apps) deletes the subscriber. Bounces and spam complaints arrive from SES via SNS at `POST /api/ses-events` and delete the address.
 - AWS resources: `aws/newsletter-stack.yaml` (CloudFormation). Worker secrets: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ACCOUNT_ID`, `NEWSLETTER_TEST_TO`.

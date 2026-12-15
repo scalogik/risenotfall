@@ -3,20 +3,27 @@
 // Keep CONSENT in step with CONSENT_TEXT in src/worker.js: that exact wording is what gets recorded.
 import { esc } from "./layout.mjs";
 
-export const CONSENT = "Email me the Rise Not Fall newsletter. I can unsubscribe any time.";
+export const CONSENT = "Email me the Rise Not Fall newsletter, starting with a few welcome emails. I can unsubscribe any time.";
 
 /**
- * @param segment  general | performance | confidence | straight-talk
+ * @param segment  general | performance | confidence | straight-talk (the page chooses the list, never quiz answers)
+ * @param choices  optional [[segment, label], ...]: the person picks their list themselves (radio, nothing preselected)
  * @param source   the page path, recorded with the signup
  */
-export function newsletterForm({ segment = "general", source, title, text }) {
+export function newsletterForm({ segment = "general", choices, source, title, text }) {
+  const list = choices
+    ? `<fieldset class="nl-choice">
+        <legend>What would help most?</legend>
+${choices.map(([v, label], i) => `        <label><input type="radio" name="segment" value="${esc(v)}" required> <span>${esc(label)}</span></label>`).join("\n")}
+      </fieldset>`
+    : `<input type="hidden" name="segment" value="${esc(segment)}">`;
   return `<section class="section" id="newsletter">
   <div class="wrap">
     <form class="newsletter" data-newsletter method="post" action="/api/subscribe">
       <span class="sticker ink">Newsletter</span>
       <h2>${esc(title)}</h2>
       <p>${esc(text)}</p>
-      <input type="hidden" name="segment" value="${esc(segment)}">
+      ${list}
       <input type="hidden" name="source" value="${esc(source)}">
       <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="nl-label" for="nl-email">Email</label>

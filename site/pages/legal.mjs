@@ -4,7 +4,7 @@ import { pageNode, crumbsNode, niceDate, ADDRESS_HTML } from "../layout.mjs";
 const BIZ = "Scalogik LLC";
 const EMAIL = `<a href="mailto:contact@risenotfall.com">contact@risenotfall.com</a>`;
 const STATE = "Wyoming";
-const UPDATED = "2026-12-14"; // bump when a policy changes
+const UPDATED = "2026-12-15"; // bump when a policy changes
 
 function legal(path, name, title, description, inner) {
   return {
@@ -107,12 +107,13 @@ ${ADDRESS_HTML}
 <p>If you sign up for our newsletter, and only then, we store:</p>
 <ul>
   <li>your email address;</li>
-  <li>which newsletter you chose and the page you signed up on;</li>
+  <li>which newsletter you chose and the page you signed up on (it’s set by that page, or by you; never by your quiz answers);</li>
   <li>the exact wording you agreed to and when;</li>
   <li>a random code used in confirmation and unsubscribe links;</li>
-  <li>when we sent your confirmation email, and when you confirmed.</li>
+  <li>when we sent your confirmation email, and when you confirmed;</li>
+  <li>which welcome email you’re up to, and when the next one is due.</li>
 </ul>
-<p>We use your email only to send the newsletter. We send one confirmation email first, and nothing else until you tap the button in it. If you don’t confirm within 7 days of that email, we delete your address. We never sell or share your address.</p>
+<p>We use your email only to send the newsletter. We send one confirmation email first, and nothing else until you tap the button in it. After you confirm, you get a short series of welcome emails for the newsletter you chose (five emails over one to two weeks), then our occasional newsletter. If you don’t confirm within 7 days of that email, we delete your address. We never sell or share your address.</p>
 <p>Emails are sent through Amazon Simple Email Service (Amazon Web Services), which handles your address only to deliver them. If an email to you bounces permanently, or you mark one as spam, Amazon tells us and we delete your address. We don’t track whether you open our emails or which links you click. Links back to this site carry a short tag (<code>?s=em</code>) so we can count visits from email in the same anonymous daily totals as everything else.</p>
 <p>Every newsletter email has an unsubscribe link (and your mail app may show a one-tap unsubscribe button) that deletes your address from our list straight away, or you can email ${EMAIL} to be removed.</p>
 <h2>Analytics</h2>

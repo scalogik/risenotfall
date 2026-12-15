@@ -143,6 +143,28 @@ AWS usually answers within a day.
 
 US law (CAN-SPAM) requires a valid postal address in every newsletter issue. A PO box or registered mailbox is fine. Send it in chat and it goes into `POSTAL_ADDRESS` in `src/newsletter/config.js`. Issues can't be set to `send` until it's there.
 
+## Welcome chains
+
+Each list has its own welcome chain of five emails, in `src/newsletter/sequences.js`:
+
+| List | Joined from | Chain | Timing (days after confirming) |
+| --- | --- | --- | --- |
+| General | homepage, comparison pages, "Which service fits me?" | Straight answers: body or head, what you're buying, when to see a doctor, nerves | 0, 2, 5, 9, 14 |
+| Confidence | "Beat the nerves" results; "Physical or mental?" results (person picks it) | The 7-day confidence reset: one small practice per email | 0, 1, 3, 5, 7 |
+| Performance | "Performance profile" results | The performance playbook: foundation, lasting longer, timing, premium blends, the head side | 0, 2, 4, 7, 10 |
+| Straight Talk 40+ | "Physical or mental?" results (person picks it) | What to ask your doctor: warning light, bringing it up, checklist, treatments, online vs in person | 0, 2, 5, 8, 12 |
+
+The list is set by the page someone signs up on, or chosen by the person on the "Physical or mental?" results. It's never set from quiz answers, so no health information is stored.
+
+How sending works:
+- Confirming starts the chain. Email 1 goes on the next minute's run, then each email `afterDays` after the previous one.
+- Each email goes `draft` → `test` → `send`, like issues, and `send` only works if its test reached `NEWSLETTER_TEST_TO` in an earlier deploy. Someone who reaches an email that isn't live yet waits, and gets it once it is.
+- Unsubscribing deletes the row, which stops the chain. The footer says "Welcome email 2 of 5".
+- Subject and preview lines must stay discreet (no medical words), because they show in phone notifications. The check enforces this.
+- To change a live email, edit it in place: the change applies to everyone who hasn't had it yet. Adding a 6th email reaches only people still in the chain.
+
+Needs `migrations/0004_welcome_chains.sql` run in the D1 console.
+
 ## Sending an issue
 
 1. Write the issue in `src/newsletter/issues.js` (or ask in chat). Set `status: "test"` and a `sendAfter` time.

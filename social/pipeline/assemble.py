@@ -56,22 +56,36 @@ def caption_png(text, path):
         d.text((x, y), s, font=f, fill=LIME if hi else WHITE, stroke_width=7, stroke_fill=INK); x += w
     im.save(path)
 
-def hook_png(lines, path):
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = font(900, 70); y = 300
+def fit(d, txt, w, size, maxw=960):
+    f = font(w, size)
+    while d.textlength(txt, font=f) > maxw and size > 30: size -= 2; f = font(w, size)
+    return f
+
+def hook_png(lines, path, y=300):
+    """Each line gets its own box; a line wrapped in *stars* gets a lime box."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     for ln in lines:
-        w = d.textlength(ln, font=f); x = (W - w) / 2
-        d.rounded_rectangle([x - 26, y - 14, x + w + 26, y + 84], radius=18, fill=WHITE)
+        lime = ln.startswith("*") and ln.endswith("*"); ln = ln.strip("*")
+        f = fit(d, ln, 900, 70); w = d.textlength(ln, font=f); x = (W - w) / 2
+        d.rounded_rectangle([x - 26, y - 14, x + w + 26, y + 84], radius=18, fill=LIME if lime else WHITE)
         d.text((x, y), ln, font=f, fill=INK); y += 112
     im.save(path)
 
 def endcard_png(ec, path):
-    im = Image.new("RGB", (W, H), INK); d = ImageDraw.Draw(im)
+    """Logo, lime title, optional white 'lines' (e.g. archetypes), sub line, lime CTA pill."""
+    im = Image.new("RGB", (W, H), INK); d = ImageDraw.Draw(im); lines = ec.get("lines", [])
+    y = 520 if not lines else 380
     if LOGO and os.path.exists(LOGO):
-        lg = Image.open(LOGO).convert("RGB"); lg = lg.resize((1000, int(1000 * lg.height / lg.width))); im.paste(lg, ((W - 1000) // 2, 520))
-    for txt, f, col, y in [(ec["title"], font(900, 110), LIME, 920), (ec["sub"], font(800, 58), WHITE, 1080)]:
-        w = d.textlength(txt, font=f); d.text(((W - w) / 2, y), txt, font=f, fill=col)
+        lg = Image.open(LOGO).convert("RGB"); lg = lg.resize((1000, int(1000 * lg.height / lg.width))); im.paste(lg, ((W - 1000) // 2, y)); y += lg.height + 60
+    f = fit(d, ec["title"], 900, 110); w = d.textlength(ec["title"], font=f); d.text(((W - w) / 2, y), ec["title"], font=f, fill=LIME); y += 160
+    for ln in lines:
+        f = fit(d, ln, 800, 60); w = d.textlength(ln, font=f)
+        d.rounded_rectangle([(W - w) / 2 - 30, y - 10, (W + w) / 2 + 30, y + 78], radius=40, outline=WHITE, width=4)
+        d.text(((W - w) / 2, y), ln, font=f, fill=WHITE); y += 108
+    y += 20 if lines else 0
+    f = fit(d, ec["sub"], 800, 58); w = d.textlength(ec["sub"], font=f); d.text(((W - w) / 2, y), ec["sub"], font=f, fill=WHITE); y += 130
     f = font(900, 64); w = d.textlength(ec["cta"], font=f); x = (W - w) / 2
-    d.rounded_rectangle([x - 44, 1250, x + w + 44, 1360], radius=55, fill=LIME); d.text((x, 1266), ec["cta"], font=f, fill=INK)
+    d.rounded_rectangle([x - 44, y, x + w + 44, y + 110], radius=55, fill=LIME); d.text((x, y + 16), ec["cta"], font=f, fill=INK)
     im.save(path)
 
 def main(spec):
@@ -82,7 +96,12 @@ def main(spec):
              f"scale={W}:{H}:flags=lanczos,setsar=1,fps=30", "-af", "aresample=48000,aformat=channel_layouts=stereo",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-c:a", "pcm_s16le", p.replace(".mp4", ".mov")])
         p = p.replace(".mp4", ".mov"); segs.append(p)
-        for c, a, b in place(chunks(s["line"]), speech_spans(p, dur)): caps.append((c, t0 + a, t0 + b))
+        for c, a, b in place(chunks(s["line"]), speech_spans(p, dur)):
+            a, b = t0 + a, t0 + b
+            if spec.get("captions_after_hook"):  # hook text already shows these words
+                if b <= spec["hook_until"]: continue
+                a = max(a, spec["hook_until"])
+            caps.append((c, a, b))
         t0 += dur
     ec = spec["endcard"]; ecp = os.path.join(wd, "endcard.png"); endcard_png(ec, ecp)
     ecv = os.path.join(wd, "endcard.mov")
@@ -92,7 +111,7 @@ def main(spec):
     ins, fc = [], ""
     for i, p in enumerate(segs): ins += ["-i", p]; fc += f"[{i}:v][{i}:a]"
     fc += f"concat=n={len(segs)}:v=1:a=1[bv][ba];"
-    n = len(segs); hp = os.path.join(wd, "hook.png"); hook_png(spec["hook"], hp); ins += ["-i", hp]
+    n = len(segs); hp = os.path.join(wd, "hook.png"); hook_png(spec["hook"], hp, spec.get("hook_y", 300)); ins += ["-i", hp]
     fc += f"[bv][{n}:v]overlay=0:0:enable='between(t,0,{spec['hook_until']})'[v0];"; k = n + 1; last = "v0"
     for j, (c, a, b) in enumerate(caps):
         cp = os.path.join(wd, f"cap{j}.png"); caption_png(c, cp); ins += ["-i", cp]

@@ -44,3 +44,14 @@ Same 3 shots (8 + 8 + 6 s) per model, edited with `social/pipeline/assemble.py` 
 **QC rule added:** zoom into every hand gesture before publishing. A model counting on its fingers can produce a single raised middle finger.
 
 Round 2 total: $5.30 (incl. 2 Seedream frames $0.09, transcription $0.01).
+
+# Round 3: full video "We don't remember your bad night" (Nina C, 2026-12-15)
+
+3 shots × 8 s per model. End card lists the 4 "Beat the nerves" archetypes (quiz is 8 questions, 3 min per the site). Specs: `social/pipeline/specs/nina_badnight_*.json`.
+
+| Model | Cost | Problems | Status |
+|---|---|---|---|
+| HappyWan | $2.40 | None seen; gestures clean (palm-forward count) | Done, 26.0 s |
+| Veo 3.1 Fast | $2.40 | Shot 1 has garbled fake subtitles burned in, despite "no subtitles". Gestures clean. | Shot 1 redo (`n_shot1b.txt`, stronger no-text wording) blocked by the key's daily limit |
+
+**QC rules added:** check every shot for burned-in text (Veo can invent subtitles when the prompt contains dialogue). Video jobs need headroom on the key: OpenRouter refused an $0.80 job with $4.55 left, apparently reserving more up front.

@@ -1,0 +1,44 @@
+{
+ "hook": [
+  "We don't remember",
+  "your bad night.",
+  "*You do.*"
+ ],
+ "hook_until": 3.0,
+ "hook_y": 170,
+ "captions_after_hook": true,
+ "endcard": {
+  "title": "Which one are you?",
+  "lines": [
+   "Spectator",
+   "Pressure Cooker",
+   "Bad-Night Loop",
+   "New-Partner Nerves"
+  ],
+  "sub": "\u201cBeat the nerves\u201d \u00b7 free 3-min quiz",
+  "cta": "LINK IN BIO",
+  "dur": 2.8
+ },
+ "out": "out/full/Nina bad night - Veo 3.1 Fast.mp4",
+ "workdir": "out/full/tmp_n_veo",
+ "shots": [
+  {
+   "file": "out/full/clips/n_veo-3.1-fast_1b.mp4",
+   "start": 0,
+   "end": 8.0,
+   "line": "We don't remember your bad *night.* You *do.* We remember what came *after.*"
+  },
+  {
+   "file": "out/full/clips/n_veo-3.1-fast_2.mp4",
+   "start": 0,
+   "end": 7.6,
+   "line": "Eleven *apologies.* A three-paragraph *text.* And then\u2026 a *cold plunge.*"
+  },
+  {
+   "file": "out/full/clips/n_veo-3.1-fast_3.mp4",
+   "start": 0,
+   "end": 7.8,
+   "line": "The night was *fine.* The spiral *wasn't.* There are four *kinds.* Which one are *you?*"
+  }
+ ]
+}

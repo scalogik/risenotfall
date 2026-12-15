@@ -7,7 +7,9 @@
 
 export const SITE = "https://risenotfall.com";
 
-export const AWS_REGION = "us-east-1";
+// The AWS project is a "Sign up for AWS (new)" account, which only runs regional services (SES, SNS)
+// in its home region: US East (Ohio).
+export const AWS_REGION = "us-east-2";
 export const CONFIGURATION_SET = "risenotfall-newsletter"; // created by aws/newsletter-stack.yaml
 export const EVENTS_TOPIC = "risenotfall-ses-events"; // SNS topic for bounces and complaints
 

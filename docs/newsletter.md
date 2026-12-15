@@ -50,8 +50,14 @@ Say "merge the newsletter branch" in chat. The site deploys within a minute. Wit
 
 ### 3. AWS account
 
-1. Create an AWS account at https://portal.aws.amazon.com/billing/signup, or sign in at https://console.aws.amazon.com/.
-2. Copy your **12-digit account ID** from the account menu at the top right of the console.
+Done on 2026-12-15: a "Sign up for AWS (new)" project in **US East (Ohio), us-east-2**. That kind of account only runs SES and SNS in its home region, so everything here uses Ohio.
+
+You need the **12-digit account ID of the project's own account**:
+1. Open https://settings.aws.com.
+2. Next to your project, click **AWS Console**.
+3. Open the account menu at the top right of the console and copy the **Account ID**.
+
+The "Management account ID" on the Projects page is usually the same number. If the console shows a different one, use the console's.
 
 ### 4. First two Worker secrets
 
@@ -68,7 +74,7 @@ Do this **before** step 5: AWS calls the site to confirm the bounce feed, and th
 
 ### 5. Create the AWS resources in one go
 
-1. Open CloudFormation in **US East (N. Virginia)**: https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create
+1. Open CloudFormation in **US East (Ohio)**: https://us-east-2.console.aws.amazon.com/cloudformation/home?region=us-east-2#/stacks/create
 2. Choose **Upload a template file** and pick `aws/newsletter-stack.yaml` from this repo. You can download it from GitHub: https://github.com/scalogik/risenotfall/blob/main/aws/newsletter-stack.yaml (use the download button).
 3. Name the stack `risenotfall-newsletter` and keep the defaults.
 4. Tick "I acknowledge that AWS CloudFormation might create IAM resources", then **Submit**.
@@ -80,7 +86,7 @@ The stack creates:
 - the bounce/complaint topic and its link to the site;
 - a user, `risenotfall-ses-sender`, that can only send email.
 
-Check the link to the site worked: https://us-east-1.console.aws.amazon.com/sns/v3/home?region=us-east-1#/subscriptions
+Check the link to the site worked: https://us-east-2.console.aws.amazon.com/sns/v3/home?region=us-east-2#/subscriptions
 The `https://risenotfall.com/api/ses-events` row should say **Confirmed**. If it says "Pending confirmation", select it, choose **Request confirmation**, and make sure step 4 was done.
 
 ### 6. DNS records in Cloudflare
@@ -94,15 +100,15 @@ Add the records from the stack's Outputs:
 | CNAME | DkimRecord1 name (`xxxx._domainkey.risenotfall.com`) | its value (`xxxx.dkim.amazonses.com`) | **Proxy off (DNS only, grey cloud)** |
 | CNAME | DkimRecord2 name | its value | DNS only |
 | CNAME | DkimRecord3 name | its value | DNS only |
-| MX | `mail` | `feedback-smtp.us-east-1.amazonses.com`, priority 10 | |
+| MX | `mail` | `feedback-smtp.us-east-2.amazonses.com`, priority 10 | |
 | TXT | `mail` | `v=spf1 include:amazonses.com ~all` | |
 | TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:contact@risenotfall.com` | Only if there's no `_dmarc` record yet. Gmail and Yahoo require one. |
 
-Within about an hour, the identity page should show **Verified** for DKIM and the MAIL FROM domain: https://us-east-1.console.aws.amazon.com/ses/home?region=us-east-1#/identities/risenotfall.com
+Within about an hour, the identity page should show **Verified** for DKIM and the MAIL FROM domain: https://us-east-2.console.aws.amazon.com/ses/home?region=us-east-2#/identities/risenotfall.com
 
 ### 7. Sending keys
 
-1. Open the sender user's keys: https://us-east-1.console.aws.amazon.com/iam/home#/users/details/risenotfall-ses-sender?section=security_credentials
+1. Open the sender user's keys: https://us-east-2.console.aws.amazon.com/iam/home#/users/details/risenotfall-ses-sender?section=security_credentials
 2. Choose **Create access key**, then **Application running outside AWS**.
 3. Add both values as **Secrets** on the Worker (same page as step 4):
 
@@ -117,14 +123,14 @@ From now on the Worker can send.
 
 A new SES account starts in the **sandbox**: it can only send to addresses you've verified, at most 200 a day.
 
-1. Add your `NEWSLETTER_TEST_TO` address as a verified identity: https://us-east-1.console.aws.amazon.com/ses/home?region=us-east-1#/identities → **Create identity** → Email address. Then click the link AWS emails you.
+1. Add your `NEWSLETTER_TEST_TO` address as a verified identity: https://us-east-2.console.aws.amazon.com/ses/home?region=us-east-2#/identities → **Create identity** → Email address. Then click the link AWS emails you.
 2. Sign up on the site with that address. The confirmation email should arrive within a minute.
 
 Signups from other people stay **pending** during the sandbox: they aren't lost. They get their confirmation emails automatically once production access is granted.
 
 ### 9. Request production access
 
-Open https://us-east-1.console.aws.amazon.com/ses/home?region=us-east-1#/account and choose **Request production access**:
+Open https://us-east-2.console.aws.amazon.com/ses/home?region=us-east-2#/account and choose **Request production access**:
 - Mail type: **Marketing**.
 - Website: `https://risenotfall.com`.
 - Use case: describe it honestly. For example:

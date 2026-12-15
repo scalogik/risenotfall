@@ -3,7 +3,7 @@ Description: >-
   Rise Not Fall newsletter: Amazon SES sending for risenotfall.com (domain identity with DKIM and a
   custom MAIL FROM domain), a configuration set that routes bounces and complaints to an SNS topic,
   the HTTPS subscription that delivers them to the site, and a send-only IAM user for the Worker.
-  Create in us-east-1. See docs/newsletter.md.
+  Create in us-east-2 (Ohio), the project's home region. See docs/newsletter.md.
 
 Parameters:
   Domain:

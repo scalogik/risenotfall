@@ -19,7 +19,7 @@ export const REPLY_TO = "contact@risenotfall.com";
 // US law (CAN-SPAM) requires a valid postal address in every newsletter issue. Issues are not sent
 // while this is empty (confirmation emails are transactional and don't need it).
 // A PO box or registered mailbox is fine.
-export const POSTAL_ADDRESS = "";
+export const POSTAL_ADDRESS = "Scalogik LLC, 63 N. Burritt Ave, Room 100 East PMB1295, Buffalo, WY 82834, United States";
 
 export const SEGMENTS = ["general", "performance", "confidence", "straight-talk"];
 

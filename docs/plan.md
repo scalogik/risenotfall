@@ -224,5 +224,5 @@ Launch partners: BlueChew, Hims, Rugiet, BraveRx, MEDVi Quad. Others (Ro, Rex MD
 1. Base affiliate tracking links per provider (Katalys / Everflow).
 2. Business name and contact email for legal pages.
 3. Social handles.
-4. ~~Amazon SES~~ **Approved.** Sending is built; owner sets up AWS following `docs/newsletter.md`, and provides a **postal address** for the newsletter footer (required by CAN-SPAM).
+4. ~~Amazon SES~~ **Approved.** Sending is built; owner sets up AWS following `docs/newsletter.md`, and postal address for the newsletter footer added 2026-12-15 (Scalogik LLC, Buffalo, WY). SES production access requested 2026-12-15.
 5. Confirm launch partners: BlueChew, Hims, Rugiet, BraveRx, MEDVi Quad. Add others?

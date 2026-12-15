@@ -18,9 +18,9 @@ if r.get("status") in ("http_error", "failed") or "polling_url" not in r:
 poll = r["polling_url"]; poll = poll if poll.startswith("http") else "https://openrouter.ai" + poll
 while True:
     time.sleep(10); s = call(poll)
-    if s.get("status") in ("completed", "failed", "cancelled", "expired") or time.time() - t0 > 900: break
+    if s.get("status") in ("completed", "failed", "cancelled", "expired") or time.time() - t0 > int(os.environ.get("MAX_WAIT", "900")): break
 if s.get("status") != "completed":
-    print(json.dumps({"file": out, "status": s.get("status"), "error": s.get("error"), "cost_usd": (s.get("usage") or {}).get("cost")})); sys.exit(1)
+    print(json.dumps({"file": out, "status": s.get("status"), "error": s.get("error"), "polling_url": poll, "cost_usd": (s.get("usage") or {}).get("cost")})); sys.exit(1)
 url = (s.get("unsigned_urls") or [None])[0]
 req = urllib.request.Request(url if url.startswith("http") else "https://openrouter.ai" + url, headers={"Authorization": H["Authorization"]})
 open(out, "wb").write(urllib.request.urlopen(req, timeout=300).read())

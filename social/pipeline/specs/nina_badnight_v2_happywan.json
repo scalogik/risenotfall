@@ -1,0 +1,105 @@
+{
+ "out": "out/full/Nina bad night v2 - HappyWan.mp4",
+ "workdir": "out/full/tmp_n2",
+ "hook": [
+  "We don't remember",
+  "your bad night."
+ ],
+ "hook_until": 2.1,
+ "hook_y": 170,
+ "captions_after_hook": true,
+ "sfx": true,
+ "shots": [
+  {
+   "file": "out/full/clips/n2_happywan_single.mp4",
+   "start": 0.0,
+   "end": 2.1,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "We don't remember your bad *night.*"
+  },
+  {
+   "file": "out/full/clips/n2_happywan_single.mp4",
+   "start": 2.55,
+   "end": 3.8,
+   "zoom": 1.18,
+   "whoosh": true,
+   "line": "You *do.*"
+  },
+  {
+   "file": "out/full/clips/n2_happywan_single.mp4",
+   "start": 4.0,
+   "end": 6.55,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "We remember what came *after.*"
+  },
+  {
+   "file": "out/full/clips/n2_happywan_single.mp4",
+   "start": 6.78,
+   "end": 11.95,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "Eleven *apologies.* A three-paragraph *text.*"
+  },
+  {
+   "file": "out/full/clips/n2_happywan_single.mp4",
+   "start": 12.12,
+   "end": 13.7,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "And then\u2026"
+  },
+  {
+   "file": "out/full/clips/n2_happywan_single.mp4",
+   "start": 13.9,
+   "end": 15.58,
+   "zoom": 1.2,
+   "whoosh": true,
+   "line": "\u2026a *cold plunge.*"
+  },
+  {
+   "file": "out/full/clips/n2_happywan_single.mp4",
+   "start": 15.58,
+   "end": 18.48,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "The night was *fine.* The spiral *wasn't.*"
+  },
+  {
+   "file": "out/full/clips/n2_happywan_single.mp4",
+   "start": 18.62,
+   "end": 19.7,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "There are four *kinds.*"
+  },
+  {
+   "file": "out/full/clips/n2_happywan_single.mp4",
+   "start": 20.15,
+   "end": 24.55,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "Which one are *you?*"
+  }
+ ],
+ "cta_overlay": {
+  "start_at_caption": "Which",
+  "title": "Which one are you?",
+  "items": [
+   "Spectator",
+   "Pressure Cooker",
+   "Bad-Night Loop",
+   "New-Partner Nerves"
+  ],
+  "sub": "\u201cBeat the nerves\u201d \u00b7 free 3-min quiz",
+  "cta": "LINK IN BIO",
+  "stagger": 0.3,
+  "panel_y": 760
+ },
+ "endcard": {
+  "simple": true,
+  "cta": "LINK IN BIO",
+  "dur": 1.2
+ }
+}

@@ -57,3 +57,11 @@ Round 2 total: $5.30 (incl. 2 Seedream frames $0.09, transcription $0.01).
 **QC rules added:** check every shot for burned-in text (Veo can invent subtitles when the prompt contains dialogue). Video jobs need headroom on the key: OpenRouter refused an $0.80 job with $4.55 left, apparently reserving more up front.
 
 **Caption check:** all shots in rounds 2 and 3 were transcribed with `qwen/qwen3.8-omni-flash` (`social/pipeline/transcribe.py`, about $0.0001 per clip; the Gemini models returned 502s). Every line matched the script.
+
+# Round 4: Nina v2, HappyWan single take (2026-12-15)
+
+One 25 s HappyWan take from `nina_deadpan` (`prompts/n_v2_single.txt`), $2.50, about 17 min to render. Same face, set, light and voice throughout; no burned-in text; words matched the script exactly; counting gesture clean.
+
+Edit (`specs/nina_badnight_v2_happywan.json`, `assemble.py`): cut at the natural pauses into 9 pieces with alternating zoom (1.0 / 1.08 / 1.15–1.2 punch-ins with a synthesised whoosh on "You do.", "a cold plunge", "Which one are you?"); hook shows only "We don't remember / your bad night." so "You do." lands as a surprise; the archetype panel pops in over her final look (pop per item); 1.2 s logo card. 24.3 s, -14.4 LUFS.
+
+**Recommended default for deadpan characters (Nina, Ray): one HappyWan take of the whole script + this edit.** About $2.50 per finished video. Render overnight in batches.

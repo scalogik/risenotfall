@@ -4,7 +4,8 @@ SPEC: {"out": "...mp4", "workdir": "...", "hook": ["line 1", "line 2"], "hook_un
        "shots": [{"file": "...mp4", "start": 0, "end": 8, "line": "Text with *lime* words."}],
        "endcard": {"title": "Overthinker?", "sub": "Take the free 2-minute quiz", "cta": "LINK IN BIO", "dur": 2.2}}
 Caption timing: spoken line split into 1-3 word chunks, spread over the detected speech in each shot."""
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, wave
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
@@ -72,6 +73,16 @@ def hook_png(lines, path, y=300):
     im.save(path)
 
 def endcard_png(ec, path):
+    if ec.get("simple"):
+        im = Image.new("RGB", (W, H), INK); d = ImageDraw.Draw(im); y = 760
+        if LOGO and os.path.exists(LOGO):
+            lg = Image.open(LOGO).convert("RGB"); lg = lg.resize((1000, int(1000 * lg.height / lg.width))); im.paste(lg, ((W - 1000) // 2, y)); y += lg.height + 40
+        f = font(900, 64); w = d.textlength(ec["cta"], font=f); x = (W - w) / 2
+        d.rounded_rectangle([x - 44, y, x + w + 44, y + 110], radius=55, fill=LIME); d.text((x, y + 16), ec["cta"], font=f, fill=INK)
+        im.save(path); return
+    return endcard_full(ec, path)
+
+def endcard_full(ec, path):
     """Logo, lime title, optional white 'lines' (e.g. archetypes), sub line, lime CTA pill."""
     im = Image.new("RGB", (W, H), INK); d = ImageDraw.Draw(im); lines = ec.get("lines", [])
     y = 520 if not lines else 380
@@ -88,12 +99,52 @@ def endcard_png(ec, path):
     d.rounded_rectangle([x - 44, y, x + w + 44, y + 110], radius=55, fill=LIME); d.text((x, y + 16), ec["cta"], font=f, fill=INK)
     im.save(path)
 
+def cta_pngs(co, wd, start, end):
+    """Dark panel + lime title, then archetype pills popping in one by one, then sub line + CTA pill. Returns layers and pop times."""
+    py, stag = co.get("panel_y", 760), co.get("stagger", 0.3); layers, pops = [], []
+    def canvas(): return Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    im = canvas(); d = ImageDraw.Draw(im); n = len(co["items"])
+    bottom = py + 150 + 92 * n + 230
+    d.rounded_rectangle([90, py, 990, bottom], radius=40, fill=INK + (215,))
+    f = fit(d, co["title"], 900, 96, 820); w = d.textlength(co["title"], font=f); d.text(((W - w) / 2, py + 34), co["title"], font=f, fill=LIME)
+    pth = os.path.join(wd, "cta_0.png"); im.save(pth); layers.append((pth, start, end))
+    y = py + 160
+    for i, it in enumerate(co["items"]):
+        im = canvas(); d = ImageDraw.Draw(im); f = fit(d, it, 800, 54, 700); w = d.textlength(it, font=f)
+        d.rounded_rectangle([(W - w) / 2 - 30, y - 8, (W + w) / 2 + 30, y + 72], radius=40, outline=WHITE, width=4)
+        d.text(((W - w) / 2, y), it, font=f, fill=WHITE); t = start + stag * (i + 1)
+        pth = os.path.join(wd, f"cta_{i+1}.png"); im.save(pth); layers.append((pth, t, end)); pops.append(t); y += 92
+    im = canvas(); d = ImageDraw.Draw(im); y += 14
+    f = fit(d, co["sub"], 800, 44, 800); w = d.textlength(co["sub"], font=f); d.text(((W - w) / 2, y), co["sub"], font=f, fill=WHITE); y += 74
+    f = font(900, 56); w = d.textlength(co["cta"], font=f); x = (W - w) / 2
+    d.rounded_rectangle([x - 40, y, x + w + 40, y + 96], radius=48, fill=LIME); d.text((x, y + 14), co["cta"], font=f, fill=INK)
+    t = start + stag * (n + 1); pth = os.path.join(wd, "cta_end.png"); im.save(pth); layers.append((pth, t, end)); pops.append(t)
+    return layers, pops
+
+def sfx_track(path, total, whooshes, pops, sr=48000):
+    """Synthesised SFX bed: soft noise whoosh at zoom cuts, short pitched pop when CTA items appear."""
+    rng = np.random.default_rng(7); out = np.zeros(int(total * sr) + sr, np.float32)
+    n = int(0.32 * sr); white = rng.standard_normal(n).astype(np.float32)
+    spec_ = np.fft.rfft(white); fr = np.fft.rfftfreq(n, 1 / sr); spec_ /= np.maximum(fr, 60) ** 0.5; spec_[(fr < 300) | (fr > 6000)] *= 0.2
+    wh = np.fft.irfft(spec_, n).astype(np.float32); wh = wh / (np.abs(wh).max() + 1e-9) * np.sin(np.linspace(0, np.pi, n)) ** 2 * 0.10
+    m = int(0.07 * sr); tt = np.arange(m) / sr; fq = np.linspace(1100, 520, m)
+    pop = (np.sin(2 * np.pi * np.cumsum(fq) / sr) * np.exp(-tt * 55) * 0.16).astype(np.float32)
+    for t, snd in [(t, wh) for t in whooshes] + [(t, pop) for t in pops]:
+        i = max(0, int(t * sr)); j = min(len(out), i + len(snd)); out[i:j] += snd[: j - i]
+    pcm = (np.clip(out, -1, 1) * 32767).astype("<i2")
+    with wave.open(path, "wb") as wv:
+        wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(sr); wv.writeframes(pcm.tobytes())
+
 def main(spec):
-    wd = spec["workdir"]; os.makedirs(wd, exist_ok=True); segs, caps, t0 = [], [], 0.0
+    wd = spec["workdir"]; os.makedirs(wd, exist_ok=True); segs, caps, t0, bounds = [], [], 0.0, []
     for i, s in enumerate(spec["shots"]):
         p = os.path.join(wd, f"shot{i}.mp4"); dur = s["end"] - s["start"]
+        z = s.get("zoom", 1.0); anchor = s.get("zoom_y", 0.3)
+        vf = (f"scale={W}:{H}:flags=lanczos,setsar=1,fps=30" if z == 1.0 else
+              f"scale={int(W*z)//2*2}:{int(H*z)//2*2}:flags=lanczos,crop={W}:{H}:(in_w-{W})/2:(in_h-{H})*{anchor},setsar=1,fps=30")
+        bounds.append((t0, z, s.get("whoosh", False)))
         run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["start"]), "-t", str(dur), "-i", s["file"], "-vf",
-             f"scale={W}:{H}:flags=lanczos,setsar=1,fps=30", "-af", "aresample=48000,aformat=channel_layouts=stereo",
+             vf, "-af", "aresample=48000,aformat=channel_layouts=stereo",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-c:a", "pcm_s16le", p.replace(".mp4", ".mov")])
         p = p.replace(".mp4", ".mov"); segs.append(p)
         for c, a, b in place(chunks(s["line"]), speech_spans(p, dur)):
@@ -103,6 +154,15 @@ def main(spec):
                 a = max(a, spec["hook_until"])
             caps.append((c, a, b))
         t0 += dur
+    shots_end = t0; cta_layers, pops = [], []
+    co = spec.get("cta_overlay")
+    if co:
+        start = co.get("start")
+        if start is None:
+            key = co["start_at_caption"]; start = next(a for c, a, b in caps if key in c.replace("*", ""))
+        caps = [(c, a, min(b, start)) for c, a, b in caps if a < start - 0.05]
+        cta_layers, pops = cta_pngs(co, wd, start, shots_end)
+    whooshes = [t - 0.12 for (t, z, w) in bounds if w and t > 0]
     ec = spec["endcard"]; ecp = os.path.join(wd, "endcard.png"); endcard_png(ec, ecp)
     ecv = os.path.join(wd, "endcard.mov")
     run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(ec["dur"]), "-i", ecp, "-f", "lavfi", "-t", str(ec["dur"]), "-i",
@@ -116,7 +176,13 @@ def main(spec):
     for j, (c, a, b) in enumerate(caps):
         cp = os.path.join(wd, f"cap{j}.png"); caption_png(c, cp); ins += ["-i", cp]
         fc += f"[{last}][{k}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{j+1}];"; last = f"v{j+1}"; k += 1
-    fc += "[ba]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]"
+    for (pth, a, b) in cta_layers:
+        ins += ["-i", pth]; fc += f"[{last}][{k}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[w{k}];"; last = f"w{k}"; k += 1
+    if spec.get("sfx") and (whooshes or pops):
+        sp = os.path.join(wd, "sfx.wav"); sfx_track(sp, shots_end + ec["dur"], whooshes, pops); ins += ["-i", sp]
+        fc += f"[ba][{k}:a]amix=inputs=2:normalize=0:duration=first[mx];[mx]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]"; k += 1
+    else:
+        fc += "[ba]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]"
     r = run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", f"[{last}]", "-map", "[a]", "-c:v", "libx264",
              "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", spec["out"]])
     print(json.dumps({"out": spec["out"], "ok": r.returncode == 0, "err": r.stderr[-400:], "captions": [(c, round(a, 2), round(b, 2)) for c, a, b in caps]}))

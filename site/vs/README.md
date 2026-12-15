@@ -15,7 +15,7 @@ A scheduled task publishes one new page a day from `queue.json`. This file is it
    - Check products, prices per dose and per month, formats, daily and lasting-longer options, onset claims, FDA status, and any new FDA warning letters.
    - Prefer the provider's own pages, FDA, DailyMed, and reputable reviews that show their check date.
    - If something changed, update `providers.json` and set its `checked` date to today. This also updates `/compare` and the quiz results.
-   - If you can't confirm a fact, leave it out. Never guess a price.
+   - **Always publish.** The owner decided (2026-12-15) that a run never stops because facts are uncertain. When sources conflict or a price can't be confirmed, use an approximate range drawn from what the sources do say, label it approximate on the page, say briefly that the sources disagree or that it's unconfirmed, and attribute it. Never invent a figure no source supports, and never present an approximation as confirmed. Leave out a fact only when no source gives anything to go on.
 4. **Write `site/vs/<slug>.mjs`**, an `export default { ... }` object with the same fields as the reference page:
    - `slug`, `providers` (ids from `providers.json`), `updated` (today, `YYYY-MM-DD`).
    - `title`: "<A> vs <B> (2026 comparison) | Rise Not Fall" or similar, 25–60 characters, unique.

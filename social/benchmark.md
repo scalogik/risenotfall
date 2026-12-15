@@ -52,6 +52,8 @@ Round 2 total: $5.30 (incl. 2 Seedream frames $0.09, transcription $0.01).
 | Model | Cost | Problems | Status |
 |---|---|---|---|
 | HappyWan | $2.40 | None seen; gestures clean (palm-forward count) | Done, 26.0 s |
-| Veo 3.1 Fast | $2.40 | Shot 1 has garbled fake subtitles burned in, despite "no subtitles". Gestures clean. | Shot 1 redo (`n_shot1b.txt`, stronger no-text wording) blocked by the key's daily limit |
+| Veo 3.1 Fast | $3.20 (incl. 1 redo) | Shot 1 first take had garbled fake subtitles burned in, despite "no subtitles". Redo with `n_shot1b.txt` ("dialogue is audio only, no on-screen text of any kind") came out clean. Gestures clean. | Done, 25.2 s |
 
 **QC rules added:** check every shot for burned-in text (Veo can invent subtitles when the prompt contains dialogue). Video jobs need headroom on the key: OpenRouter refused an $0.80 job with $4.55 left, apparently reserving more up front.
+
+**Caption check:** all shots in rounds 2 and 3 were transcribed with `qwen/qwen3.8-omni-flash` (`social/pipeline/transcribe.py`, about $0.0001 per clip; the Gemini models returned 502s). Every line matched the script.

@@ -19,8 +19,8 @@ Approved by the owner on 2026-12-15. Read this before writing, generating or pos
 | Role | The Overthinker who spirals in real time | The deadpan reality check | The partner's view: what women actually notice |
 | Main quiz archetypes | Overthinker, New-Partner Nerves, Spectator, Sprinter | Pressure Cooker, Weekend Warrior, Bad-Night Loop | Spectator, Bad-Night Loop, New-Partner Nerves (from the partner's side) |
 | Personality | Smart, well-meaning, reads tone into every text, quotes podcasts he half-believes | Seen it all, unimpressed by trends, warm under the dryness, never explains a joke twice | Sharp, kind, totally unbothered; her calm is the punchline |
-| Look | Mixed-race, light-brown skin, short dark curly hair, light stubble, slim, expressive eyebrows | White, salt-and-pepper short hair, trimmed grey beard, broad build, crow's feet, readers pushed up on his head | Latina, shoulder-length dark brown hair with a center part, strong brows, minimal makeup, athletic |
-| Wardrobe (fixed) | Cobalt quarter-zip over a white tee, black watch he keeps checking; **lime phone case** | Charcoal crewneck sweater, dark jeans, tan work jacket outdoors; **lime coffee mug** | Black blazer over a white crew tee, thin gold hoops; **lime hair clip** |
+| Look | Mixed-race, light-brown skin, short dark curly hair, light stubble, slim, expressive eyebrows | White, salt-and-pepper short hair, trimmed grey beard, broad build, crow's feet, readers pushed up on his head | Latina, shoulder-length dark brown hair with a center part, strong brows, fit hourglass figure |
+| Wardrobe (fixed) | Cobalt quarter-zip over a white tee, black watch he keeps checking; **lime phone case** | Charcoal crewneck sweater, dark jeans, tan work jacket outdoors; **lime coffee mug** | Fitted black sleeveless mock-neck ribbed midi dress, thin gold hoops, gold bracelet, strappy heels (owner update 2026-12-15: more glamorous, still covered); **lime hair clip** |
 | Home set | Apartment couch at night, phone glow | Garage workbench or truck cab | Kitchen island, daylight |
 | Voice | Fast, rising inflection, mid pitch, General American; voice cracks when he panics | Low, slow, flat Midwestern; long pauses; one-word answers | Mid-low, crisp, unhurried, dry; General American |
 | Tic (reusable loop) | Types, deletes, types again | Slow blink, then a sip from the mug | One raised eyebrow, then a tiny head tilt |
@@ -43,4 +43,8 @@ soft even studio light, 50mm, natural skin texture, identical proportions and wa
 Negative: text, logos, lab coat, scrubs, pills, medical props, bed, nudity, suggestive pose.
 ```
 
-Generated master sheets and keyframes are logged in `social/assets.json` once made.
+## Approved masters (2026-12-15)
+
+Theo A, Ray A, Nina C (glam). Files and keyframes: `social/assets.json`, images in `social/assets/`. Stylized 3D tests exist for all three; photoreal is the default.
+
+Nina's look is the upper limit for attractiveness under rule 2: fitted and glamorous, but no cleavage, short hems, lingerie or provocative poses.

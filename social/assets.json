@@ -1,0 +1,150 @@
+{
+  "_about": "Master character sheets and keyframes for the Rise Not Fall social series. Images are generated (AI); label every post as AI-generated. Keyframes are 720x1280 first frames for image-to-video. Rules: social/characters.md.",
+  "updated": "2026-12-15",
+  "masters": {
+    "theo": {
+      "file": "social/assets/masters/theo_master.jpg",
+      "model": "google/gemini-nano-banana-3",
+      "version": "A",
+      "cost_usd": 0.039
+    },
+    "ray": {
+      "file": "social/assets/masters/ray_master.jpg",
+      "model": "google/gemini-nano-banana-3",
+      "version": "A",
+      "cost_usd": 0.039
+    },
+    "nina": {
+      "file": "social/assets/masters/nina_master.jpg",
+      "model": "google/gemini-nano-banana-3",
+      "version": "C (glam, fitted black midi dress)",
+      "cost_usd": 0.041
+    }
+  },
+  "style_tests": {
+    "theo": "social/assets/masters/theo_3d_test.jpg",
+    "ray": "social/assets/masters/ray_3d_test.jpg",
+    "nina": "social/assets/masters/nina_3d_test.jpg"
+  },
+  "keyframes": {
+    "nina_deadpan": {
+      "file": "social/assets/keyframes/nina_deadpan.jpg",
+      "id": "CH-NINA-KF-deadpan-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "nina_neutral": {
+      "file": "social/assets/keyframes/nina_neutral.jpg",
+      "id": "CH-NINA-KF-neutral-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "nina_panicked": {
+      "file": "social/assets/keyframes/nina_panicked.jpg",
+      "id": "CH-NINA-KF-panicked-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "nina_phone": {
+      "file": "social/assets/keyframes/nina_phone.jpg",
+      "id": "CH-NINA-KF-phone-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "nina_smirk": {
+      "file": "social/assets/keyframes/nina_smirk.jpg",
+      "id": "CH-NINA-KF-smirk-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "nina_talking": {
+      "file": "social/assets/keyframes/nina_talking.jpg",
+      "id": "CH-NINA-KF-talking-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "nina_tic": {
+      "file": "social/assets/keyframes/nina_tic.jpg",
+      "id": "CH-NINA-KF-tic-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "ray_deadpan": {
+      "file": "social/assets/keyframes/ray_deadpan.jpg",
+      "id": "CH-RAY-KF-deadpan-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "ray_neutral": {
+      "file": "social/assets/keyframes/ray_neutral.jpg",
+      "id": "CH-RAY-KF-neutral-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "ray_panicked": {
+      "file": "social/assets/keyframes/ray_panicked.jpg",
+      "id": "CH-RAY-KF-panicked-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "ray_phone": {
+      "file": "social/assets/keyframes/ray_phone.jpg",
+      "id": "CH-RAY-KF-phone-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "ray_smirk": {
+      "file": "social/assets/keyframes/ray_smirk.jpg",
+      "id": "CH-RAY-KF-smirk-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "ray_talking": {
+      "file": "social/assets/keyframes/ray_talking.jpg",
+      "id": "CH-RAY-KF-talking-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "ray_tic": {
+      "file": "social/assets/keyframes/ray_tic.jpg",
+      "id": "CH-RAY-KF-tic-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "theo3d_phone": {
+      "file": "social/assets/keyframes/theo3d_phone.jpg",
+      "id": "CH-THEO-3D-KF-phone-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "theo_deadpan": {
+      "file": "social/assets/keyframes/theo_deadpan.jpg",
+      "id": "CH-THEO-KF-deadpan-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "theo_neutral": {
+      "file": "social/assets/keyframes/theo_neutral.jpg",
+      "id": "CH-THEO-KF-neutral-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "theo_panicked": {
+      "file": "social/assets/keyframes/theo_panicked.jpg",
+      "id": "CH-THEO-KF-panicked-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "theo_phone": {
+      "file": "social/assets/keyframes/theo_phone.jpg",
+      "id": "CH-THEO-KF-phone-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "theo_smirk": {
+      "file": "social/assets/keyframes/theo_smirk.jpg",
+      "id": "CH-THEO-KF-smirk-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "theo_talking": {
+      "file": "social/assets/keyframes/theo_talking.jpg",
+      "id": "CH-THEO-KF-talking-v1",
+      "model": "google/gemini-nano-banana-3"
+    },
+    "theo_tic": {
+      "file": "social/assets/keyframes/theo_tic.jpg",
+      "id": "CH-THEO-KF-tic-v1",
+      "model": "google/gemini-nano-banana-3"
+    }
+  },
+  "sets": {
+    "theo": "apartment sofa at night, lamp + phone glow",
+    "ray": "home garage workbench, afternoon daylight",
+    "nina": "white marble kitchen island, morning daylight"
+  },
+  "audio": {
+    "voices": "native model audio for now (no fixed voice IDs yet)",
+    "music": "none"
+  }
+}

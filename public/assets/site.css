@@ -158,8 +158,6 @@ a.chip:hover{background:var(--ink);color:#fff}
 .hero-result h1{margin-bottom:.25em}
 .hero-result .lead{max-width:52ch}
 .matches-first{padding-top:24px}
-.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.result-actions .btn{min-height:48px;padding:0 18px;font-size:.95rem}
 .dark .btn-line{background:transparent;color:#fff;border-color:#fff}
 .dark .btn-line:hover{color:#fff}
 .techniques{display:grid;gap:14px;counter-reset:t}

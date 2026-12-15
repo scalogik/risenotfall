@@ -135,19 +135,4 @@
     track("result_view", { q: quiz, r: result });
   }
 
-  // Share a result: the phone's share sheet where available, otherwise copy the link.
-  var shareBtns = document.querySelectorAll("[data-share]");
-  for (var sb = 0; sb < shareBtns.length; sb++) (function (btn) {
-    btn.hidden = false;
-    btn.addEventListener("click", function () {
-      var link = document.querySelector('link[rel="canonical"]');
-      var url = link ? link.href : location.href.split(/[?#]/)[0];
-      var text = btn.getAttribute("data-share-text") || document.title;
-      if (navigator.share) { navigator.share({ title: text, text: text, url: url }).catch(function () {}); return; }
-      var label = btn.querySelector("span");
-      function done(msg) { if (label) { var old = label.textContent; label.textContent = msg; setTimeout(function () { label.textContent = old; }, 2200); } }
-      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { done("Link copied"); }, function () { done(url); });
-      else done(url);
-    });
-  })(shareBtns[sb]);
 })();

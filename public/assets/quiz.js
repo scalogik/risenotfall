@@ -264,7 +264,7 @@
       '<div class="matches three">' + cards + "</div>" +
       '<p class="disclose">Sponsored: we may earn a commission if you sign up through these buttons. A licensed clinician decides whether any prescription is right for you.</p>' +
       (rest.length ? '<p class="note">Also checked: ' + rest.map(function (m) { return esc(m.provider.name); }).join(", ") + '. See every service side by side on the <a href="/compare">comparison page</a>.</p>' : "") +
-      '<div class="btns"><button type="button" class="btn btn-line" data-quiz-start>Retake the quiz</button><a class="btn btn-dark" href="/compare">Compare all services</a></div>';
+      '<div class="btns"><a class="btn btn-dark" href="/compare">Compare all services</a></div>';
     box.hidden = false;
     bindStarts(box);
     var h = document.getElementById("match-h");

@@ -48,11 +48,10 @@ ${r.techniques.map(([t, d]) => `      <div class="card technique"><h3>${esc(t)}<
     body: `
 <section class="hero hero-result dark on-dark">
   <div class="wrap">
-    <p data-shared-result class="note">Someone shared this result? <a href="${q.base}#start">Take the ${q.length} quiz</a> to get your own.</p>
+    <p data-shared-result class="note">Haven’t taken the quiz yet? <a href="${q.base}#start">Take the ${q.length} quiz</a> to get your own result.</p>
     <span class="sticker" data-own-result hidden>Your result</span>
     <h1>${esc(r.name)}</h1>
     <p class="lead">${esc(r.lead)}</p>
-    <div class="result-actions"><button type="button" class="btn btn-lime" data-share data-share-text="${esc(shareText)}" hidden><span>Share my result</span></button><a class="btn btn-line" href="${q.base}#start">Retake</a></div>
   </div>
 </section>
 <section class="section matches-first">
@@ -75,7 +74,7 @@ ${r.body.trim()}
     <ul>
       ${others.map((o) => `<li><a href="${q.base}/${o.id}">${o.name}</a>: ${esc(o.lead.split(". ")[0])}.</li>`).join("\n      ")}
     </ul>
-    <div class="btns"><a class="btn btn-dark" href="${q.base}#start">Retake the quiz</a><a class="btn btn-line" href="/compare">Compare all services</a></div>
+    <div class="btns"><a class="btn btn-dark" href="/compare">Compare all services</a></div>
     ${sourcesList(r.sources)}
     <p class="note">General information, not a diagnosis. Prescription treatment requires a licensed clinician’s approval. Never combine ED medicines with nitrates or poppers.</p>
   </div>

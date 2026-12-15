@@ -70,7 +70,6 @@ Medical screening (nitrates, heart conditions and so on) is done by the provider
   | **The Overthinker** | Low confidence | BlueChew + link to Quiz 3 |
   | **The Daily Driver** | High frequency | Hims daily tadalafil, BraveRx daily |
 
-- **Share card:** auto-generated image "I'm a Weekend Warrior. What are you?" with a link back.
 - **Email offer:** "The [archetype] playbook", 5 short emails.
 
 ### Quiz 3: "Beat the nerves" (performance anxiety)
@@ -204,7 +203,7 @@ Launch partners: BlueChew, Hims, Rugiet, BraveRx, MEDVi Quad. Others (Ro, Rex MD
 7. Legal pages (placeholders until business name and email arrive).
 
 **Phase 2: social growth**
-1. Quiz 2 "Performance profile" with share cards.
+1. Quiz 2 "Performance profile".
 2. Quiz 3 "Beat the nerves".
 3. Provider pages and the 6 guides.
 4. Email capture + D1 list + SES sending (once AWS is set up). **Built 2026-12-14**: see `docs/newsletter.md`; waiting on the owner's AWS setup.
@@ -218,6 +217,8 @@ Launch partners: BlueChew, Hims, Rugiet, BraveRx, MEDVi Quad. Others (Ro, Rex MD
 ---
 
 **Rule: every quiz result leads to affiliate matches.** No result ends without provider options.
+
+**Rule: result screens have no "Share" or "Retake" buttons** (owner, 2026-12-15). Result pages keep their own URL and social preview image, so a link to a result still looks good when people post it themselves.
 
 ## 9. Open items for the owner
 

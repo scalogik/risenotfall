@@ -73,3 +73,13 @@ Edit (`specs/nina_badnight_v2_happywan.json`, `assemble.py`): cut at the natural
 New tooling: `align.py` (speech runs between pauses, each transcribed separately: exact cut points for ~$0.0001 a run), `make_exports.py` (TikTok / Instagram A / Instagram B / YouTube from one edit), `assemble.py` (shot cache, end holds, tags, lime archetype highlight, share line). 28 exports, 215 MB, -13.8 to -14.5 LUFS, 21–26 s.
 
 **QC catch:** a CTA panel at y=760 covers faces that sit low in frame (Theo on the sofa). Start the CTA on a shot where the face is high, or hold the last frame.
+
+# Week 52 test batch: ED-forward (2026-12-16)
+
+3 HappyWan single takes (24 s, 24 s, 25 s) + 1 new keyframe (`theo_helpdesk`) + transcripts: **$7.34** (quote ≈ $7.10, cap $9.50). All 3 usable first time, so **$2.45 per usable video**. Same face, set and voice throughout; no burned-in text (Theo's monitors checked at full size); every word matched the script; no hand gestures to worry about (mug, keyboard, crossed arms).
+
+- **Pace check before rendering:** words per second from week 51 (Ray 1.7–2.0, Theo 2.2, Nina 1.7–2.4) set the take lengths; two scripts lost a few words to fit (see `scripts/2026-W52.md`).
+- **Keyframe framing:** the model put Theo's face lower than asked, so the keyframe was cropped to a higher 9:16 window. A tiny monitor-bezel brand mark was painted out.
+- **End panel vs face:** Nina leans forward, so her chin sits near y 790; her panel moved to y 820 (Instagram) and 830 (YouTube). Ray's panel sits at 790 on every platform. Check each new keyframe's chin line before choosing `panel_y`.
+- **New editor features:** `preset: "v2"` end cards (Physical-or-mental quiz), per-video `cta_overrides`, a tier board (`board`) with pop-in rows and a lime highlight, and `"skip": ["tt"]` on a shot to cut an R2 beat from the TikTok version.
+- 10 exports, 76 MB, −14.2 to −14.3 LUFS, 23.9–24.2 s.

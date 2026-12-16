@@ -142,13 +142,21 @@
       "id": "CH-THEO-KF-podcast-v1",
       "model": "google/gemini-nano-banana-3",
       "set": "home podcast desk, boom mic, cobalt LED (S4 The Grindset Hour)"
+    },
+    "theo_helpdesk": {
+      "file": "social/assets/keyframes/theo_helpdesk.jpg",
+      "id": "CH-THEO-KF-helpdesk-v1",
+      "model": "google/gemini-nano-banana-3",
+      "set": "office IT help desk at night, headset with boom mic, two blurred monitors (S12 Theo's Helpdesk)",
+      "notes": "Generated from theo_master; cropped to a 9:16 window with the face higher (keeps end panels off his chin); a small monitor-bezel brand mark painted out. Prompt: pipeline/prompts/theo_helpdesk.txt"
     }
   },
   "sets": {
     "theo": "apartment sofa at night, lamp + phone glow",
     "ray": "home garage workbench, afternoon daylight",
     "nina": "white marble kitchen island, morning daylight",
-    "theo_podcast": "home podcast desk at night, boom mic, headphones, cobalt LED glow"
+    "theo_podcast": "home podcast desk at night, boom mic, headphones, cobalt LED glow",
+    "theo_helpdesk": "office IT help desk at night, headset with boom mic, two blurred monitors"
   },
   "audio": {
     "voices": "native model audio for now (no fixed voice IDs yet)",

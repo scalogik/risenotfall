@@ -1,6 +1,6 @@
 // Head-to-head comparison pages ("X vs Y" or "X vs Y vs Z"), served at /compare/<slug>.
 // Facts and prices come from public/data/providers.json, so they stay in step with /compare.
-import { esc, ARROW, crumbsNode, sourcesList, niceDate, range, SITE, FORMAT_LABEL, fdaBadge } from "../layout.mjs";
+import { esc, ARROW, crumbsNode, sourcesList, niceDate, range, SITE, FORMAT_LABEL, fdaBadge, countWord } from "../layout.mjs";
 import { newsletterForm } from "../newsletter.mjs";
 import { readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -179,7 +179,7 @@ ${v.sections(P, { priceBars }).trim()}
     <div class="grid ${v.providers.length === 2 ? "grid-2" : "grid-3"}">
 ${picks}
     </div>
-    <a class="row-link" href="/quiz/find-your-match#start" style="margin-top:16px"><span><span class="t">Still not sure? Get matched in 1 minute</span><span class="d">Six questions rank all five services we cover by how well they fit you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
+    <a class="row-link" href="/quiz/find-your-match#start" style="margin-top:16px"><span><span class="t">Still not sure? Get matched in 1 minute</span><span class="d">Six questions rank all ${countWord(ctx.providers.providers.length)} services we cover by how well they fit you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
   </div>
 </section>
 ${newsletterForm({ segment: "general", source: path, title: "Prices change. We’ll tell you.", text: "A few short welcome emails with straight answers you can actually use, then an email when prices or products change at the big ED services. Discreet subject lines, no spam, unsubscribe any time." })}
@@ -190,7 +190,7 @@ ${newsletterForm({ segment: "general", source: path, title: "Prices change. We�
 ${v.faq.map(([q, a]) => `      <details><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join("\n")}
     </div>
     <h2>How we compared</h2>
-    <p>We compared each service on what it sells, FDA status, price, speed, format and extras, using provider pages and published reviews checked on ${niceDate(ctx.providers.checked)}. Prices change often and vary by dose and plan, so the provider sets your final price. See <a href="/compare">all five services side by side</a> or read <a href="/how-we-rank">how we rank</a>.</p>
+    <p>We compared each service on what it sells, FDA status, price, speed, format and extras, using provider pages and published reviews checked on ${niceDate(ctx.providers.checked)}. Prices change often and vary by dose and plan, so the provider sets your final price. See <a href="/compare">all ${countWord(ctx.providers.providers.length)} services side by side</a> or read <a href="/how-we-rank">how we rank</a>.</p>
     ${more.length ? `<h2>More comparisons</h2>\n    <ul>${more.map((x) => `<li><a href="/compare/${x.slug}">${esc(x.h1)}</a></li>`).join("")}</ul>` : ""}
     ${sourcesList(v.sources)}
     <p class="note">General information, not medical advice. Prescription treatment requires a licensed clinician’s approval. Never combine ED medicines with nitrates or poppers.</p>

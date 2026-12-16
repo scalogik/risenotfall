@@ -28,6 +28,10 @@ export function niceDate(iso) {
   return `${mon} ${d}, ${y}`;
 }
 
+// Small numbers as words ("nine services"), for copy that counts providers.
+export const countWord = (n) => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] ?? String(n);
+export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 export const ARROW = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 // The logo (icon + RISE NOT FALL) is one SVG drawn from the Archivo glyph outlines: public/assets/logo.svg.
@@ -45,6 +49,7 @@ const NAV = [
   ["/quiz/find-your-match#start", "Which service fits me?", "mobile"],
   ["/#quizzes", "Quizzes", "desktop"],
   ["/compare", "Compare"],
+  ["/posts", "All posts"],
   ["/how-we-rank", "How we rank"],
   ["/about", "About", "mobile"],
 ];
@@ -55,6 +60,7 @@ const FOOT_NAV = [
   ["/quiz/performance-anxiety#start", "Beat the nerves quiz"],
   ["/quiz/find-your-match#start", "Which service fits me? quiz"],
   ["/compare", "Compare services"],
+  ["/posts", "All posts"],
   ["/how-we-rank", "How we rank"],
   ["/about", "About"],
   ["/contact", "Contact"],

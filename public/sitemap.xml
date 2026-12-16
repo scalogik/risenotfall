@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://risenotfall.com/compare</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://risenotfall.com/how-we-rank</loc>
@@ -31,6 +31,10 @@
   <url>
     <loc>https://risenotfall.com/affiliate-disclosure</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://risenotfall.com/posts</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://risenotfall.com/quiz/find-your-match</loc>

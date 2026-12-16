@@ -16,6 +16,10 @@ export const AFFILIATES = {
   rugiet: { network: null, link: null, fallback: "https://www.rugiet.com/" },
   braverx: { network: null, link: null, fallback: "https://braverx.com/" },
   "medvi-quad": { network: null, link: null, fallback: "https://quad.medvi.org/" },
+  ro: { network: null, link: null, fallback: "https://ro.co/" },
+  "rex-md": { network: null, link: null, fallback: "https://rexmd.com/" },
+  lemonaid: { network: null, link: null, fallback: "https://www.lemonaidhealth.com/" },
+  mangorx: { network: null, link: null, fallback: "https://mangorx.com/" },
 };
 
 // Where a click can come from (sub2).

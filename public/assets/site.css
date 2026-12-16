@@ -349,3 +349,52 @@ td.products{min-width:240px}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.btn:hover,.card-link:hover,.qz-opt:hover{transform:none}}
 @media print{.site-head,.qz{display:none!important}body{background:#fff}}
+/* Compare pillar page */
+.hero-stats{margin:22px 0 22px}
+@media(min-width:720px){.hero-stats{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.hero-stats .v{font-size:1.6rem}
+.toc{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:18px 20px}
+.toc-h{font:900 .95rem/1.2 var(--head);text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px}
+.toc ol{margin:0;padding-left:1.3em;columns:1;column-gap:28px}
+@media(min-width:720px){.toc ol{columns:2}}
+.toc li{margin:0 0 6px;break-inside:avoid}
+.toc a{font-weight:700}
+.price-bars.wide .bar-row{grid-template-columns:96px 1fr 92px}
+.price-bars.wide .bar-axis{margin-left:108px;margin-right:104px}
+.bar-fill.comp{background:var(--lime);border:2px solid var(--ink)}
+.bar-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:.85rem;color:var(--ink2);margin:12px 0 4px}
+.bar-key span{display:inline-block;width:22px;height:12px;border-radius:99px}
+.bar-key .k-fda{background:var(--blue)}.bar-key .k-comp{background:var(--lime);border:2px solid var(--ink);margin-left:8px}
+.mix{list-style:none;padding:0;margin:0 0 1.2em;display:grid;gap:10px}
+.mix li{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;margin:0}
+.mix-name{font:800 1rem var(--head)}
+.mix-bar{display:flex;gap:4px;min-height:32px}
+.mix-bar > span{display:flex;align-items:center;padding:0 10px;border-radius:99px;font-size:.8rem;font-weight:700;white-space:nowrap;overflow:hidden}
+.mix-fda{background:var(--blue);color:#fff}
+.mix-comp{background:var(--lime);color:var(--ink);border:2px solid var(--ink)}
+.card.side{display:flex;flex-direction:column;gap:10px}
+.card.side h3{margin:0}
+.fda-side{box-shadow:6px 6px 0 var(--blue)}
+.comp-side{box-shadow:6px 6px 0 var(--lime)}
+.checks{list-style:none;padding:0}
+.checks li{position:relative;padding-left:34px;margin:0 0 12px}
+.checks li::before{content:"!";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);font:900 .85rem/20px var(--head);text-align:center;box-sizing:border-box}
+/* All posts */
+.posts{display:grid;gap:18px}
+@media(min-width:720px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.posts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.post-card{margin:0}
+.post-link{display:flex;flex-direction:column;height:100%;background:#fff;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.post-link:hover{color:var(--ink);transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.post-link img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-bottom:2px solid var(--ink)}
+.post-body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
+.post-meta{font-size:.85rem;color:var(--ink2)}
+.post-kind{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:700;margin-right:6px}
+.post-title{font:800 1.4rem/1.1 var(--head)}
+.post-text{font-size:.98rem;color:var(--ink2)}
+.post-more{margin-top:auto;padding-top:6px;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:6px}
+@media(prefers-reduced-motion:reduce){.post-link{transition:none}}
+.bar-track.none{background:repeating-linear-gradient(90deg,var(--soft) 0 8px,transparent 8px 14px)}
+@media(max-width:479px){.stats.light.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats.light.hero-stats li{flex-direction:column;align-items:flex-start;padding:12px}.stats.light.hero-stats .k{font-size:.8rem}.hero-stats .v{font-size:1.4rem}}
+@media(max-width:559px){.price-bars.wide .bar-row{grid-template-columns:1fr auto;gap:4px 10px;margin-bottom:14px}.price-bars.wide .bar-track{grid-column:1 / -1;grid-row:2}.bar-key .k-comp{margin-left:0}}
+.card.side .badge{align-self:flex-start}

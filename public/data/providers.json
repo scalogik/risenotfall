@@ -1,570 +1,1008 @@
 {
-  "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
-  "checked": "2026-12-15",
-  "providers": [
+ "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
+ "checked": "2026-12-15",
+ "providers": [
+  {
+   "id": "bluechew",
+   "name": "BlueChew",
+   "site": "https://bluechew.com/",
+   "summary": "Compounded tablets that dissolve under the tongue, plus a daily chewable. Plans start at about $30 a month.",
+   "bestFor": "Men who want a simple monthly plan and an under-the-tongue tablet, and don’t mind a compounded product.",
+   "monthly": {
+    "low": 30,
+    "high": 135,
+    "note": "BlueChew says plans start at $30 a month and larger SIL, TAD, MAX or VMAX packs reach about $135. GOLD costs more (about $75–$269 a month on BlueChew’s cost page)."
+   },
+   "perDose": {
+    "low": 3,
+    "high": 20,
+    "note": "Approximate. BlueChew lists sildenafil from about $2.65–$2.94 a dose, but its own plan examples work out nearer $4–$5; MAX from $5.63; GOLD from $7.30, and up to about $20 for the strongest GOLD."
+   },
+   "fdaGeneric": false,
+   "ongoingCare": {
+    "level": 1,
+    "note": "Online consult included; BlueChew advertises 24/7 support."
+   },
+   "pe": {
+    "offered": false,
+    "note": ""
+   },
+   "fastOnset": "BlueChew says its under-the-tongue tablets can start working in about 15 minutes.",
+   "pros": [
+    "Plans from about $30 a month",
+    "Dissolves under the tongue, no water needed",
+    "Plans you can pause or cancel, BlueChew says"
+   ],
+   "cons": [
+    "All products are compounded, not FDA-approved",
+    "No FDA-approved generic tablets",
+    "BlueChew’s own pages disagree on which products new customers can choose"
+   ],
+   "products": [
     {
-      "id": "bluechew",
-      "name": "BlueChew",
-      "site": "https://bluechew.com/",
-      "summary": "Compounded tablets that dissolve under the tongue, plus a daily chewable. Plans start at about $30 a month.",
-      "bestFor": "Men who want a simple monthly plan and an under-the-tongue tablet, and don’t mind a compounded product.",
-      "monthly": {
-        "low": 30,
-        "high": 135,
-        "note": "BlueChew says plans start at $30 a month and larger SIL, TAD, MAX or VMAX packs reach about $135. GOLD costs more (about $75–$269 a month on BlueChew’s cost page)."
-      },
-      "perDose": {
-        "low": 3,
-        "high": 20,
-        "note": "Approximate. BlueChew lists sildenafil from about $2.65–$2.94 a dose, but its own plan examples work out nearer $4–$5; MAX from $5.63; GOLD from $7.30, and up to about $20 for the strongest GOLD."
-      },
-      "fdaGeneric": false,
-      "ongoingCare": {
-        "level": 1,
-        "note": "Online consult included; BlueChew advertises 24/7 support."
-      },
-      "pe": {
-        "offered": false,
-        "note": ""
-      },
-      "fastOnset": "BlueChew says its under-the-tongue tablets can start working in about 15 minutes.",
-      "pros": [
-        "Plans from about $30 a month",
-        "Dissolves under the tongue, no water needed",
-        "Plans you can pause or cancel, BlueChew says"
-      ],
-      "cons": [
-        "All products are compounded, not FDA-approved",
-        "No FDA-approved generic tablets",
-        "BlueChew’s own pages disagree on which products new customers can choose"
-      ],
-      "products": [
-        {
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": false,
-          "id": "bc-sil",
-          "name": "BlueChew SIL",
-          "actives": [
-            "sildenafil"
-          ],
-          "format": "sublingual",
-          "perDose": {
-            "low": 3,
-            "high": 5
-          }
-        },
-        {
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": false,
-          "id": "bc-tad",
-          "name": "BlueChew TAD",
-          "actives": [
-            "tadalafil"
-          ],
-          "format": "sublingual",
-          "perDose": {
-            "low": 3,
-            "high": 6
-          }
-        },
-        {
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": false,
-          "id": "bc-var",
-          "name": "BlueChew VAR",
-          "actives": [
-            "vardenafil"
-          ],
-          "format": "sublingual",
-          "perDose": null,
-          "priceText": "About $30–$130 a month, BlueChew says"
-        },
-        {
-          "dosing": [
-            "daily"
-          ],
-          "fda": "compounded",
-          "multi": false,
-          "id": "bc-dailytad",
-          "name": "BlueChew DailyTAD",
-          "actives": [
-            "tadalafil"
-          ],
-          "format": "chewable",
-          "perDose": {
-            "low": 3,
-            "high": 4
-          }
-        },
-        {
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "id": "bc-max",
-          "name": "BlueChew MAX",
-          "actives": [
-            "sildenafil",
-            "tadalafil"
-          ],
-          "format": "sublingual",
-          "perDose": {
-            "low": 5.63,
-            "high": 10
-          }
-        },
-        {
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "id": "bc-vmax",
-          "name": "BlueChew VMAX",
-          "actives": [
-            "vardenafil",
-            "tadalafil"
-          ],
-          "format": "sublingual",
-          "perDose": null,
-          "priceText": "About $40–$135 a month, BlueChew says"
-        },
-        {
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "id": "bc-gold",
-          "name": "BlueChew GOLD",
-          "actives": [
-            "sildenafil",
-            "tadalafil",
-            "oxytocin",
-            "apomorphine"
-          ],
-          "format": "sublingual",
-          "perDose": {
-            "low": 7.3,
-            "high": 20
-          }
-        }
-      ],
-      "sources": [
-        {
-          "title": "BlueChew: cost, what you need to know",
-          "url": "https://bluechew.com/our-stories/bluechew-cost-what-you-need-to-know"
-        },
-        {
-          "title": "BlueChew: what is BlueChew (Dec 2026)",
-          "url": "https://bluechew.com/blogs/lifestyle/what-is-bluechew"
-        },
-        {
-          "title": "The ED Watch: BlueChew review (checked Dec 2026)",
-          "url": "https://www.theedwatch.com/reviews/providers/bluechew"
-        },
-        {
-          "title": "FDA warning letter to BlueChew (Sep 2025)",
-          "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dermacare-llc-dba-bluechew-716698-09092025"
-        }
-      ]
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": false,
+     "id": "bc-sil",
+     "name": "BlueChew SIL",
+     "actives": [
+      "sildenafil"
+     ],
+     "format": "sublingual",
+     "perDose": {
+      "low": 3,
+      "high": 5
+     }
     },
     {
-      "id": "hims",
-      "name": "Hims",
-      "site": "https://www.hims.com/",
-      "summary": "The widest range, including FDA-approved generic sildenafil and tadalafil, with ongoing provider messaging.",
-      "bestFor": "Men who want the standard, well-studied option, daily tadalafil, or ongoing check-ins with a provider.",
-      "monthly": {
-        "low": 22,
-        "high": 80,
-        "note": "Hims lists generic sildenafil from $22 a month and daily tadalafil from $40 a month; 10 as-needed tadalafil doses are about $80."
-      },
-      "perDose": {
-        "low": 1,
-        "high": 10,
-        "note": "Daily tadalafil works out under $2 a day; generic sildenafil about $4–$10 a dose; Hard Mints about $2–$6 a use."
-      },
-      "fdaGeneric": true,
-      "ongoingCare": {
-        "level": 2,
-        "note": "Messaging with a provider included, managed in the Hims app."
-      },
-      "pe": {
-        "offered": true,
-        "note": "Offers premature ejaculation options, including sertraline prescribed off-label and a compounded ED + PE combination."
-      },
-      "fastOnset": null,
-      "pros": [
-        "FDA-approved generic tablets available",
-        "Daily tadalafil option",
-        "Ongoing provider messaging"
-      ],
-      "cons": [
-        "Hard Mints and combination products are compounded",
-        "Branded Viagra and Cialis are expensive"
-      ],
-      "products": [
-        {
-          "id": "hims-sil",
-          "name": "Generic sildenafil",
-          "actives": [
-            "sildenafil"
-          ],
-          "format": "tablet",
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "fda-generic",
-          "multi": false,
-          "perDose": {
-            "low": 4,
-            "high": 10
-          }
-        },
-        {
-          "id": "hims-tad",
-          "name": "Generic tadalafil",
-          "actives": [
-            "tadalafil"
-          ],
-          "format": "tablet",
-          "dosing": [
-            "as-needed",
-            "daily"
-          ],
-          "fda": "fda-generic",
-          "multi": false,
-          "perDose": {
-            "low": 1,
-            "high": 10
-          }
-        },
-        {
-          "id": "hims-mints",
-          "name": "Hard Mints",
-          "actives": [
-            "sildenafil",
-            "tadalafil"
-          ],
-          "format": "chewable",
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "perDose": {
-            "low": 2,
-            "high": 6
-          }
-        },
-        {
-          "id": "hims-pe",
-          "name": "Sertraline for lasting longer",
-          "actives": [
-            "sertraline"
-          ],
-          "format": "tablet",
-          "dosing": [
-            "daily"
-          ],
-          "fda": "fda-generic",
-          "offLabel": "Sertraline is FDA-approved for depression and anxiety; using it for early ejaculation is off-label.",
-          "multi": false,
-          "use": "pe",
-          "perDose": null,
-          "priceText": "Check the current price with Hims"
-        }
-      ],
-      "sources": [
-        {
-          "title": "Hims: sildenafil",
-          "url": "https://www.hims.com/erectile-dysfunction/sildenafil"
-        },
-        {
-          "title": "Hims: tadalafil",
-          "url": "https://www.hims.com/erectile-dysfunction/tadalafil"
-        },
-        {
-          "title": "Hims: Hard Mints",
-          "url": "https://www.hims.com/erectile-dysfunction/chewable-ed-meds"
-        },
-        {
-          "title": "Hims: Cialis and tadalafil prices",
-          "url": "https://www.hims.com/blog/cialis-price"
-        },
-        {
-          "title": "Hims: sertraline for PE",
-          "url": "https://hims.com/premature-ejaculation/sertraline-for-pe"
-        }
-      ]
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": false,
+     "id": "bc-tad",
+     "name": "BlueChew TAD",
+     "actives": [
+      "tadalafil"
+     ],
+     "format": "sublingual",
+     "perDose": {
+      "low": 3,
+      "high": 6
+     }
     },
     {
-      "id": "rugiet",
-      "name": "Rugiet",
-      "site": "https://www.rugiet.com/",
-      "summary": "A premium under-the-tongue blend built for speed, plus a combination aimed at ED and lasting longer.",
-      "bestFor": "Men chasing speed or strength who are willing to pay more, and men who also want help with timing.",
-      "monthly": {
-        "low": 87,
-        "high": 180,
-        "note": "Third-party estimates for 6–12 doses a month; depends on strength and plan length."
-      },
-      "perDose": {
-        "low": 7,
-        "high": 24,
-        "note": "Ready from about $7.29 a dose on a 3-month plan; higher strengths cost more."
-      },
-      "fdaGeneric": false,
-      "ongoingCare": {
-        "level": 1,
-        "note": "Online consult included."
-      },
-      "pe": {
-        "offered": true,
-        "note": "Go Long combines tadalafil and paroxetine for ED plus lasting longer (compounded)."
-      },
-      "fastOnset": "Rugiet says Ready can work in about 15 minutes.",
-      "pros": [
-        "Fast onset claimed by the provider",
-        "Long window from tadalafil",
-        "ED + lasting-longer option"
-      ],
-      "cons": [
-        "Compounded, not FDA-approved",
-        "Apomorphine has far less evidence than sildenafil or tadalafil",
-        "One of the pricier options per dose"
-      ],
-      "products": [
-        {
-          "id": "rugiet-ready",
-          "name": "Rugiet Ready",
-          "actives": [
-            "sildenafil",
-            "tadalafil",
-            "apomorphine"
-          ],
-          "format": "sublingual",
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "fast": true,
-          "perDose": {
-            "low": 7,
-            "high": 24
-          }
-        },
-        {
-          "id": "rugiet-golong",
-          "name": "Rugiet Go Long",
-          "actives": [
-            "tadalafil",
-            "paroxetine"
-          ],
-          "format": "sublingual",
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "use": "ed+pe",
-          "perDose": {
-            "low": 2.33,
-            "high": null
-          },
-          "monthly": null
-        },
-        {
-          "id": "rugiet-boost",
-          "name": "Rugiet Daily Boost",
-          "actives": [
-            "tadalafil",
-            "DHEA"
-          ],
-          "format": "sublingual",
-          "dosing": [
-            "daily"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "perDose": null
-        }
-      ],
-      "sources": [
-        {
-          "title": "Ro: Rugiet review",
-          "url": "https://ro.co/erectile-dysfunction/rugiet-review/"
-        },
-        {
-          "title": "Innerbody: Rugiet reviews",
-          "url": "https://www.innerbody.com/rugiet-reviews"
-        },
-        {
-          "title": "MediaPost: Rugiet adds Go Long",
-          "url": "https://www.mediapost.com/publications/article/403516/ready-boost-now-go-long-rugiet-adds-pr.html"
-        }
-      ]
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": false,
+     "id": "bc-var",
+     "name": "BlueChew VAR",
+     "actives": [
+      "vardenafil"
+     ],
+     "format": "sublingual",
+     "perDose": null,
+     "priceText": "About $30–$130 a month, BlueChew says"
     },
     {
-      "id": "braverx",
-      "name": "BraveRx",
-      "site": "https://braverx.com/",
-      "summary": "Multi-ingredient tablets that dissolve under the tongue, in as-needed and daily versions.",
-      "bestFor": "Men who feel standard pills weren't enough and want a stronger blend, at a premium price.",
-      "monthly": {
-        "low": 79,
-        "high": 179,
-        "note": "Lowest advertised rate is on longer plans; Surge Max is about $119 for 6 tablets."
-      },
-      "perDose": {
-        "low": 4,
-        "high": 20,
-        "note": "Daily tablets from about $4 a dose; Surge Max about $13–$20 a dose."
-      },
-      "fdaGeneric": false,
-      "ongoingCare": {
-        "level": 1,
-        "note": "Online consult included."
-      },
-      "pe": {
-        "offered": false,
-        "note": ""
-      },
-      "fastOnset": "BraveRx says Surge Max dissolves under the tongue to work faster than a swallowed pill.",
-      "pros": [
-        "Dissolves under the tongue",
-        "Daily and as-needed blends",
-        "Prices shown before you start"
-      ],
-      "cons": [
-        "Compounded, not FDA-approved",
-        "Apomorphine has far less evidence than sildenafil or tadalafil",
-        "Premium price per dose"
-      ],
-      "products": [
-        {
-          "id": "brave-surgemax",
-          "name": "BraveRx Surge Max",
-          "actives": [
-            "sildenafil",
-            "tadalafil",
-            "apomorphine"
-          ],
-          "format": "sublingual",
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "fast": true,
-          "perDose": {
-            "low": 13,
-            "high": 20
-          }
-        },
-        {
-          "id": "brave-daily",
-          "name": "BraveRx Surge Daily",
-          "actives": [
-            "tadalafil",
-            "apomorphine"
-          ],
-          "format": "sublingual",
-          "dosing": [
-            "daily"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "perDose": {
-            "low": 4,
-            "high": 6
-          }
-        }
-      ],
-      "sources": [
-        {
-          "title": "BraveRx",
-          "url": "https://braverx.com/"
-        },
-        {
-          "title": "WeightLossRankings: BraveRx review",
-          "url": "https://www.weightlossrankings.org/reviews/braverx"
-        }
-      ]
+     "dosing": [
+      "daily"
+     ],
+     "fda": "compounded",
+     "multi": false,
+     "id": "bc-dailytad",
+     "name": "BlueChew DailyTAD",
+     "actives": [
+      "tadalafil"
+     ],
+     "format": "chewable",
+     "perDose": {
+      "low": 3,
+      "high": 4
+     }
     },
     {
-      "id": "medvi-quad",
-      "name": "MEDVi Quad",
-      "site": "https://quad.medvi.org/",
-      "summary": "A four-ingredient liquid you take under the tongue, sold as a monthly plan.",
-      "bestFor": "Men who want an all-in-one blend and like a flat monthly price.",
-      "monthly": {
-        "low": 114,
-        "high": 199,
-        "note": "Brand-stated from about $114–$119 a month; larger packs cost more."
-      },
-      "perDose": null,
-      "fdaGeneric": false,
-      "ongoingCare": {
-        "level": 1,
-        "note": "MEDVi describes 24/7 medical support."
-      },
-      "pe": {
-        "offered": false,
-        "note": ""
-      },
-      "fastOnset": null,
-      "pros": [
-        "Four actives in one dose",
-        "Flat monthly price",
-        "Under-the-tongue liquid"
-      ],
-      "cons": [
-        "Compounded, not FDA-approved",
-        "Formula changed in 2026 (now sildenafil, tadalafil, PT-141 and L-citrulline), so check the current label",
-        "Highest starting monthly price here"
-      ],
-      "products": [
-        {
-          "id": "medvi-quad",
-          "name": "MEDVi Quad",
-          "actives": [
-            "sildenafil",
-            "tadalafil",
-            "PT-141",
-            "L-citrulline"
-          ],
-          "format": "sublingual",
-          "dosing": [
-            "as-needed"
-          ],
-          "fda": "compounded",
-          "multi": true,
-          "perDose": null
-        }
-      ],
-      "sources": [
-        {
-          "title": "AccessNewswire: MEDVi Quad formula update (Jul 2026)",
-          "url": "https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/medvi-quad-formula-now-includes-pt-141-and-l-citrulline-with-sildenaf-1192931"
-        },
-        {
-          "title": "Top10: MEDVi Quad review",
-          "url": "https://www.top10.com/erectile-dysfunction/reviews/medvi-quad"
-        }
-      ]
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "id": "bc-max",
+     "name": "BlueChew MAX",
+     "actives": [
+      "sildenafil",
+      "tadalafil"
+     ],
+     "format": "sublingual",
+     "perDose": {
+      "low": 5.63,
+      "high": 10
+     }
+    },
+    {
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "id": "bc-vmax",
+     "name": "BlueChew VMAX",
+     "actives": [
+      "vardenafil",
+      "tadalafil"
+     ],
+     "format": "sublingual",
+     "perDose": null,
+     "priceText": "About $40–$135 a month, BlueChew says"
+    },
+    {
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "id": "bc-gold",
+     "name": "BlueChew GOLD",
+     "actives": [
+      "sildenafil",
+      "tadalafil",
+      "oxytocin",
+      "apomorphine"
+     ],
+     "format": "sublingual",
+     "perDose": {
+      "low": 7.3,
+      "high": 20
+     }
     }
-  ]
+   ],
+   "sources": [
+    {
+     "title": "BlueChew: cost, what you need to know",
+     "url": "https://bluechew.com/our-stories/bluechew-cost-what-you-need-to-know"
+    },
+    {
+     "title": "BlueChew: what is BlueChew (Dec 2026)",
+     "url": "https://bluechew.com/blogs/lifestyle/what-is-bluechew"
+    },
+    {
+     "title": "The ED Watch: BlueChew review (checked Dec 2026)",
+     "url": "https://www.theedwatch.com/reviews/providers/bluechew"
+    },
+    {
+     "title": "FDA warning letter to BlueChew (Sep 2025)",
+     "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dermacare-llc-dba-bluechew-716698-09092025"
+    }
+   ]
+  },
+  {
+   "id": "hims",
+   "name": "Hims",
+   "site": "https://www.hims.com/",
+   "summary": "The widest range, including FDA-approved generic sildenafil and tadalafil, with ongoing provider messaging.",
+   "bestFor": "Men who want the standard, well-studied option, daily tadalafil, or ongoing check-ins with a provider.",
+   "monthly": {
+    "low": 22,
+    "high": 80,
+    "note": "Hims lists generic sildenafil from $22 a month and daily tadalafil from $40 a month; 10 as-needed tadalafil doses are about $80."
+   },
+   "perDose": {
+    "low": 1,
+    "high": 10,
+    "note": "Daily tadalafil works out under $2 a day; generic sildenafil about $4–$10 a dose; Hard Mints about $2–$6 a use."
+   },
+   "fdaGeneric": true,
+   "ongoingCare": {
+    "level": 2,
+    "note": "Messaging with a provider included, managed in the Hims app."
+   },
+   "pe": {
+    "offered": true,
+    "note": "Offers premature ejaculation options, including sertraline prescribed off-label and a compounded ED + PE combination."
+   },
+   "fastOnset": null,
+   "pros": [
+    "FDA-approved generic tablets available",
+    "Daily tadalafil option",
+    "Ongoing provider messaging"
+   ],
+   "cons": [
+    "Hard Mints and combination products are compounded",
+    "Branded Viagra and Cialis are expensive"
+   ],
+   "products": [
+    {
+     "id": "hims-sil",
+     "name": "Generic sildenafil",
+     "actives": [
+      "sildenafil"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "fda-generic",
+     "multi": false,
+     "perDose": {
+      "low": 4,
+      "high": 10
+     }
+    },
+    {
+     "id": "hims-tad",
+     "name": "Generic tadalafil",
+     "actives": [
+      "tadalafil"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "as-needed",
+      "daily"
+     ],
+     "fda": "fda-generic",
+     "multi": false,
+     "perDose": {
+      "low": 1,
+      "high": 10
+     }
+    },
+    {
+     "id": "hims-mints",
+     "name": "Hard Mints",
+     "actives": [
+      "sildenafil",
+      "tadalafil"
+     ],
+     "format": "chewable",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "perDose": {
+      "low": 2,
+      "high": 6
+     }
+    },
+    {
+     "id": "hims-pe",
+     "name": "Sertraline for lasting longer",
+     "actives": [
+      "sertraline"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "daily"
+     ],
+     "fda": "fda-generic",
+     "offLabel": "Sertraline is FDA-approved for depression and anxiety; using it for early ejaculation is off-label.",
+     "multi": false,
+     "use": "pe",
+     "perDose": null,
+     "priceText": "Check the current price with Hims"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hims: sildenafil",
+     "url": "https://www.hims.com/erectile-dysfunction/sildenafil"
+    },
+    {
+     "title": "Hims: tadalafil",
+     "url": "https://www.hims.com/erectile-dysfunction/tadalafil"
+    },
+    {
+     "title": "Hims: Hard Mints",
+     "url": "https://www.hims.com/erectile-dysfunction/chewable-ed-meds"
+    },
+    {
+     "title": "Hims: Cialis and tadalafil prices",
+     "url": "https://www.hims.com/blog/cialis-price"
+    },
+    {
+     "title": "Hims: sertraline for PE",
+     "url": "https://hims.com/premature-ejaculation/sertraline-for-pe"
+    }
+   ]
+  },
+  {
+   "id": "rugiet",
+   "name": "Rugiet",
+   "site": "https://www.rugiet.com/",
+   "summary": "A premium under-the-tongue blend built for speed, plus a combination aimed at ED and lasting longer.",
+   "bestFor": "Men chasing speed or strength who are willing to pay more, and men who also want help with timing.",
+   "monthly": {
+    "low": 87,
+    "high": 180,
+    "note": "Third-party estimates for 6–12 doses a month; depends on strength and plan length."
+   },
+   "perDose": {
+    "low": 7,
+    "high": 24,
+    "note": "Ready from about $7.29 a dose on a 3-month plan; higher strengths cost more."
+   },
+   "fdaGeneric": false,
+   "ongoingCare": {
+    "level": 1,
+    "note": "Online consult included."
+   },
+   "pe": {
+    "offered": true,
+    "note": "Go Long combines tadalafil and paroxetine for ED plus lasting longer (compounded)."
+   },
+   "fastOnset": "Rugiet says Ready can work in about 15 minutes.",
+   "pros": [
+    "Fast onset claimed by the provider",
+    "Long window from tadalafil",
+    "ED + lasting-longer option"
+   ],
+   "cons": [
+    "Compounded, not FDA-approved",
+    "Apomorphine has far less evidence than sildenafil or tadalafil",
+    "One of the pricier options per dose"
+   ],
+   "products": [
+    {
+     "id": "rugiet-ready",
+     "name": "Rugiet Ready",
+     "actives": [
+      "sildenafil",
+      "tadalafil",
+      "apomorphine"
+     ],
+     "format": "sublingual",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "fast": true,
+     "perDose": {
+      "low": 7,
+      "high": 24
+     }
+    },
+    {
+     "id": "rugiet-golong",
+     "name": "Rugiet Go Long",
+     "actives": [
+      "tadalafil",
+      "paroxetine"
+     ],
+     "format": "sublingual",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "use": "ed+pe",
+     "perDose": {
+      "low": 2.33,
+      "high": null
+     },
+     "monthly": null
+    },
+    {
+     "id": "rugiet-boost",
+     "name": "Rugiet Daily Boost",
+     "actives": [
+      "tadalafil",
+      "DHEA"
+     ],
+     "format": "sublingual",
+     "dosing": [
+      "daily"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "perDose": null
+    }
+   ],
+   "sources": [
+    {
+     "title": "Ro: Rugiet review",
+     "url": "https://ro.co/erectile-dysfunction/rugiet-review/"
+    },
+    {
+     "title": "Innerbody: Rugiet reviews",
+     "url": "https://www.innerbody.com/rugiet-reviews"
+    },
+    {
+     "title": "MediaPost: Rugiet adds Go Long",
+     "url": "https://www.mediapost.com/publications/article/403516/ready-boost-now-go-long-rugiet-adds-pr.html"
+    }
+   ]
+  },
+  {
+   "id": "braverx",
+   "name": "BraveRx",
+   "site": "https://braverx.com/",
+   "summary": "Multi-ingredient tablets that dissolve under the tongue, in as-needed and daily versions.",
+   "bestFor": "Men who feel standard pills weren't enough and want a stronger blend, at a premium price.",
+   "monthly": {
+    "low": 79,
+    "high": 179,
+    "note": "Lowest advertised rate is on longer plans; Surge Max is about $119 for 6 tablets."
+   },
+   "perDose": {
+    "low": 4,
+    "high": 20,
+    "note": "Daily tablets from about $4 a dose; Surge Max about $13–$20 a dose."
+   },
+   "fdaGeneric": false,
+   "ongoingCare": {
+    "level": 1,
+    "note": "Online consult included."
+   },
+   "pe": {
+    "offered": false,
+    "note": ""
+   },
+   "fastOnset": "BraveRx says Surge Max dissolves under the tongue to work faster than a swallowed pill.",
+   "pros": [
+    "Dissolves under the tongue",
+    "Daily and as-needed blends",
+    "Prices shown before you start"
+   ],
+   "cons": [
+    "Compounded, not FDA-approved",
+    "Apomorphine has far less evidence than sildenafil or tadalafil",
+    "Premium price per dose"
+   ],
+   "products": [
+    {
+     "id": "brave-surgemax",
+     "name": "BraveRx Surge Max",
+     "actives": [
+      "sildenafil",
+      "tadalafil",
+      "apomorphine"
+     ],
+     "format": "sublingual",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "fast": true,
+     "perDose": {
+      "low": 13,
+      "high": 20
+     }
+    },
+    {
+     "id": "brave-daily",
+     "name": "BraveRx Surge Daily",
+     "actives": [
+      "tadalafil",
+      "apomorphine"
+     ],
+     "format": "sublingual",
+     "dosing": [
+      "daily"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "perDose": {
+      "low": 4,
+      "high": 6
+     }
+    }
+   ],
+   "sources": [
+    {
+     "title": "BraveRx",
+     "url": "https://braverx.com/"
+    },
+    {
+     "title": "WeightLossRankings: BraveRx review",
+     "url": "https://www.weightlossrankings.org/reviews/braverx"
+    }
+   ]
+  },
+  {
+   "id": "medvi-quad",
+   "name": "MEDVi Quad",
+   "site": "https://quad.medvi.org/",
+   "summary": "A four-ingredient liquid you take under the tongue, sold as a monthly plan.",
+   "bestFor": "Men who want an all-in-one blend and like a flat monthly price.",
+   "monthly": {
+    "low": 114,
+    "high": 199,
+    "note": "Brand-stated from about $114–$119 a month; larger packs cost more."
+   },
+   "perDose": null,
+   "fdaGeneric": false,
+   "ongoingCare": {
+    "level": 1,
+    "note": "MEDVi describes 24/7 medical support."
+   },
+   "pe": {
+    "offered": false,
+    "note": ""
+   },
+   "fastOnset": null,
+   "pros": [
+    "Four actives in one dose",
+    "Flat monthly price",
+    "Under-the-tongue liquid"
+   ],
+   "cons": [
+    "Compounded, not FDA-approved",
+    "Formula changed in 2026 (now sildenafil, tadalafil, PT-141 and L-citrulline), so check the current label",
+    "Highest starting monthly price here"
+   ],
+   "products": [
+    {
+     "id": "medvi-quad",
+     "name": "MEDVi Quad",
+     "actives": [
+      "sildenafil",
+      "tadalafil",
+      "PT-141",
+      "L-citrulline"
+     ],
+     "format": "sublingual",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "perDose": null
+    }
+   ],
+   "sources": [
+    {
+     "title": "AccessNewswire: MEDVi Quad formula update (Jul 2026)",
+     "url": "https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/medvi-quad-formula-now-includes-pt-141-and-l-citrulline-with-sildenaf-1192931"
+    },
+    {
+     "title": "Top10: MEDVi Quad review",
+     "url": "https://www.top10.com/erectile-dysfunction/reviews/medvi-quad"
+    }
+   ]
+  },
+  {
+   "id": "ro",
+   "name": "Ro",
+   "site": "https://ro.co/",
+   "summary": "One of the biggest online men’s health services: FDA-approved generic sildenafil and tadalafil, plus compounded Ro Sparks and Daily Rise Gummies.",
+   "bestFor": "Men who want FDA-approved generics from a large, established service with free follow-up messaging.",
+   "monthly": {
+    "low": 32,
+    "high": 240,
+    "note": "Generic sildenafil from about $32 a month (8 doses); Ro Sparks $48–$120 a month (4–10 doses); daily generic tadalafil about $240 for 30 doses."
+   },
+   "perDose": {
+    "low": 2,
+    "high": 44,
+    "note": "Generic sildenafil from about $4 a dose (about $2 on longer plans); daily tadalafil $8; Ro Sparks $12; as-needed tadalafil 10–20 mg about $44."
+   },
+   "fdaGeneric": true,
+   "ongoingCare": {
+    "level": 2,
+    "note": "Free online visit and unlimited follow-up messaging with a provider."
+   },
+   "pe": {
+    "offered": true,
+    "note": "Ro also treats premature ejaculation; the provider chooses the medicine."
+   },
+   "fastOnset": "Ro markets Sparks, which dissolve under the tongue, as a faster option.",
+   "pros": [
+    "FDA-approved generic tablets",
+    "Free, unlimited follow-up messaging",
+    "Clear per-dose prices"
+   ],
+   "cons": [
+    "As-needed tadalafil and daily plans cost more than at some rivals",
+    "Sparks and Daily Rise Gummies are compounded",
+    "Monthly plans have dose minimums"
+   ],
+   "products": [
+    {
+     "id": "ro-sil",
+     "name": "Generic sildenafil",
+     "actives": [
+      "sildenafil"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "fda-generic",
+     "multi": false,
+     "perDose": {
+      "low": 2,
+      "high": 6
+     }
+    },
+    {
+     "id": "ro-tad",
+     "name": "Generic tadalafil",
+     "actives": [
+      "tadalafil"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "as-needed",
+      "daily"
+     ],
+     "fda": "fda-generic",
+     "multi": false,
+     "perDose": {
+      "low": 8,
+      "high": 44
+     }
+    },
+    {
+     "id": "ro-sparks",
+     "name": "Ro Sparks",
+     "actives": [
+      "sildenafil",
+      "tadalafil"
+     ],
+     "format": "sublingual",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "fast": true,
+     "perDose": {
+      "low": 12,
+      "high": 12
+     }
+    },
+    {
+     "id": "ro-gummies",
+     "name": "Daily Rise Gummies",
+     "actives": [
+      "tadalafil"
+     ],
+     "format": "chewable",
+     "dosing": [
+      "daily"
+     ],
+     "fda": "compounded",
+     "multi": false,
+     "perDose": {
+      "low": 3,
+      "high": 3
+     }
+    }
+   ],
+   "sources": [
+    {
+     "title": "Ro: pricing",
+     "url": "https://ro.co/pricing"
+    },
+    {
+     "title": "Ro: Daily Rise Gummies safety information",
+     "url": "https://ro.co/lp/erectile-dysfunction/tadalafil/daily-rise-gummies/s/g"
+    },
+    {
+     "title": "ManyTreatments: Hims vs Ro cost comparison",
+     "url": "https://manytreatments.com/costs/hims-vs-ro-cost-comparison"
+    },
+    {
+     "title": "The ED Watch: Ro review",
+     "url": "https://www.theedwatch.com/reviews/providers/ro-review"
+    }
+   ]
+  },
+  {
+   "id": "rex-md",
+   "name": "Rex MD",
+   "site": "https://rexmd.com/",
+   "summary": "Low-cost FDA-approved generic sildenafil and tadalafil tablets, including daily tadalafil. No chewables or blends.",
+   "bestFor": "Men who want the lowest price on standard generic tablets and don’t need a chewable or a blend.",
+   "monthly": {
+    "low": 40,
+    "high": 75,
+    "note": "Depends on dose and quantity; published reviews put typical plans at about $40–$75 a month, daily tadalafil included."
+   },
+   "perDose": {
+    "low": 2,
+    "high": 6,
+    "note": "Generic sildenafil from about $2 a dose at 20 mg and about $6 at 50–100 mg; as-needed tadalafil about $6; daily tadalafil about $2. Advertised prices, and sales come and go."
+   },
+   "fdaGeneric": true,
+   "ongoingCare": {
+    "level": 1,
+    "note": "Online consultation included."
+   },
+   "pe": {
+    "offered": true,
+    "note": "Sertraline for premature ejaculation, from about $24–$27 a month."
+   },
+   "fastOnset": null,
+   "pros": [
+    "Some of the lowest advertised prices for generic tablets",
+    "Daily tadalafil from about $2 a dose",
+    "Treats premature ejaculation too"
+   ],
+   "cons": [
+    "Tablets only: no chewable or dissolving options",
+    "The lowest price is for 20 mg sildenafil; usual doses cost more",
+    "Auto-refill subscription, and some reviewers report hassle cancelling"
+   ],
+   "products": [
+    {
+     "id": "rex-sil",
+     "name": "Generic sildenafil",
+     "actives": [
+      "sildenafil"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "fda-generic",
+     "multi": false,
+     "perDose": {
+      "low": 2,
+      "high": 6
+     }
+    },
+    {
+     "id": "rex-tad",
+     "name": "Generic tadalafil",
+     "actives": [
+      "tadalafil"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "as-needed",
+      "daily"
+     ],
+     "fda": "fda-generic",
+     "multi": false,
+     "perDose": {
+      "low": 2,
+      "high": 6
+     }
+    },
+    {
+     "id": "rex-pe",
+     "name": "Sertraline for lasting longer",
+     "actives": [
+      "sertraline"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "daily"
+     ],
+     "fda": "fda-generic",
+     "offLabel": "Sertraline is FDA-approved for depression and anxiety; using it for early ejaculation is off-label.",
+     "multi": false,
+     "use": "pe",
+     "perDose": null,
+     "priceText": "Plans from about $24–$27 a month"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Healthline: Rex MD review",
+     "url": "https://www.healthline.com/health/mens-health/rexmd"
+    },
+    {
+     "title": "Medical News Today: Rex MD review",
+     "url": "https://www.medicalnewstoday.com/articles/rexmd-review"
+    },
+    {
+     "title": "Lindy Health: Rex MD review (Oct 2026)",
+     "url": "https://lindyhealth.com/clinics/rex-md/"
+    }
+   ]
+  },
+  {
+   "id": "lemonaid",
+   "name": "Lemonaid",
+   "site": "https://www.lemonaidhealth.com/",
+   "summary": "Pay per visit instead of a membership: a one-time $25 consultation, then FDA-approved generic sildenafil or tadalafil shipped monthly.",
+   "bestFor": "Men who prefer a small one-time consult fee over a membership and want standard generics.",
+   "consultFee": 25,
+   "monthly": {
+    "low": 30,
+    "high": 80,
+    "note": "First shipment from $30 (generic sildenafil or daily tadalafil); twice-weekly use at 50 mg is about $80 a month. Plus a one-time $25 consultation."
+   },
+   "perDose": {
+    "low": 2,
+    "high": 10,
+    "note": "Generic sildenafil from $2 a pill at 20 mg and about $10 at 50 mg; tadalafil from $8 a pill."
+   },
+   "fdaGeneric": true,
+   "ongoingCare": {
+    "level": 1,
+    "note": "A one-time $25 consultation covers up to 12 refills."
+   },
+   "pe": {
+    "offered": true,
+    "note": "Sertraline, fluoxetine or paroxetine for premature ejaculation, daily or before sex."
+   },
+   "fastOnset": null,
+   "pros": [
+    "One-time $25 consult instead of a membership",
+    "FDA-approved generic tablets",
+    "Treats premature ejaculation too"
+   ],
+   "cons": [
+    "The consult fee comes on top of the medicine",
+    "Tadalafil costs more than at some rivals (from $8 a pill)",
+    "The $2 price is for the 20 mg sildenafil tablet"
+   ],
+   "products": [
+    {
+     "id": "lem-sil",
+     "name": "Generic sildenafil",
+     "actives": [
+      "sildenafil"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "fda-generic",
+     "multi": false,
+     "perDose": {
+      "low": 2,
+      "high": 10
+     }
+    },
+    {
+     "id": "lem-tad",
+     "name": "Generic tadalafil",
+     "actives": [
+      "tadalafil"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "as-needed",
+      "daily"
+     ],
+     "fda": "fda-generic",
+     "multi": false,
+     "perDose": {
+      "low": 8,
+      "high": null
+     }
+    },
+    {
+     "id": "lem-pe",
+     "name": "Sertraline, fluoxetine or paroxetine for lasting longer",
+     "actives": [
+      "sertraline or fluoxetine or paroxetine"
+     ],
+     "format": "tablet",
+     "dosing": [
+      "as-needed",
+      "daily"
+     ],
+     "fda": "fda-generic",
+     "offLabel": "These are FDA-approved for depression and anxiety; using them for early ejaculation is off-label.",
+     "multi": false,
+     "use": "pe",
+     "perDose": null,
+     "priceText": "Check the current price with Lemonaid"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Lemonaid: erectile dysfunction",
+     "url": "https://www.lemonaidhealth.com/services/erectile-dysfunction"
+    },
+    {
+     "title": "Lemonaid: daily tadalafil",
+     "url": "https://get.lemonaidhealth.com/med/bliss"
+    },
+    {
+     "title": "Lemonaid help center: premature ejaculation",
+     "url": "https://lemonaidhealthcare.zendesk.com/hc/en-us/sections/41858961182107-Premature-Ejaculation"
+    },
+    {
+     "title": "Bidwell Health: best online ED treatment 2026",
+     "url": "https://bidwellhealth.com/best-online-ed-treatment-2026"
+    }
+   ]
+  },
+  {
+   "id": "mangorx",
+   "name": "MangoRx",
+   "site": "https://mangorx.com/",
+   "summary": "Mango-flavored dissolving tablets that combine sildenafil or tadalafil with oxytocin and L-arginine. Every ED product is compounded.",
+   "bestFor": "Men who want a flavored dissolving tablet and don’t mind paying more per dose.",
+   "monthly": {
+    "low": 75,
+    "high": 225,
+    "note": "Sold in packs: 6 tablets $75, 12 for $150, 18 for $225 (3-packs $37.50). A subscribe-and-save discount may apply."
+   },
+   "perDose": {
+    "low": 12.5,
+    "high": 12.5,
+    "note": "$12.50 a tablet whatever the medicine or strength."
+   },
+   "fdaGeneric": false,
+   "ongoingCare": {
+    "level": 1,
+    "note": "Online visit with a physician included."
+   },
+   "pe": {
+    "offered": false,
+    "note": "We couldn’t confirm a current lasting-longer product."
+   },
+   "fastOnset": "MangoRx says its dissolving tablets start working in under 10 minutes.",
+   "pros": [
+    "Flavored tablet that dissolves in the mouth",
+    "One flat price per tablet",
+    "Buy packs without a long plan"
+   ],
+   "cons": [
+    "Every ED product is compounded, not FDA-approved",
+    "$12.50 a dose, several times the price of a generic",
+    "Oxytocin and L-arginine have little evidence for ED",
+    "Not available in every state"
+   ],
+   "products": [
+    {
+     "id": "mango-sil",
+     "name": "Sildenafil Mango",
+     "actives": [
+      "sildenafil",
+      "oxytocin",
+      "L-arginine"
+     ],
+     "format": "sublingual",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "fast": true,
+     "perDose": {
+      "low": 12.5,
+      "high": 12.5
+     }
+    },
+    {
+     "id": "mango-tad",
+     "name": "Tadalafil Mango",
+     "actives": [
+      "tadalafil",
+      "oxytocin",
+      "L-arginine"
+     ],
+     "format": "sublingual",
+     "dosing": [
+      "as-needed"
+     ],
+     "fda": "compounded",
+     "multi": true,
+     "fast": true,
+     "perDose": {
+      "low": 12.5,
+      "high": 12.5
+     }
+    }
+   ],
+   "sources": [
+    {
+     "title": "Mangoceuticals: Sildenafil Mango launch (Nasdaq)",
+     "url": "https://www.nasdaq.com/press-release/mangoceuticals-launches-new-sildenafil-based-erectile-dysfunction-product-with"
+    },
+    {
+     "title": "Consumers Advocate: MangoRx ED review",
+     "url": "https://www.consumersadvocate.org/erectile-dysfunction-treatment/c/mangorx-ed-review"
+    },
+    {
+     "title": "ClinicLayer: MangoRx review (Oct 2026)",
+     "url": "https://www.cliniclayer.co/providers/mangorx-ed"
+    }
+   ]
+  }
+ ]
 }

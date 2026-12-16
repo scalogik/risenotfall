@@ -128,10 +128,10 @@ for (const file of htmlFiles) {
       if (!resolves(path)) err(f, `internal link ${href} does not resolve to a file in ${cfg.publicDir}/`);
     }
   }
-  // sponsored / affiliate links must be marked
+  // sponsored / affiliate links must be marked (in-page #anchor jump links are exempt: they never leave the page)
   for (const m of body.matchAll(/<tr\b[\s\S]*?<\/tr>|<article\b[\s\S]*?<\/article>|<div class="[^"]*\bcard\b[\s\S]*?<\/div>/gi)) {
     if (/Sponsored/.test(m[0])) {
-      for (const a of tags(m[0], "a")) if (a.href && !/sponsored/.test(a.rel || "")) err(f, `link ${a.href} sits in a Sponsored block but lacks rel="sponsored"`);
+      for (const a of tags(m[0], "a")) if (a.href && !a.href.startsWith("#") && !/sponsored/.test(a.rel || "")) err(f, `link ${a.href} sits in a Sponsored block but lacks rel="sponsored"`);
     }
   }
 

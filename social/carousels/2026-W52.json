@@ -1,0 +1,97 @@
+[
+ {
+  "id": "C01 ED habits",
+  "lane": "education (plain, sourced)",
+  "caption": "Send this to your man 📩 The bonus is the one nobody does.",
+  "sources": [
+   "https://www.nhs.uk/conditions/erection-problems-erectile-dysfunction/",
+   "https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/symptoms-causes"
+  ],
+  "cover": {
+   "lines": [
+    "5 everyday habits",
+    "*linked to ED*"
+   ],
+   "sub": "Save this. Send it to him."
+  },
+  "items": [
+   {
+    "title": "Smoking",
+    "body": "It's on every major list of ED risk factors. Stopping is one of the first changes the NHS suggests."
+   },
+   {
+    "title": "Too much alcohol",
+    "body": "Drinking too much is one of the most common reasons it doesn't work. UK guidance: no more than 14 units a week."
+   },
+   {
+    "title": "Sitting all day",
+    "body": "Not getting enough physical activity is a known risk factor. The NHS advice is simple: move every day."
+   },
+   {
+    "title": "Extra weight",
+    "body": "Overweight and obesity are linked to ED. Losing weight is on the NHS list of things that help."
+   },
+   {
+    "title": "Stress and anxiety",
+    "body": "Stress, anxiety and depression can cause ED or make it worse. Your head is part of the system."
+   },
+   {
+    "label": "+1",
+    "title": "Bonus: get checked",
+    "body": "If it keeps happening, don't wait it out. ED can be a sign of another health problem, like diabetes or high blood pressure."
+   }
+  ],
+  "end": {
+   "title": "Physical or mental?",
+   "sub": "Find out which side yours leans to. Free 2-min quiz.",
+   "cta_tiktok": "QUIZ IN BIO",
+   "cta_instagram": "LINK IN BIO",
+   "note": "Sources: NHS, NIDDK (NIH). General information, not medical advice."
+  }
+ },
+ {
+  "id": "C02 Things men fix first",
+  "lane": "humor (R1, coded)",
+  "caption": "Tag the man who fixed the Wi-Fi four times this week 🔧",
+  "cover": {
+   "lines": [
+    "Things men will fix",
+    "*before this one thing*"
+   ],
+   "sub": "Swipe. Tag the guilty one."
+  },
+  "items": [
+   {
+    "title": "The neighbor's mower",
+    "body": "Unasked. Saturday, 7am. With a smile."
+   },
+   {
+    "title": "A 1987 carburetor",
+    "body": "By ear. In the dark. Without the manual."
+   },
+   {
+    "title": "The Wi-Fi",
+    "body": "By unplugging it four times and calling it \"diagnostics\"."
+   },
+   {
+    "title": "The leaky faucet",
+    "body": "It leaks more now. He's \"monitoring it\"."
+   },
+   {
+    "title": "His fantasy lineup",
+    "body": "Two hours a day. Three spreadsheets. Zero regrets."
+   },
+   {
+    "title": "This one thing",
+    "body": "Takes two minutes. Nobody has to know. Still \"I'm fine\"."
+   }
+  ],
+  "end": {
+   "title": "Physical or mental?",
+   "sub": "The 2-minute quiz he'll pretend he didn't take.",
+   "cta_tiktok": "QUIZ IN BIO",
+   "cta_instagram": "LINK IN BIO",
+   "note": "Free. Two minutes. Rise. Not fall."
+  }
+ }
+]

@@ -1,0 +1,140 @@
+{
+ "shots": [
+  {
+   "file": "out/w51/takes/06a_theo.mp4",
+   "start": 0.4,
+   "end": 4.8,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Alpha rule number one: never let her see you *nervous.*"
+  },
+  {
+   "file": "out/w51/takes/06b_ray.mp4",
+   "start": 0.25,
+   "end": 3.0,
+   "zoom": 1.0,
+   "whoosh": true,
+   "line": "That's why you're nervous all the *time.*"
+  },
+  {
+   "file": "out/w51/takes/06a_theo.mp4",
+   "start": 5.55,
+   "end": 6.6,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "Rule *two.*"
+  },
+  {
+   "file": "out/w51/takes/06a_theo.mp4",
+   "start": 8.4,
+   "end": 10.0,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Never *apologize.*"
+  },
+  {
+   "file": "out/w51/takes/06b_ray.mp4",
+   "start": 3.2,
+   "end": 8.3,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "Son, you apologized to a parking meter this *morning.*"
+  },
+  {
+   "file": "out/w51/takes/06b_ray.mp4",
+   "start": 8.3,
+   "end": 10.95,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Nerves aren't *weakness.*"
+  },
+  {
+   "file": "out/w51/takes/06b_ray.mp4",
+   "start": 12.3,
+   "end": 14.0,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "Pretending *is.*"
+  },
+  {
+   "file": "out/w51/takes/06a_theo.mp4",
+   "start": 6.6,
+   "end": 8.4,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "",
+   "hold": 0.5
+  }
+ ],
+ "tags": [
+  {
+   "shot": 0,
+   "text": "THE GRINDSET HOUR",
+   "style": "ink",
+   "pos": "top_left",
+   "from": 2.8
+  },
+  {
+   "shot": 2,
+   "text": "THE GRINDSET HOUR",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 3,
+   "text": "THE GRINDSET HOUR",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 1,
+   "text": "RAY \u00b7 MARRIED 28 YEARS",
+   "style": "lime",
+   "pos": "top_left"
+  },
+  {
+   "shot": 4,
+   "text": "RAY \u00b7 MARRIED 28 YEARS",
+   "style": "lime",
+   "pos": "top_left"
+  },
+  {
+   "shot": 5,
+   "text": "RAY \u00b7 MARRIED 28 YEARS",
+   "style": "lime",
+   "pos": "top_left"
+  },
+  {
+   "shot": 6,
+   "text": "RAY \u00b7 MARRIED 28 YEARS",
+   "style": "lime",
+   "pos": "top_left"
+  }
+ ],
+ "hooks": {
+  "tt": [
+   "Podcast bro meets",
+   "a guy married 28 years"
+  ],
+  "ig_a": [
+   "Send this to your",
+   "friend with a podcast"
+  ],
+  "ig_b": [
+   "Podcast bro meets",
+   "a guy married 28 years"
+  ],
+  "yt": [
+   "Alpha rules vs.",
+   "28 years married"
+  ]
+ },
+ "hook_until": 2.8,
+ "hook_y": 120,
+ "captions_after_hook": false,
+ "cta_start_at_caption": "Pretending",
+ "highlight": "Pressure Cooker",
+ "out_dir": "out/w51/final",
+ "id": "W51-06 The Grindset Hour 1",
+ "cache_dir": "out/w51/cache/W51-06"
+}

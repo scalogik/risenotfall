@@ -58,7 +58,7 @@ Upload each platform's own MP4 natively. Never download from one platform and re
 ## Weekly rhythm
 
 - One video a day on all three platforms, at the same time each day, using each app's own scheduler. Start with US evening and adjust from analytics.
-- Instagram: post each video first as a Trial Reel with hook A and hook B, then share the winner to followers.
+- Instagram: post hook A as a Trial Reel (shown to non-followers first). If it gets few sends after about 48 h, try hook B as a new trial. Share the winner to followers. Don't run A and B at the same time: they are near-duplicates, which Instagram can de-rank.
 - Every Monday: log the four numbers per video (completion or average % viewed, shares or sends, comments, profile or channel visits) and quiz starts by channel (`funnel_counts`) in `winners.md`.
 
 ## Sources (checked 2026-12-16)

@@ -1,0 +1,103 @@
+{
+ "shots": [
+  {
+   "file": "out/w51/takes/01_ray.mp4",
+   "start": 0.0,
+   "end": 1.7,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Cold *plunge.*"
+  },
+  {
+   "file": "out/w51/takes/01_ray.mp4",
+   "start": 1.95,
+   "end": 3.35,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "5 a.m. *journal.*"
+  },
+  {
+   "file": "out/w51/takes/01_ray.mp4",
+   "start": 3.75,
+   "end": 4.85,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Sunrise *run.*"
+  },
+  {
+   "file": "out/w51/takes/01_ray.mp4",
+   "start": 5.1,
+   "end": 6.55,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "Mouth *tape.*"
+  },
+  {
+   "file": "out/w51/takes/01_ray.mp4",
+   "start": 6.6,
+   "end": 8.75,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Son\u2026 that's not *discipline.*"
+  },
+  {
+   "file": "out/w51/takes/01_ray.mp4",
+   "start": 9.4,
+   "end": 12.45,
+   "zoom": 1.18,
+   "whoosh": true,
+   "line": "That's *panic* with a *schedule.*"
+  },
+  {
+   "file": "out/w51/takes/01_ray.mp4",
+   "start": 12.5,
+   "end": 15.45,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "You're not a *machine.* Nobody's grading *you.*"
+  },
+  {
+   "file": "out/w51/takes/01_ray.mp4",
+   "start": 15.9,
+   "end": 16.85,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "Except *you.*"
+  },
+  {
+   "file": "out/w51/takes/01_ray.mp4",
+   "start": 17.0,
+   "end": 22.0,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "There's a *quiz.* Takes less time than your cold *plunge.*"
+  }
+ ],
+ "tags": [],
+ "hooks": {
+  "tt": [
+   "Your 5am routine is",
+   "panic with a schedule."
+  ],
+  "ig_a": [
+   "Send this to your",
+   "5am cold-plunge friend"
+  ],
+  "ig_b": [
+   "Your 5am routine is",
+   "panic with a schedule."
+  ],
+  "yt": [
+   "That's not discipline.",
+   "That's panic."
+  ]
+ },
+ "hook_until": 2.8,
+ "hook_y": 140,
+ "captions_after_hook": false,
+ "cta_start_at_caption": "There's",
+ "highlight": "Pressure Cooker",
+ "out_dir": "out/w51/final",
+ "id": "W51-01 Ray 5am routine",
+ "cache_dir": "out/w51/cache/W51-01"
+}

@@ -1,0 +1,123 @@
+{
+ "shots": [
+  {
+   "file": "out/w51/takes/04_ray.mp4",
+   "start": 0.0,
+   "end": 2.95,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Stop *auditioning.* She already picked *you.*"
+  },
+  {
+   "file": "out/w51/takes/04_ray.mp4",
+   "start": 2.95,
+   "end": 4.7,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": ""
+  },
+  {
+   "file": "out/w51/takes/04_ray.mp4",
+   "start": 4.75,
+   "end": 7.75,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "That's what I told my *nephew.* New *girlfriend.*"
+  },
+  {
+   "file": "out/w51/takes/04_ray.mp4",
+   "start": 8.4,
+   "end": 9.45,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "Nervous *wreck.*"
+  },
+  {
+   "file": "out/w51/takes/04_ray.mp4",
+   "start": 9.9,
+   "end": 13.05,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "He said, what if it goes *badly?*"
+  },
+  {
+   "file": "out/w51/takes/04_ray.mp4",
+   "start": 13.05,
+   "end": 16.4,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "Then it goes badly. And Tuesday still *happens.*"
+  },
+  {
+   "file": "out/w51/takes/04_ray.mp4",
+   "start": 17.7,
+   "end": 23.0,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Got a *question?* Leave it in the *comments.* I'll answer the best *one.*"
+  }
+ ],
+ "tags": [
+  {
+   "shot": 1,
+   "text": "ASK RAY #1",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 2,
+   "text": "ASK RAY #1",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 3,
+   "text": "ASK RAY #1",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 4,
+   "text": "ASK RAY #1",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 5,
+   "text": "ASK RAY #1",
+   "style": "ink",
+   "pos": "top_left"
+  }
+ ],
+ "hooks": {
+  "tt": [
+   "Stop auditioning.",
+   "She already picked you."
+  ],
+  "ig_a": [
+   "Send this to the guy",
+   "who's always auditioning"
+  ],
+  "ig_b": [
+   "Stop auditioning.",
+   "She already picked you."
+  ],
+  "yt": [
+   "New girlfriend. Nervous wreck.",
+   "Ray's advice:"
+  ]
+ },
+ "hook_until": 2.95,
+ "hook_y": 140,
+ "captions_after_hook": {
+  "tt": true,
+  "ig_b": true,
+  "ig_a": false,
+  "yt": false
+ },
+ "cta_start_at_caption": "Got a",
+ "highlight": "New-Partner Nerves",
+ "out_dir": "out/w51/final",
+ "id": "W51-04 Ask Ray 1",
+ "cache_dir": "out/w51/cache/W51-04"
+}

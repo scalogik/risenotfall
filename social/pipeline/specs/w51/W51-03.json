@@ -1,0 +1,155 @@
+{
+ "shots": [
+  {
+   "file": "out/w51/takes/03a_theo.mp4",
+   "start": 0.0,
+   "end": 2.2,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Worst date of my *life.*"
+  },
+  {
+   "file": "out/w51/takes/03a_theo.mp4",
+   "start": 2.6,
+   "end": 6.6,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "The waiter said, enjoy your meal. I said, you *too.*"
+  },
+  {
+   "file": "out/w51/takes/03a_theo.mp4",
+   "start": 7.1,
+   "end": 8.8,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Then I knocked over her *water.*"
+  },
+  {
+   "file": "out/w51/takes/03a_theo.mp4",
+   "start": 9.6,
+   "end": 10.75,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "She hates *me.*"
+  },
+  {
+   "file": "out/w51/takes/03b_nina.mp4",
+   "start": 0.45,
+   "end": 2.3,
+   "zoom": 1.0,
+   "whoosh": true,
+   "line": "Best date I've had all *year.*"
+  },
+  {
+   "file": "out/w51/takes/03b_nina.mp4",
+   "start": 2.95,
+   "end": 5.2,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "He was *nervous.* It was *cute.*"
+  },
+  {
+   "file": "out/w51/takes/03b_nina.mp4",
+   "start": 6.2,
+   "end": 8.5,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "He's texting me a *paragraph* right now, isn't *he?*"
+  },
+  {
+   "file": "out/w51/takes/03a_theo.mp4",
+   "start": 10.83,
+   "end": 13.0,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": ""
+  },
+  {
+   "file": "out/w51/takes/03b_nina.mp4",
+   "start": 8.5,
+   "end": 10.0,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "",
+   "hold": 2.0
+  }
+ ],
+ "tags": [
+  {
+   "shot": 1,
+   "text": "HIS REVIEW \u00b7 1/5",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 2,
+   "text": "HIS REVIEW \u00b7 1/5",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 3,
+   "text": "HIS REVIEW \u00b7 1/5",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 7,
+   "text": "HIS REVIEW \u00b7 1/5",
+   "style": "ink",
+   "pos": "top_left"
+  },
+  {
+   "shot": 4,
+   "text": "HER REVIEW \u00b7 5/5",
+   "style": "lime",
+   "pos": "top_left"
+  },
+  {
+   "shot": 5,
+   "text": "HER REVIEW \u00b7 5/5",
+   "style": "lime",
+   "pos": "top_left"
+  },
+  {
+   "shot": 6,
+   "text": "HER REVIEW \u00b7 5/5",
+   "style": "lime",
+   "pos": "top_left"
+  },
+  {
+   "shot": 8,
+   "text": "HER REVIEW \u00b7 5/5",
+   "style": "lime",
+   "pos": "top_left"
+  }
+ ],
+ "hooks": {
+  "tt": [
+   "Same date.",
+   "Two completely",
+   "different reviews."
+  ],
+  "ig_a": [
+   "Same date.",
+   "His review vs. hers."
+  ],
+  "ig_b": [
+   "Same date.",
+   "Two completely",
+   "different reviews."
+  ],
+  "yt": [
+   "His review",
+   "vs. her review"
+  ]
+ },
+ "hook_until": 2.2,
+ "hook_y": 150,
+ "captions_after_hook": false,
+ "cta_start": 17.72,
+ "highlight": "Spectator",
+ "out_dir": "out/w51/final",
+ "id": "W51-03 Same date two reviews",
+ "cache_dir": "out/w51/cache/W51-03"
+}

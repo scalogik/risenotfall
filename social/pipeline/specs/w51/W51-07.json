@@ -1,0 +1,80 @@
+{
+ "shots": [
+  {
+   "file": "out/w51/takes/07_nina.mp4",
+   "start": 0.0,
+   "end": 3.9,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "He's been planning our midnight *kiss* since *Thanksgiving.*"
+  },
+  {
+   "file": "out/w51/takes/07_nina.mp4",
+   "start": 4.05,
+   "end": 6.1,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "He has a *spreadsheet.*"
+  },
+  {
+   "file": "out/w51/takes/07_nina.mp4",
+   "start": 6.3,
+   "end": 10.7,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Angles. Backup angles. A *playlist.*"
+  },
+  {
+   "file": "out/w51/takes/07_nina.mp4",
+   "start": 10.85,
+   "end": 12.8,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "*Babe.*"
+  },
+  {
+   "file": "out/w51/takes/07_nina.mp4",
+   "start": 12.95,
+   "end": 16.0,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "It's a kiss. Not a moon *landing.*"
+  },
+  {
+   "file": "out/w51/takes/07_nina.mp4",
+   "start": 16.1,
+   "end": 21.0,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "The only thing that can ruin it\u2026 is the *pressure.*",
+   "hold": 1.2
+  }
+ ],
+ "tags": [],
+ "hooks": {
+  "tt": [
+   "He made a spreadsheet",
+   "for our midnight kiss"
+  ],
+  "ig_a": [
+   "Send this to the man",
+   "planning midnight"
+  ],
+  "ig_b": [
+   "He made a spreadsheet",
+   "for our midnight kiss"
+  ],
+  "yt": [
+   "New Year's Eve",
+   "pressure is real"
+  ]
+ },
+ "hook_until": 2.8,
+ "hook_y": 170,
+ "captions_after_hook": false,
+ "cta_start_at_caption": "is the",
+ "highlight": "Pressure Cooker",
+ "out_dir": "out/w51/final",
+ "id": "W51-07 Nina midnight kiss",
+ "cache_dir": "out/w51/cache/W51-07"
+}

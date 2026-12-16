@@ -1,0 +1,121 @@
+{
+ "shots": [
+  {
+   "file": "out/w51/takes/05_theo.mp4",
+   "start": 0.0,
+   "end": 4.05,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "I'm meeting her parents on Christmas *Eve.* So naturally\u2026"
+  },
+  {
+   "file": "out/w51/takes/05_theo.mp4",
+   "start": 4.1,
+   "end": 5.55,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "I made a *PowerPoint.*"
+  },
+  {
+   "file": "out/w51/takes/05_theo.mp4",
+   "start": 5.55,
+   "end": 9.05,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Slide one: hobbies her dad will *respect.*"
+  },
+  {
+   "file": "out/w51/takes/05_theo.mp4",
+   "start": 9.05,
+   "end": 12.7,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "Slide two: a firm, but not aggressive, *handshake.*"
+  },
+  {
+   "file": "out/w51/takes/05_theo.mp4",
+   "start": 12.75,
+   "end": 16.2,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Slide three: what to say if he asks what I *do.*"
+  },
+  {
+   "file": "out/w51/takes/05_theo.mp4",
+   "start": 16.2,
+   "end": 18.65,
+   "zoom": 1.18,
+   "whoosh": true,
+   "line": "There is no slide *three.*"
+  },
+  {
+   "file": "out/w51/takes/05_theo.mp4",
+   "start": 19.4,
+   "end": 22.0,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Her mom already likes *me.*"
+  },
+  {
+   "file": "out/w51/takes/05_theo.mp4",
+   "start": 22.0,
+   "end": 24.0,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "I'm the *problem.*",
+   "hold": 1.6
+  }
+ ],
+ "tags": [
+  {
+   "shot": 2,
+   "text": "SLIDE 1",
+   "style": "white",
+   "pos": "top_left"
+  },
+  {
+   "shot": 3,
+   "text": "SLIDE 2",
+   "style": "white",
+   "pos": "top_left"
+  },
+  {
+   "shot": 4,
+   "text": "SLIDE 3",
+   "style": "white",
+   "pos": "top_left"
+  },
+  {
+   "shot": 5,
+   "text": "SLIDE 3: ???",
+   "style": "lime",
+   "pos": "top_left"
+  }
+ ],
+ "hooks": {
+  "tt": [
+   "I made a PowerPoint",
+   "to meet her parents"
+  ],
+  "ig_a": [
+   "Send this to the guy",
+   "meeting the parents"
+  ],
+  "ig_b": [
+   "I made a PowerPoint",
+   "to meet her parents"
+  ],
+  "yt": [
+   "Meeting her parents.",
+   "I made slides."
+  ]
+ },
+ "hook_until": 2.8,
+ "hook_y": 150,
+ "captions_after_hook": false,
+ "cta_start_at_caption": "I'm the",
+ "highlight": "New-Partner Nerves",
+ "out_dir": "out/w51/final",
+ "id": "W51-05 Theo meets the parents",
+ "cache_dir": "out/w51/cache/W51-05"
+}

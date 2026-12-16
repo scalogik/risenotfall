@@ -65,3 +65,11 @@ One 25 s HappyWan take from `nina_deadpan` (`prompts/n_v2_single.txt`), $2.50, a
 Edit (`specs/nina_badnight_v2_happywan.json`, `assemble.py`): cut at the natural pauses into 9 pieces with alternating zoom (1.0 / 1.08 / 1.15–1.2 punch-ins with a synthesised whoosh on "You do.", "a cold plunge", "Which one are you?"); hook shows only "We don't remember / your bad night." so "You do." lands as a surprise; the archetype panel pops in over her final look (pop per item); 1.2 s logo card. 24.3 s, -14.4 LUFS.
 
 **Recommended default for deadpan characters (Nina, Ray): one HappyWan take of the whole script + this edit.** About $2.50 per finished video. Render overnight in batches.
+
+# Week 51 production (2026-12-16)
+
+9 HappyWan single takes (10–28 s) + 1 new keyframe (`theo_podcast`): $16.54, all 9 usable first time (no redos). Every take: same face/set/voice, no burned-in text, words matched the script (Nina said "talk" instead of "talked"; captions follow the audio), gestures clean (index-first counting, palm forward).
+
+New tooling: `align.py` (speech runs between pauses, each transcribed separately: exact cut points for ~$0.0001 a run), `make_exports.py` (TikTok / Instagram A / Instagram B / YouTube from one edit), `assemble.py` (shot cache, end holds, tags, lime archetype highlight, share line). 28 exports, 215 MB, -13.8 to -14.5 LUFS, 21–26 s.
+
+**QC catch:** a CTA panel at y=760 covers faces that sit low in frame (Theo on the sofa). Start the CTA on a shot where the face is high, or hold the last frame.

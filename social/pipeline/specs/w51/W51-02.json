@@ -1,0 +1,152 @@
+{
+ "shots": [
+  {
+   "file": "out/w51/takes/02_nina.mp4",
+   "start": 0.3,
+   "end": 4.35,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "Things you panic about on a date\u2026 versus what we actually *notice.*"
+  },
+  {
+   "file": "out/w51/takes/02_nina.mp4",
+   "start": 4.45,
+   "end": 7.3,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "You worry your handshake was *weird.*"
+  },
+  {
+   "file": "out/w51/takes/02_nina.mp4",
+   "start": 8.8,
+   "end": 10.3,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "We noticed you tipped *well.*"
+  },
+  {
+   "file": "out/w51/takes/02_nina.mp4",
+   "start": 11.55,
+   "end": 13.25,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "You worry you talk too *much.*"
+  },
+  {
+   "file": "out/w51/takes/02_nina.mp4",
+   "start": 13.3,
+   "end": 16.3,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "We noticed you remembered my dog's *name.*"
+  },
+  {
+   "file": "out/w51/takes/02_nina.mp4",
+   "start": 16.3,
+   "end": 19.0,
+   "zoom": 1.08,
+   "whoosh": false,
+   "line": "You worry we saw you *sweat.*"
+  },
+  {
+   "file": "out/w51/takes/02_nina.mp4",
+   "start": 19.85,
+   "end": 20.5,
+   "zoom": 1.2,
+   "whoosh": true,
+   "line": "*Babe.*"
+  },
+  {
+   "file": "out/w51/takes/02_nina.mp4",
+   "start": 21.0,
+   "end": 22.6,
+   "zoom": 1.0,
+   "whoosh": false,
+   "line": "The restaurant was a *sauna.*"
+  },
+  {
+   "file": "out/w51/takes/02_nina.mp4",
+   "start": 22.65,
+   "end": 28.0,
+   "zoom": 1.15,
+   "whoosh": true,
+   "line": "You're grading yourself on a test we're not *giving.*",
+   "hold": 1.0
+  }
+ ],
+ "tags": [
+  {
+   "shot": 1,
+   "text": "YOU WORRY",
+   "style": "white",
+   "pos": "above_captions"
+  },
+  {
+   "shot": 2,
+   "text": "WE NOTICE",
+   "style": "lime",
+   "pos": "above_captions"
+  },
+  {
+   "shot": 3,
+   "text": "YOU WORRY",
+   "style": "white",
+   "pos": "above_captions"
+  },
+  {
+   "shot": 4,
+   "text": "WE NOTICE",
+   "style": "lime",
+   "pos": "above_captions"
+  },
+  {
+   "shot": 5,
+   "text": "YOU WORRY",
+   "style": "white",
+   "pos": "above_captions"
+  },
+  {
+   "shot": 6,
+   "text": "WE NOTICE",
+   "style": "lime",
+   "pos": "above_captions"
+  },
+  {
+   "shot": 7,
+   "text": "WE NOTICE",
+   "style": "lime",
+   "pos": "above_captions"
+  }
+ ],
+ "hooks": {
+  "tt": [
+   "What you panic about",
+   "vs. what we notice"
+  ],
+  "ig_a": [
+   "Send this to the man",
+   "who overthinks dates"
+  ],
+  "ig_b": [
+   "What you panic about",
+   "vs. what we notice"
+  ],
+  "yt": [
+   "What she actually",
+   "notices on a date"
+  ]
+ },
+ "hook_until": 2.6,
+ "hook_y": 170,
+ "captions_after_hook": {
+  "tt": true,
+  "ig_b": true,
+  "ig_a": false,
+  "yt": false
+ },
+ "cta_start_at_caption": "we're not",
+ "highlight": "Spectator",
+ "out_dir": "out/w51/final",
+ "id": "W51-02 Nina panic vs notice",
+ "cache_dir": "out/w51/cache/W51-02"
+}

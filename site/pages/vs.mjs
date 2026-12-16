@@ -33,6 +33,9 @@ ${order
 </div>`;
 }
 
+const PUB = join(dirname(fileURLToPath(import.meta.url)), "../../public");
+const COVER_HELP = "make it with: python3 scripts/make-vs-covers.py (see site/vs/README.md)";
+
 // Catches mistakes in a page file with a clear message instead of a crash mid-build.
 function validate(v, ctx) {
   const where = `site/vs/${v.file}`;
@@ -52,6 +55,8 @@ function validate(v, ctx) {
   for (const [id] of v.short) if (!ids.has(id)) throw new Error(`${where}: "short" names "${id}", which isn't compared on this page`);
   for (const [id] of v.picks) if (!ids.has(id)) throw new Error(`${where}: "picks" names "${id}", which isn't compared on this page`);
   if (v.picks.length !== v.providers.length) throw new Error(`${where}: one pick per provider`);
+  if (!existsSync(join(PUB, `og/${v.slug}.png`))) throw new Error(`${where}: no share image public/og/${v.slug}.png; ${COVER_HELP}`);
+  if (!existsSync(join(PUB, `img/covers/${v.slug}.webp`))) throw new Error(`${where}: no cover public/img/covers/${v.slug}.webp; ${COVER_HELP}`);
   for (const [label, key] of v.rows) if (typeof key === "object") for (const id of v.providers) if (!key[id]) throw new Error(`${where}: row "${label}" has no text for "${id}"`);
 }
 
@@ -59,7 +64,7 @@ export function pages(ctx) {
   for (const v of VS) validate(v, ctx);
   return VS.map((v) => {
     const path = `/compare/${v.slug}`;
-    const og = existsSync(join(dirname(fileURLToPath(import.meta.url)), `../../public/og/${v.slug}.png`)) ? `/og/${v.slug}.png` : "/og/compare.png";
+    const og = `/og/${v.slug}.png`;
     const P = Object.fromEntries(v.providers.map((id) => [id, ctx.provider(id)]));
     const go = (id, place) => `/go/${id}?q=vs&amp;r=${v.slug}&amp;p=${place}`;
     const formats = (p) => [...new Set(p.products.filter((x) => x.use !== "pe").map((x) => x.format))].map((f) => FORMAT_LABEL[f]).join(", ");
@@ -143,6 +148,7 @@ ${v.rows.map(([label, key]) => `        <tr><th scope="row">${esc(label)}</th>${
     <span class="sticker">Compared · updated ${niceDate(v.updated)}</span>
     <h1>${esc(v.h1)}</h1>
     <p class="lead">${esc(v.lead)}</p>
+    <img class="cover" src="/img/covers/${v.slug}.webp" width="1200" height="630" alt="${esc(v.h1)} compared: price, formats and FDA status" fetchpriority="high">
     <div class="callout lime short-answer"><p><strong>The short answer</strong></p><ul>${v.short.map(([id, t]) => `<li><strong>${esc(P[id].name)}</strong> ${esc(t)}</li>`).join("")}</ul></div>
     <p class="note">We earn a commission from some services we link to. It never decides our picks. <a href="/how-we-rank">How we rank</a>.</p>
   </div>

@@ -250,6 +250,7 @@ td.products{min-width:240px}
 .qlist li{margin:.35em 0}
 
 /* head-to-head pages */
+.hero .cover{display:block;width:100%;max-width:760px;height:auto;margin:24px 0 0;border-radius:var(--r);background:var(--ink)}
 .short-answer{margin:22px 0 12px;max-width:760px}
 .short-answer ul{margin:0;padding-left:1.1em}
 .short-answer li{margin:.4em 0}

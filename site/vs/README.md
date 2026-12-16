@@ -25,15 +25,20 @@ A scheduled task publishes one new page a day from `queue.json`. This file is it
    - `rows`: table rows; reuse the computed keys `"formats"`, `"fda"`, `"perDose"`, `"monthly"`, and write per-provider text for the rest.
    - `sections: (P, h) => \`…\``: the article body in HTML. Include `${h.priceBars(P)}` in the price section.
    - `picks` (one per provider), `faq` (4–5 real questions people search for these brands), `sources` (every fact on the page traceable to one).
-5. Check the copy against the rules below, then run:
+5. **Make the cover image:**
+   ```sh
+   python3 scripts/make-vs-covers.py
+   ```
+   It writes `public/og/<slug>.png` (share image) and `public/img/covers/<slug>.webp` (cover shown under the intro) for every page that lacks them, from the slug's provider names. The build fails without both files. If Pillow or Playwright is missing, run `pip install --break-system-packages pillow playwright`; if no Chrome is installed, also run `python3 -m playwright install chromium`. When you refresh a page into a new year, remake its cover with `python3 scripts/make-vs-covers.py <slug>` so the year on it matches.
+6. Check the copy against the rules below, then run:
    ```sh
    node scripts/build-pages.mjs
    node scripts/build-pages.mjs --check
    node scripts/seo-check.mjs
    ```
    Fix every error and warning. Then count the words in `<main>` of the generated page: aim for 1,100–1,500, never under 1,000.
-6. Move the slug from `next` to `published` in `queue.json`. Commit everything in one commit ("Add <A> vs <B> comparison") and push to `main`.
-7. Check that the Cloudflare build for the commit succeeds:
+7. Move the slug from `next` to `published` in `queue.json`. Commit everything, including the two cover files, in one commit ("Add <A> vs <B> comparison") and push to `main`.
+8. Check that the Cloudflare build for the commit succeeds:
    ```sh
    gh api repos/scalogik/risenotfall/commits/<sha>/check-runs
    ```
@@ -51,6 +56,6 @@ A scheduled task publishes one new page a day from `queue.json`. This file is it
 - **Tone:** plain US English, direct, warm, never sexual or shaming. Sentence-case headings. No "In conclusion", no filler.
 - **Affiliate and newsletter:** the template places Sponsored buttons (cards, table, picks) and the newsletter block. Don't add affiliate links inside the explanatory sections.
 
-## Share image
+## Cover image
 
-Pages use `/og/<slug>.png` if it exists, otherwise `/og/compare.png`. A custom image is optional.
+Every page has one cover, made by `scripts/make-vs-covers.py` (step 5): the site logo on the header's black, a lime "Compared · <year>" chip, the provider names with "vs" in lime, and one fixed line. The same design serves as the share image (`og:image`, 1200×630 PNG) and the on-page cover (WebP, about 20 KB). Don't hand-make or edit covers: change the script and run it with `--all` so every page stays consistent. Never put prices, claims or provider logos on a cover.

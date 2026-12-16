@@ -42,7 +42,7 @@ def text(s, weight, size, color, box=None, maxw=900, align="center"):
     _cache[key] = cairo.ImageSurface.create_from_png(p); return _cache[key]
 
 def put(ctx, surf, cx, cy, a=1.0, s=1.0):
-    if a <= 0: return
+    if a <= 0 or s <= 0.001: return
     ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s)
     ctx.set_source_surface(surf, -surf.get_width() / 2, -surf.get_height() / 2); ctx.paint_with_alpha(min(1, a)); ctx.restore()
 

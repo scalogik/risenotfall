@@ -1,6 +1,6 @@
 {
   "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "providers": [
     {
       "id": "bluechew",
@@ -317,24 +317,24 @@
       "bestFor": "Men chasing speed or strength who are willing to pay more, and men who also want help with timing.",
       "monthly": {
         "low": 87,
-        "high": 180,
-        "note": "Third-party estimates for 6–12 doses a month; depends on strength and plan length."
+        "high": 269,
+        "note": "Approximate; Rugiet doesn’t list prices on its product pages and sources disagree. 12 Ready doses at the advertised $7.29 a dose come to about $87; Innerbody lists 12 doses at about $149–$269 billed monthly, or about $96–$175 a month on a 3-month plan, depending on strength."
       },
       "perDose": {
         "low": 7,
-        "high": 24,
-        "note": "Ready from about $7.29 a dose on a 3-month plan; higher strengths cost more."
+        "high": 23,
+        "note": "Approximate. Ready from about $7.29 a dose on a 3-month plan at the lowest strength, up to about $22 a dose for the highest strength billed monthly (Innerbody)."
       },
       "fdaGeneric": false,
       "ongoingCare": {
         "level": 1,
-        "note": "Online consult included."
+        "note": "Online consult included; Rugiet says unlimited follow-ups with your doctor are included."
       },
       "pe": {
         "offered": true,
         "note": "Go Long combines tadalafil and paroxetine for ED plus lasting longer (compounded)."
       },
-      "fastOnset": "Rugiet says Ready can work in about 15 minutes.",
+      "fastOnset": "Rugiet says Ready can work in about 15 minutes on average, a figure from its own survey of 101 customers.",
       "pros": [
         "Fast onset claimed by the provider",
         "Long window from tadalafil",
@@ -343,7 +343,8 @@
       "cons": [
         "Compounded, not FDA-approved",
         "Apomorphine has far less evidence than sildenafil or tadalafil",
-        "One of the pricier options per dose"
+        "One of the pricier options per dose",
+        "No prices on its product pages, so you see the cost during sign-up"
       ],
       "products": [
         {
@@ -363,7 +364,7 @@
           "fast": true,
           "perDose": {
             "low": 7,
-            "high": 24
+            "high": 23
           }
         },
         {
@@ -382,7 +383,7 @@
           "use": "ed+pe",
           "perDose": {
             "low": 2.33,
-            "high": null
+            "high": 7
           },
           "monthly": null
         },
@@ -393,23 +394,46 @@
             "tadalafil",
             "DHEA"
           ],
-          "format": "sublingual",
+          "format": "chewable",
           "dosing": [
             "daily"
           ],
           "fda": "compounded",
           "multi": true,
-          "perDose": null
+          "perDose": {
+            "low": 2.21,
+            "high": 3
+          }
         }
       ],
       "sources": [
+        {
+          "title": "Rugiet: Ready",
+          "url": "https://www.rugiet.com/erectile-dysfunction/ready"
+        },
+        {
+          "title": "Rugiet: Daily Boost",
+          "url": "https://www.rugiet.com/erectile-dysfunction/boost"
+        },
+        {
+          "title": "Rugiet: Go Long",
+          "url": "https://www.rugiet.com/premature-ejaculation/go-long"
+        },
+        {
+          "title": "Rugiet: what is in every Rugiet treatment (Jun 2026)",
+          "url": "https://www.rugiet.com/blog/rugiet-ingredients-what-is-in-every-rugiet-treatment"
+        },
         {
           "title": "Ro: Rugiet review",
           "url": "https://ro.co/erectile-dysfunction/rugiet-review/"
         },
         {
-          "title": "Innerbody: Rugiet reviews",
+          "title": "Innerbody: Rugiet reviews (May 2026)",
           "url": "https://www.innerbody.com/rugiet-reviews"
+        },
+        {
+          "title": "WeightLossRankings: Rugiet Health review (checked Dec 2026)",
+          "url": "https://www.weightlossrankings.org/reviews/rugiet-health"
         },
         {
           "title": "MediaPost: Rugiet adds Go Long",

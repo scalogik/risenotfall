@@ -1,5 +1,7 @@
 # Rise Not Fall: social playbook (Phase 1, short version)
 
+> **Update 2026-12-16:** the owner moved the videos to ED-forward humor. Where this playbook says "no innuendo", the ladder in `series.md` §2 now applies (R1 everywhere, R2 on Instagram and YouTube only, R3 never). Series and hooks: `series.md` v2 and `hooks.md`.
+
 Compiled 2026-12-15. Read with `social/characters.md` (cast and locked content rules). Platform rules change often: re-check the "Platform rules" section before relying on it, and update the date.
 
 ## 1. Key findings
@@ -76,7 +78,7 @@ Rejected as too close to innuendo: anything about "finishing", "lasting", "early
 | AI label: YouTube | Required when realistic. Clearly animated or unrealistic content is exempt. Disclosing doesn't limit reach or monetisation. | Set `containsSyntheticMedia` on photoreal |
 | AI label: Meta | Unlabelled realistic AI loses reach (Meta update, 2 Dec 2026, per secondary source). The IG API has `is_ai_generated` (since June 2026). | Set it on IG and FB Reels |
 | Originality | Instagram de-ranks reposts and TikTok watermarks | Upload the clean master natively everywhere |
-| Content | No innuendo, no medical claims or props, no drug names on screen or in captions (TikTok health-misinformation and sexual-content rules; see `docs/research.md` §4) | Locked in `characters.md` |
+| Content | Innuendo only as `series.md` §2 allows (R1 everywhere, R2 on Instagram and YouTube), no medical claims or props, no drug names on screen or in captions (TikTok health-misinformation and sexual-content rules; see `docs/research.md` §4) | Locked in `characters.md` |
 | Links | Bio link only: `?s=tt`, `?s=ig`, `?s=yt`, `?s=fb` | CTA = "Quiz in bio" |
 
 ## 6. Automated daily posting

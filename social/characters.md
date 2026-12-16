@@ -5,11 +5,11 @@ Approved by the owner on 2026-12-15. Read this before writing, generating or pos
 ## Locked content rules (owner decisions, 2026-12-15)
 
 1. **Organic only.** Paid ads stay parked (see `BRIEF.md`). No ad pixels.
-2. **No suggestive visuals of any kind.** No innuendo, no double meanings, no bedrooms, no undressing, no suggestive poses or props. The humour comes from the situation and the reaction (silence, overthinking, an apology spiral), never from sexual imagery or wording. When in doubt, it's out.
-3. **No health or clinical approach.** No doctors, lab coats, pills, medical props, drug names, "treat/cure" claims or clinical jargon in video, on-screen text or captions.
+2. **ED humor: words yes, visuals no** (owner direction 2026-12-16). Jokes, puns and references about ED are the point, following the ladder in `series.md` §2: R1 (the condition, in code) on every platform; R2 (spoken double meanings about the moment) on Instagram and YouTube only, cut from TikTok versions; R3 never (explicit words, body parts, bedrooms, suggestive poses or props, suggestive emoji). Visuals stay completely non-suggestive.
+3. **No clinical approach.** No doctors, lab coats, pills, drug names (or "blue pill" winks), cure or timing claims, clinical jargon or diagnosis language. Allowed about solutions: "it happens", "it's common", "it's fixable", "older engines need a little help", "find what fits you". The quiz and site do the explaining.
 4. **Characters never use, hold, name or recommend a product,** and never say a partner did. That would be a fabricated testimonial. Products appear only on the site, behind disclosure.
 5. **AI label.** Turn on each platform's AI-generated label for every video with realistic AI people, voices or scenes (TikTok "AI-generated content" setting, YouTube Studio "Altered or synthetic content", Meta "AI info").
-6. **Links.** One bio link per platform (`https://risenotfall.com/?s=tt`, `?s=ig`, `?s=yt`). CTAs point to the bio or invite a comment ("Which one are you?"). No per-video tracking for now.
+6. **Links.** One bio link on every platform: the "Physical or mental?" quiz (`https://risenotfall.com/quiz/physical-or-mental?s=tt`, `?s=ig`, `?s=yt`), whose page also offers "Skip to service matching". End cards name the quiz. Every video ends on the spoken sign-off "Rise. Not fall."
 7. **Hooks** are ≤8 words and create tension, embarrassment, curiosity or a pattern interrupt. No "Guys, let's talk about…", "Did you know…" or "3 tips…".
 
 ## The cast

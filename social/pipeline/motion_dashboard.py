@@ -106,7 +106,7 @@ def scene(ctx, t, glow):
 def overlay(ctx, t):
     """Text: never shakes."""
     if t < HOOK_END:
-        put(ctx, text("When this light comes on…", 900, 70, WHITE, maxw=1020), 540, 330, 1.0, 1 + 0.12 * (1 - out(t * 4)))
+        put(ctx, text("When this light comes on…", 900, 70, WHITE, maxw=1020), 540, 330, 1.0, 0.9 + 0.1 * out(t * 4))
         if SLAP <= t < RIP: put(ctx, text("…most men do this.", 900, 78, WHITE, maxw=960), 540, 1310, 1, back((t - SLAP) * 5))
         if t >= RIP:
             put(ctx, text("ED is that light.", 900, 104, INK, box=LIME), 540, 1310, 1, back((t - RIP) * 4))

@@ -93,5 +93,82 @@
    "cta_instagram": "LINK IN BIO",
    "note": "Free. Two minutes. Rise. Not fall."
   }
+ },
+ {
+  "id": "C03 Nerves or plumbing",
+  "lane": "education + humor, quiz jargon (Overthinker, Flow Check, Mixed Signals)",
+  "caption": "Your body already answered. Swipe, then take the 2-min quiz to see your type 📩",
+  "sources": [
+   "site/quizzes/physical-or-mental.json and result pages (NIH/NIDDK, AUA)",
+   "https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/symptoms-causes"
+  ],
+  "cover": {
+   "lines": [
+    "Nerves or",
+    "*plumbing?*"
+   ],
+   "size": 150,
+   "sub": "Your body already told you. 5 clues. Clue #2 is the one nobody checks."
+  },
+  "items": [
+   {
+    "title": "Where it happens",
+    "quip": "Your body works. Your brain is heckling.",
+    "body": "Fine on your own, wobbly with a partner? That usually points to nerves, not plumbing.",
+    "tag": "Points to: Overthinker"
+   },
+   {
+    "title": "The morning check",
+    "quip": "A free daily test. No appointment.",
+    "body": "Erections during sleep happen on autopilot. If they still show up, blood flow is often working fine.",
+    "tag": "Points to: Overthinker"
+   },
+   {
+    "title": "How it started",
+    "quip": "One bad night, 400 forum posts.",
+    "body": "Suddenly, after a stressful week? Often the head. Slowly, over months or years? Often the body.",
+    "tag": [
+     "Sudden: Overthinker",
+     "Slow: Flow Check"
+    ]
+   },
+   {
+    "title": "The fine print",
+    "quip": "Plumbing has a paper trail.",
+    "body": "Diabetes, high blood pressure, smoking, extra weight and some common medicines can all affect erections.",
+    "tag": "Points to: Flow Check"
+   },
+   {
+    "title": "The early warning",
+    "quip": "Your body's check-engine light.",
+    "body": "The arteries involved are small, so trouble can show up there first. The American Urological Association calls ED a risk marker for heart disease.",
+    "tag": "Flow Check: worth a check-up"
+   },
+   {
+    "label": "?!",
+    "title": "Plot twist: both",
+    "quip": "Very common. Very fixable.",
+    "body": "Often a body factor starts it and worry keeps it going. That needs a two-track plan, not a guess.",
+    "tag": "Points to: Mixed Signals"
+   }
+  ],
+  "end": {
+   "title": "Which one are you?",
+   "sub": "7 quick questions. 2 minutes. Free.",
+   "pills": [
+    "Overthinker",
+    "Flow Check",
+    "Mixed Signals"
+   ],
+   "list": [
+    "Your main signal: head, body or both",
+    "What it means, in plain English",
+    "Whether a check-up is worth it",
+    "Options matched to you, with prices"
+   ],
+   "cta_tiktok": "QUIZ IN BIO",
+   "cta_instagram": "LINK IN BIO",
+   "note": "No email needed to see your result. General information, not a diagnosis."
+  }
  }
 ]

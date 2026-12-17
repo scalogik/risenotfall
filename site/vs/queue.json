@@ -1,7 +1,6 @@
 {
   "_about": "Order in which the daily scheduled task publishes head-to-head pages. Each run takes the first entry of 'next', publishes it, and moves its slug to 'published' in the same commit. Rules: site/vs/README.md.",
   "next": [
-    { "slug": "bluechew-vs-rugiet", "providers": ["bluechew", "rugiet"] },
     { "slug": "rugiet-vs-braverx", "providers": ["rugiet", "braverx"] },
     { "slug": "bluechew-vs-braverx", "providers": ["bluechew", "braverx"] },
     { "slug": "hims-vs-braverx", "providers": ["hims", "braverx"] },
@@ -19,5 +18,5 @@
     { "slug": "hims-vs-braverx-vs-medvi-quad", "providers": ["hims", "braverx", "medvi-quad"] },
     { "slug": "bluechew-vs-braverx-vs-medvi-quad", "providers": ["bluechew", "braverx", "medvi-quad"] }
   ],
-  "published": ["rugiet-vs-bluechew-vs-hims", "bluechew-vs-hims", "hims-vs-rugiet"]
+  "published": ["rugiet-vs-bluechew-vs-hims", "bluechew-vs-hims", "hims-vs-rugiet", "bluechew-vs-rugiet"]
 }

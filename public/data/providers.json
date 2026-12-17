@@ -1,22 +1,22 @@
 {
   "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "providers": [
     {
       "id": "bluechew",
       "name": "BlueChew",
       "site": "https://bluechew.com/",
-      "summary": "Compounded tablets that dissolve under the tongue, plus a daily chewable. Plans start at about $30 a month.",
+      "summary": "Compounded tablets that dissolve under the tongue, plus a daily chewable. Plans start at about $25–$30 a month.",
       "bestFor": "Men who want a simple monthly plan and an under-the-tongue tablet, and don’t mind a compounded product.",
       "monthly": {
-        "low": 30,
+        "low": 25,
         "high": 135,
-        "note": "BlueChew says plans start at $30 a month and larger SIL, TAD, MAX or VMAX packs reach about $135. GOLD costs more (about $75–$269 a month on BlueChew’s cost page)."
+        "note": "BlueChew’s cost page (Dec 2026) lists plans from $25 a month (VAR) or $30 (SIL, TAD), up to about $135 for larger MAX or VMAX packs. GOLD costs more (about $79–$269 a month)."
       },
       "perDose": {
         "low": 3,
         "high": 20,
-        "note": "Approximate. BlueChew lists sildenafil from about $2.65–$2.94 a dose, but its own plan examples work out nearer $4–$5; MAX from $5.63; GOLD from $7.30, and up to about $20 for the strongest GOLD."
+        "note": "Approximate; BlueChew’s own pages disagree. Its cost page (Dec 15, 2026) lists sildenafil from $3.53 a dose, while another BlueChew page (Dec 10, 2026) says about $2.65–$2.94; MAX from $5.63; GOLD from $7.30, and up to about $20 for the strongest GOLD."
       },
       "fdaGeneric": false,
       "ongoingCare": {
@@ -27,7 +27,7 @@
         "offered": false,
         "note": ""
       },
-      "fastOnset": "BlueChew says its under-the-tongue tablets can start working in about 15 minutes.",
+      "fastOnset": "BlueChew says its under-the-tongue tablets typically start working within 15–30 minutes.",
       "pros": [
         "Plans from about $30 a month",
         "Dissolves under the tongue, no water needed",
@@ -36,7 +36,7 @@
       "cons": [
         "All products are compounded, not FDA-approved",
         "No FDA-approved generic tablets",
-        "BlueChew’s own pages disagree on which products new customers can choose"
+        "BlueChew’s own pages give different per-dose prices"
       ],
       "products": [
         {
@@ -69,8 +69,8 @@
           ],
           "format": "sublingual",
           "perDose": {
-            "low": 3,
-            "high": 6
+            "low": 4,
+            "high": 7.5
           }
         },
         {
@@ -86,7 +86,7 @@
           ],
           "format": "sublingual",
           "perDose": null,
-          "priceText": "About $30–$130 a month, BlueChew says"
+          "priceText": "About $25–$130 a month, BlueChew says"
         },
         {
           "dosing": [
@@ -101,8 +101,8 @@
           ],
           "format": "chewable",
           "perDose": {
-            "low": 3,
-            "high": 4
+            "low": 2.23,
+            "high": 3.33
           }
         },
         {
@@ -162,12 +162,16 @@
       ],
       "sources": [
         {
-          "title": "BlueChew: cost, what you need to know",
+          "title": "BlueChew: cost, what you need to know (updated Dec 15, 2026)",
           "url": "https://bluechew.com/our-stories/bluechew-cost-what-you-need-to-know"
         },
         {
-          "title": "BlueChew: what is BlueChew (Dec 2026)",
-          "url": "https://bluechew.com/blogs/lifestyle/what-is-bluechew"
+          "title": "BlueChew: what is BlueChew (updated Dec 9, 2026)",
+          "url": "https://bluechew.com/our-stories/what-is-bluechew"
+        },
+        {
+          "title": "BlueChew: GOLD strength options (updated Dec 3, 2026)",
+          "url": "https://bluechew.com/our-stories/bluechew-gold-strength-options"
         },
         {
           "title": "The ED Watch: BlueChew review (checked Dec 2026)",
@@ -334,7 +338,7 @@
         "offered": true,
         "note": "Go Long combines tadalafil and paroxetine for ED plus lasting longer (compounded)."
       },
-      "fastOnset": "Rugiet says Ready can work in about 15 minutes on average, a figure from its own survey of 101 customers.",
+      "fastOnset": "Rugiet says Ready works in about 15 minutes on average once dissolved, a figure from its own customer surveys, not a controlled trial.",
       "pros": [
         "Fast onset claimed by the provider",
         "Long window from tadalafil",

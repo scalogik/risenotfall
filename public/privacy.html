@@ -66,7 +66,8 @@
   <li><strong>Affiliate clicks</strong>, by service, the page the button was on, quiz, result, button position and source.</li>
   <li><strong>Other uses</strong>: newsletter signups by page (a count only; your address is stored separately, see below), and uses of the cost calculator by page (not what you entered).</li>
 </ul>
-<p>We don’t store IP addresses, user agents, quiz answers, calculator inputs, cookies or any identifier, so the totals can’t be linked to you or to each other. We don’t count unique visitors, returning visitors or time on page, because that would mean tracking you.</p>
+<p>To count only people, not bots, we leave out requests whose browser says it’s a bot or automated, and requests from cloud data-centre networks (such as Amazon Web Services or Google Cloud), which we recognise by the network number Cloudflare already sees for every request. We only keep a daily total of how many requests were left out. VPN and iCloud Private Relay users are still counted.</p>
+<p>We don’t store IP addresses, user agents, network numbers, quiz answers, calculator inputs, cookies or any identifier, so the totals can’t be linked to you or to each other. We don’t count unique visitors, returning visitors or time on page, because that would mean tracking you.</p>
 <p>The totals are kept in two databases we run on Cloudflare: this site’s own, and our central analytics database, which holds the same kind of totals for each of our websites so we can read them in one place. Our site’s server passes each count to it directly inside our Cloudflare account; your browser never connects to it, and nothing goes to Google, ad networks or any other third party. Your newsletter address is never sent to the analytics database.</p>
 <h2>What affiliate links pass on</h2>
 <p>Buttons marked Sponsored go through our own short link (/go/…) and then to the service’s affiliate network. The link carries five labels so we can see which pages are useful: channel, quiz or page, a short code for the quiz result (not its name), button position, and a random click number. It never includes your answers or anything that identifies you. Once you reach the service’s site, its own privacy policy applies, including to anything you give it when you sign up.</p>
@@ -105,7 +106,7 @@
     <p>Rise Not Fall is run by Scalogik LLC, Buffalo, Wyoming. Contact: <a href="mailto:contact@risenotfall.com">contact@risenotfall.com</a>. For US residents. © 2026 Scalogik LLC.</p>
   </div>
 </footer>
-<script src="/assets/hub.js?v=8855dd1336" data-endpoint="/api/event" defer></script>
+<script src="/assets/hub.js?v=478f51244e" data-endpoint="/api/event" defer></script>
 <script src="/assets/site.js?v=e4ab27144a" defer></script>
 </body>
 </html>

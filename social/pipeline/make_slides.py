@@ -114,31 +114,33 @@ def item(it, n, h, top, bot, idx, total, k=1.0):
 
 def end(e, h, top, bot, total):
     im = Image.new("RGB", (W, h), LIME); d = ImageDraw.Draw(im)
-    small = h < 1500
-    ft, fs, fp, fl, fc, fn = (archivo(900, 96 if small else 112), inter(44 if small else 50), archivo(900, 40 if small else 46),
-                              inter(42 if small else 48), archivo(900, 50 if small else 56), inter(30 if small else 32))
-    title = wrap(d, e["title"], ft, W - 160); sub = wrap(d, e.get("sub", ""), fs, W - 160) if e.get("sub") else []
-    note = wrap(d, e.get("note", ""), fn, W - 160) if e.get("note") else []
-    items = [wrap(d, x, fl, W - 270) for x in e.get("list", [])]
-    lt, ls, ll, lp = int(ft.size * 1.15), int(fs.size * 1.35), int(fl.size * 1.32), (86 if small else 96)
-    block = (len(title) * lt + (20 + len(sub) * ls if sub else 0) + (40 + lp if e.get("pills") else 0)
-             + (40 + sum(len(x) * ll + 22 for x in items) if items else 0) + 40 + 100 + (40 + len(note) * 42 if note else 0))
-    y = top + max(0, (bot - top - block) // 2) - 10
+    small = h < 1500; room = foot_y(h) - 40 - top; sc = 1.0
+    while True:  # shrink until everything sits above the footer
+        S = lambda a, b: max(20, int((a if small else b) * sc))
+        ft, fs, fp, fl, fc, fn = archivo(900, S(96, 112)), inter(S(44, 50)), archivo(900, S(40, 46)), inter(S(42, 48)), archivo(900, S(50, 56)), inter(S(30, 32))
+        title = wrap(d, e["title"], ft, W - 160); sub = wrap(d, e.get("sub", ""), fs, W - 160) if e.get("sub") else []
+        note = wrap(d, e.get("note", ""), fn, W - 160) if e.get("note") else []
+        items = [wrap(d, x, fl, W - 270) for x in e.get("list", [])]
+        lt, ls, ll, lp = int(ft.size * 1.15), int(fs.size * 1.35), int(fl.size * 1.32), S(86, 96)
+        pills = e.get("pills", []); prow = 1 if sum(d.textlength(x, font=fp) + 60 for x in pills) + 14 * max(0, len(pills) - 1) <= W - 110 else 2
+        block = (len(title) * lt + (20 + len(sub) * ls if sub else 0) + (40 + lp * prow if e.get("pills") else 0)
+                 + (40 + sum(len(x) * ll + 22 for x in items) if items else 0) + 40 + 100 + (40 + len(note) * 42 if note else 0))
+        if block <= room or sc <= 0.7: break
+        sc -= 0.04
+    y = top + max(0, (room - block) // 2) - 10
     for l in title: d.text(((W - d.textlength(l, font=ft)) / 2, y), l, font=ft, fill=INK); y += lt
     if sub:
         y += 20
         for l in sub: d.text(((W - d.textlength(l, font=fs)) / 2, y), l, font=fs, fill=INK); y += ls
-    if e.get("pills"):
-        y += 40; pads = 30; gap = 14
-        while True:
-            ws = [d.textlength(p, font=fp) + 2 * pads for p in e["pills"]]
-            if sum(ws) + gap * (len(ws) - 1) <= W - 110 or fp.size <= 26: break
-            fp = archivo(900, fp.size - 2); pads = max(20, pads - 1)
-        x = (W - sum(ws) - gap * (len(ws) - 1)) / 2
-        for p, w_ in zip(e["pills"], ws):
-            d.rounded_rectangle([x, y, x + w_, y + lp - 18], radius=(lp - 18) // 2, fill=INK)
-            d.text((x + pads, y + (lp - 18 - fp.size) / 2 - 4), p, font=fp, fill=LIME); x += w_ + gap
-        y += lp
+    if pills:
+        y += 40; pads = 30; gap = 14; half = (len(pills) + 1) // 2
+        rows = [pills] if prow == 1 else [pills[:half], pills[half:]]
+        for row in rows:
+            ws = [d.textlength(x, font=fp) + 2 * pads for x in row]; x = (W - sum(ws) - gap * (len(ws) - 1)) / 2
+            for pl, w_ in zip(row, ws):
+                d.rounded_rectangle([x, y, x + w_, y + lp - 18], radius=(lp - 18) // 2, fill=INK)
+                d.text((x + pads, y + (lp - 18 - fp.size) / 2 - 4), pl, font=fp, fill=LIME); x += w_ + gap
+            y += lp
     if items:
         y += 40; x0 = 120
         for lines in items:

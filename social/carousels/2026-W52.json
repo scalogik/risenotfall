@@ -56,45 +56,63 @@
   "caption": "Tag the man who fixed the Wi-Fi four times this week 🔧",
   "cover": {
    "lines": [
-    "Things men will fix",
-    "*before this one thing*"
+    "Things men",
+    "will fix",
+    "*before this one thing*"
    ],
    "sub": "Swipe. Tag the guilty one."
   },
   "items": [
    {
-    "title": "The neighbor's mower",
-    "body": "Unasked. Saturday, 7am. With a smile."
+    "title": "The neighbor’s mower",
+    "body": "Unasked. Saturday, 7am. With a smile.",
+    "tag": "Status: fixed"
    },
    {
     "title": "A 1987 carburetor",
-    "body": "By ear. In the dark. Without the manual."
+    "body": "By ear. In the dark. Without the manual.",
+    "tag": "Status: fixed"
    },
    {
     "title": "The Wi-Fi",
-    "body": "By unplugging it four times and calling it \"diagnostics\"."
+    "body": "By unplugging it four times and calling it “diagnostics”.",
+    "tag": "Status: fixed"
    },
    {
     "title": "The leaky faucet",
-    "body": "It leaks more now. He's \"monitoring it\"."
+    "body": "It leaks more now. He’s “monitoring it”.",
+    "tag": "Status: fixed"
    },
    {
     "title": "His fantasy lineup",
-    "body": "Two hours a day. Three spreadsheets. Zero regrets."
+    "body": "Two hours a day. Three spreadsheets. Zero regrets.",
+    "tag": "Status: fixed"
    },
    {
     "title": "This one thing",
-    "body": "Takes two minutes. Nobody has to know. Still \"I'm fine\"."
+    "body": "Takes two minutes. Nobody has to know. Still “I’m fine”.",
+    "tag": "Status: “I’m fine”"
    }
   ],
   "end": {
-   "title": "Physical or mental?",
-   "sub": "The 2-minute quiz he'll pretend he didn't take.",
+   "title": "Fix this one in 2 minutes",
+   "sub": "Find out if it’s head, body or both. Free.",
+   "pills": [
+    "Overthinker",
+    "Flow Check",
+    "Mixed Signals"
+   ],
+   "list": [
+    "Your type: head, body or both",
+    "What it means, in plain English",
+    "What helps, and when to see a doctor",
+    "Options matched to you, with prices"
+   ],
    "cta_tiktok": "QUIZ IN BIO",
    "cta_instagram": "LINK IN BIO",
-   "note": "Free. Two minutes. Rise. Not fall."
+   "note": "No email needed to see your result. General information, not a diagnosis."
   },
-  "show_url": false
+  "show_url": true
  },
  {
   "id": "C03 Nerves or plumbing",
@@ -142,7 +160,7 @@
    },
    {
     "title": "The early warning",
-    "quip": "Your body's check-engine light.",
+    "quip": "Your body’s check-engine light.",
     "body": "The arteries involved are small, so trouble can show up there first. The American Urological Association calls ED a risk marker for heart disease.",
     "tag": "Flow Check: worth a check-up"
    },
@@ -163,16 +181,16 @@
     "Mixed Signals"
    ],
    "list": [
-    "Your main signal: head, body or both",
+    "Your type: head, body or both",
     "What it means, in plain English",
-    "Whether a check-up is worth it",
+    "What helps, and when to see a doctor",
     "Options matched to you, with prices"
    ],
    "cta_tiktok": "QUIZ IN BIO",
    "cta_instagram": "LINK IN BIO",
    "note": "No email needed to see your result. General information, not a diagnosis."
   },
-  "show_url": false
+  "show_url": true
  },
  {
   "id": "C04 ED myths",
@@ -242,6 +260,313 @@
    "cta_tiktok": "QUIZ IN BIO",
    "cta_instagram": "LINK IN BIO",
    "note": "No email needed to see your result. Sources: NHS, NIH, AUA. General information, not a diagnosis."
+  }
+ },
+ {
+  "id": "C05 Overthinker starter pack",
+  "show_url": true,
+  "cover": {
+   "lines": [
+    "The Overthinker",
+    "*starter pack*"
+   ],
+   "size": 128,
+   "sub": "Nod at 3 of these and the quiz won’t surprise you."
+  },
+  "items": [
+   {
+    "title": "Works fine solo",
+    "quip": "Your body works. Pressure gets in first.",
+    "body": "Fine on your own or in the morning, wobbly when it counts: that pattern usually points to nerves, not plumbing.",
+    "tag": "Classic Overthinker"
+   },
+   {
+    "title": "The 3am search history",
+    "quip": "Incognito. Obviously.",
+    "body": "One bad night, then 400 forum posts. Worry feeds itself: it makes you watch yourself the next time.",
+    "tag": "The pressure loop"
+   },
+   {
+    "title": "Spectator mode",
+    "quip": "Live commentary on your own game.",
+    "body": "Checking “is it working?” is exactly what switches arousal off. Attention on what you feel, not on the scoreboard.",
+    "tag": "Head side"
+   },
+   {
+    "title": "New partner, new nerves",
+    "quip": "Your brain thinks it’s a job interview.",
+    "body": "A new partner or a stressful week makes it worse. When it depends on the situation, that’s a big clue it’s the head.",
+    "tag": "Points to: Overthinker"
+   },
+   {
+    "label": "!!",
+    "title": "You’re not alone",
+    "quip": "Not “all in your head” the dismissive way.",
+    "body": "Anxiety, stress and low mood are real causes of ED, listed by the NIH. In one clinic study, about 1 in 4 men seeking help for new ED were 40 or younger.",
+    "tag": "Very common. Very fixable."
+   }
+  ],
+  "end": {
+   "title": "Overthinker or not?",
+   "sub": "7 quick questions. 2 minutes. Free.",
+   "pills": [
+    "Overthinker",
+    "Flow Check",
+    "Mixed Signals"
+   ],
+   "list": [
+    "Your type: head, body or both",
+    "What it means, in plain English",
+    "What helps, and when to see a doctor",
+    "Options matched to you, with prices"
+   ],
+   "cta_tiktok": "QUIZ IN BIO",
+   "cta_instagram": "LINK IN BIO",
+   "note": "No email needed to see your result. General information, not a diagnosis."
+  }
+ },
+ {
+  "id": "C06 Holiday night wreckers",
+  "show_url": true,
+  "cover": {
+   "lines": [
+    "4 holiday habits",
+    "*that wreck the night*"
+   ],
+   "size": 118,
+   "sub": "Christmas edition. #1 is probably in your hand right now."
+  },
+  "items": [
+   {
+    "title": "“One more round”",
+    "quip": "Eggnog is not a performance enhancer.",
+    "body": "Drinking too much is one of the usual reasons it doesn’t work. NHS limit: 14 units a week, and the holidays count.",
+    "tag": "Usual suspect"
+   },
+   {
+    "title": "Running on 4 hours",
+    "quip": "Wrapping presents at 2am is not cardio.",
+    "body": "Tiredness is one of the most common reasons for an off night. Sleep is boring. It also works.",
+    "tag": "Usual suspect"
+   },
+   {
+    "title": "Three days of family",
+    "quip": "The in-laws. Enough said.",
+    "body": "Stress is a top reason for the odd miss. Then worrying about the miss can keep it going.",
+    "tag": "Can turn into: Overthinker"
+   },
+   {
+    "title": "The party cigarette",
+    "quip": "“Only when I drink.” Sure.",
+    "body": "Smoking is a known cause of ED because erections run on healthy blood vessels. Stopping is one of the first things the NHS suggests.",
+    "tag": "Points to: Flow Check"
+   },
+   {
+    "label": "+1",
+    "title": "Pressure to make it perfect",
+    "quip": "It’s a night, not a performance review.",
+    "body": "An occasional miss happens to almost everyone and isn’t ED. If it keeps happening after the holidays, that’s when to look into it.",
+    "tag": "One-off is not ED"
+   }
+  ],
+  "end": {
+   "title": "Keeps happening?",
+   "sub": "Find out if it’s head, body or both. 2 minutes. Free.",
+   "pills": [
+    "Overthinker",
+    "Flow Check",
+    "Mixed Signals"
+   ],
+   "list": [
+    "Your type: head, body or both",
+    "What it means, in plain English",
+    "What helps, and when to see a doctor",
+    "Options matched to you, with prices"
+   ],
+   "cta_tiktok": "QUIZ IN BIO",
+   "cta_instagram": "LINK IN BIO",
+   "note": "No email needed to see your result. General information, not a diagnosis."
+  }
+ },
+ {
+  "id": "C07 How to bring it up",
+  "show_url": true,
+  "cover": {
+   "lines": [
+    "Bring it up",
+    "*without making it weird*"
+   ],
+   "size": 118,
+   "sub": "For partners. Send it to someone who needs it."
+  },
+  "items": [
+   {
+    "title": "Pick your moment",
+    "quip": "Not mid-argument. Not at the dinner table.",
+    "body": "Choose a calm, private moment when neither of you is rushed.",
+    "tag": "Timing"
+   },
+   {
+    "title": "Lead with “we”",
+    "quip": "“We” is a team. “You” is a trial.",
+    "body": "Try: “Things have felt stressful lately. Can we figure it out together?”",
+    "tag": "Team move"
+   },
+   {
+    "title": "Take the pressure off",
+    "quip": "Pressure off, progress on.",
+    "body": "It’s very common, and worrying about it makes it worse. Saying “I’m not upset” helps you both.",
+    "tag": "Head side"
+   },
+   {
+    "title": "Keep it practical",
+    "quip": "Less drama, more data.",
+    "body": "Suggest the 2-minute quiz together. It shows whether it leans head, body or both, and what helps.",
+    "tag": "Points to: the quiz"
+   },
+   {
+    "title": "Know when it’s a doctor thing",
+    "quip": "Check-ups are romantic. Kind of.",
+    "body": "If it keeps happening, a check-up is worth it. ED can be a sign of diabetes, high blood pressure or heart disease.",
+    "tag": "Worth a check-up"
+   }
+  ],
+  "end": {
+   "title": "Take it together",
+   "sub": "7 quick questions. 2 minutes. Free. Private.",
+   "pills": [
+    "Overthinker",
+    "Flow Check",
+    "Mixed Signals"
+   ],
+   "list": [
+    "Your type: head, body or both",
+    "What it means, in plain English",
+    "What helps, and when to see a doctor",
+    "Options matched to you, with prices"
+   ],
+   "cta_tiktok": "QUIZ IN BIO",
+   "cta_instagram": "LINK IN BIO",
+   "note": "No email needed to see your result. General information, not a diagnosis."
+  }
+ },
+ {
+  "id": "C08 Check-up signs",
+  "show_url": true,
+  "cover": {
+   "lines": [
+    "5 signs it’s",
+    "*time for a check-up*"
+   ],
+   "size": 118,
+   "sub": "#4 isn’t about your love life at all."
+  },
+  "items": [
+   {
+    "title": "It keeps happening",
+    "quip": "Once is a fluke. Weekly is a pattern.",
+    "body": "The NHS advice: see a doctor or a sexual health clinic if erection problems keep happening.",
+    "tag": "NHS rule of thumb"
+   },
+   {
+    "title": "It crept in slowly",
+    "quip": "No big event. Just less, over time.",
+    "body": "A gradual start over months or years often points to the body side.",
+    "tag": "Points to: Flow Check"
+   },
+   {
+    "title": "Mornings went quiet",
+    "quip": "Your autopilot stopped reporting in.",
+    "body": "Morning erections happen without any pressure. If they’ve disappeared, mention it to a doctor.",
+    "tag": "Body signal"
+   },
+   {
+    "title": "You have a health condition",
+    "quip": "It’s not just about your love life.",
+    "body": "Diabetes, high blood pressure or heart problems? ED can come years before a heart problem, says the American Urological Association.",
+    "tag": "Early heart signal"
+   },
+   {
+    "title": "A new medicine started it",
+    "quip": "Yes, read the leaflet.",
+    "body": "Some antidepressants and blood pressure medicines can cause it. Don’t stop them yourself: ask the prescriber about alternatives.",
+    "tag": "Ask, don’t stop"
+   }
+  ],
+  "end": {
+   "title": "Not sure yet?",
+   "sub": "Find out if it’s head, body or both, and if a check-up is worth it. 2 minutes. Free.",
+   "pills": [
+    "Overthinker",
+    "Flow Check",
+    "Mixed Signals"
+   ],
+   "list": [
+    "Your type: head, body or both",
+    "What it means, in plain English",
+    "What helps, and when to see a doctor",
+    "Options matched to you, with prices"
+   ],
+   "cta_tiktok": "QUIZ IN BIO",
+   "cta_instagram": "LINK IN BIO",
+   "note": "General information, not medical advice. Chest pain or an erection lasting over 4 hours: get urgent care."
+  }
+ },
+ {
+  "id": "C09 The 4 types",
+  "show_url": true,
+  "cover": {
+   "lines": [
+    "There are 4 types.",
+    "*Which one are you?*"
+   ],
+   "size": 112,
+   "sub": "Head, body, both, or nothing to worry about. Swipe to spot yours."
+  },
+  "items": [
+   {
+    "title": "The Overthinker",
+    "quip": "Your body works. Pressure gets in first.",
+    "body": "Fine alone or in the morning, wobbly when it counts. Points to nerves, not plumbing.",
+    "tag": "Main signal: head"
+   },
+   {
+    "title": "The Flow Check",
+    "quip": "Plumbing has entered the chat.",
+    "body": "Happens most of the time, crept in slowly, health factors in the mix. Likely physical, very treatable, worth a check-up.",
+    "tag": "Main signal: body"
+   },
+   {
+    "title": "Mixed Signals",
+    "quip": "Plot twist: it’s both.",
+    "body": "A body factor starts it, worry keeps it going. Very common, and the best plan works on both.",
+    "tag": "Main signal: both"
+   },
+   {
+    "title": "All Systems Go",
+    "quip": "Congrats. Mostly.",
+    "body": "The odd off night happens to almost everyone and isn’t ED. Sleep, exercise and less alcohol still help.",
+    "tag": "Main signal: relax"
+   }
+  ],
+  "end": {
+   "title": "Which one are you?",
+   "sub": "7 quick questions. 2 minutes. Free.",
+   "pills": [
+    "Overthinker",
+    "Flow Check",
+    "Mixed Signals",
+    "All Systems Go"
+   ],
+   "list": [
+    "Your type: head, body or both",
+    "What it means, in plain English",
+    "What helps, and when to see a doctor",
+    "Options matched to you, with prices"
+   ],
+   "cta_tiktok": "QUIZ IN BIO",
+   "cta_instagram": "LINK IN BIO",
+   "note": "No email needed to see your result. General information, not a diagnosis."
   }
  }
 ]

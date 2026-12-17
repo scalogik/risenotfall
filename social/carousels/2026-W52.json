@@ -173,5 +173,75 @@
    "note": "No email needed to see your result. General information, not a diagnosis."
   },
   "show_url": false
+ },
+ {
+  "id": "C04 ED myths",
+  "show_url": true,
+  "lane": "education + humor, quiz jargon",
+  "caption": "Which one did you believe? 👇 Send this to the guy who needs it 📩 Free 2-min quiz in bio: physical or mental?",
+  "hashtags": "#menshealth #mythbusting #healthtips #sexualhealth #mensmentalhealth #relationships",
+  "sources": [
+   "https://www.nhs.uk/conditions/erection-problems-erectile-dysfunction/",
+   "https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/symptoms-causes",
+   "AUA (as cited on the Flow Check result page)"
+  ],
+  "cover": {
+   "lines": [
+    "5 ED myths",
+    "*men still believe*"
+   ],
+   "size": 128,
+   "sub": "Myth #3 has ruined more weekends than the actual problem."
+  },
+  "items": [
+   {
+    "title": "“Only old guys get it”",
+    "quip": "Your 25-year-old cousin would like a word.",
+    "body": "It gets more common with age, but it isn't a routine part of getting older. Younger men get it too.",
+    "tag": "Truth: any age"
+   },
+   {
+    "title": "“It's all in your head”",
+    "quip": "Sometimes. Sometimes it's plumbing.",
+    "body": "Blood vessels, nerves, diabetes, blood pressure and some medicines all play a part. For plenty of men it's the body, not the brain.",
+    "tag": "Body side: Flow Check"
+   },
+   {
+    "title": "“One bad night = ED”",
+    "quip": "Every engine stalls once.",
+    "body": "An occasional miss is common, often from stress, tiredness or alcohol. The real trap is watching yourself next time: pressure gets in first.",
+    "tag": "Head side: Overthinker"
+   },
+   {
+    "title": "“It's not a heart thing”",
+    "quip": "Your heart disagrees.",
+    "body": "The arteries involved are small, so trouble can show up there first. The American Urological Association calls ED a risk marker for heart disease.",
+    "tag": "Worth a check-up"
+   },
+   {
+    "title": "“Nothing you can do”",
+    "quip": "Wrong. Very wrong.",
+    "body": "It's very treatable. Lifestyle changes help, and when head and body are both involved, a two-track plan tackles each.",
+    "tag": "Both: Mixed Signals"
+   }
+  ],
+  "end": {
+   "title": "Which one are you?",
+   "sub": "7 quick questions. 2 minutes. Free.",
+   "pills": [
+    "Overthinker",
+    "Flow Check",
+    "Mixed Signals"
+   ],
+   "list": [
+    "Your main signal: head, body or both",
+    "What it means, in plain English",
+    "Whether a check-up is worth it",
+    "Options matched to you, with prices"
+   ],
+   "cta_tiktok": "QUIZ IN BIO",
+   "cta_instagram": "LINK IN BIO",
+   "note": "No email needed to see your result. Sources: NHS, NIH, AUA. General information, not a diagnosis."
+  }
  }
 ]

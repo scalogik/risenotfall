@@ -25,7 +25,7 @@ def inter(size): return font("Inter-700.ttf", size)
 
 def wrap(d, text, f, maxw):
     lines, cur = [], ""
-    for word in text.split():
+    for word in text.split(" "):  # a no-break space (U+00A0) keeps two words together
         t = (cur + " " + word).strip()
         if d.textlength(t, font=f) <= maxw or not cur: cur = t
         else: lines.append(cur); cur = word

@@ -37,7 +37,7 @@
         },
         {
           "id": "sublingual",
-          "label": "Dissolves under the tongue"
+          "label": "Dissolves in the mouth"
         },
         {
           "id": "any",
@@ -47,12 +47,12 @@
     },
     {
       "id": "fda",
-      "text": "FDA-approved generic only?",
-      "hint": "FDA-approved generics meet the same standards as the brand-name drug. Compounded products are mixed by a pharmacy and aren’t FDA-approved, which is how multi-ingredient blends exist.",
+      "text": "FDA-approved products only?",
+      "hint": "FDA-approved generics meet the same standards as the brand-name drug, and a few services also sell the brands. Compounded products are mixed by a pharmacy and aren’t FDA-approved, which is how multi-ingredient blends exist.",
       "options": [
         {
           "id": "fda",
-          "label": "FDA-approved generic only"
+          "label": "FDA-approved only (generic or brand)"
         },
         {
           "id": "open",

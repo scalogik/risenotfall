@@ -7,6 +7,7 @@
 // recorded consent (see src/newsletter/).
 
 import { AFFILIATES, QUIZZES, RESULT_CODES, NETWORKS } from "./affiliates.js";
+import { PROVIDER_SITES } from "./provider-sites.js";
 import { afterSignup, confirmGet, confirmPost, runNewsletter, sesEvents, unsubscribeGet, unsubscribePost } from "./newsletter/index.js";
 import { SEGMENTS } from "./newsletter/config.js";
 
@@ -43,7 +44,8 @@ function clickId() {
 // Counts the click (anonymous, aggregated) and redirects to the provider's tracking link with sub-IDs.
 async function go(request, env, ctx, url) {
   const id = url.pathname.slice(4).replace(/\/$/, "");
-  const aff = AFFILIATES[id];
+  // A provider without an affiliate entry yet still redirects to its own site (and the click is counted).
+  const aff = AFFILIATES[id] || (Object.hasOwn(PROVIDER_SITES, id) ? { network: null, link: null, fallback: PROVIDER_SITES[id] } : null);
   const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer" };
   if (!aff) return new Response(null, { status: 302, headers: { ...headers, Location: "/compare" } });
 

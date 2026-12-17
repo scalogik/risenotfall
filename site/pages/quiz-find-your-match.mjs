@@ -1,5 +1,5 @@
 // Quiz 4 "Which service fits me?": the money quiz. Results are drawn in the page by /assets/quiz.js.
-import { esc, ARROW, pageNode, crumbsNode, niceDate } from "../layout.mjs";
+import { esc, ARROW, pageNode, crumbsNode, niceDate, FORMAT_LABEL } from "../layout.mjs";
 import { newsletterForm } from "../newsletter.mjs";
 
 const QUIZ = "find-your-match";
@@ -13,6 +13,7 @@ export function pages(ctx) {
   // Only the fields the matcher needs go into the page.
   const data = {
     checked: ctx.providers.checked,
+    formats: FORMAT_LABEL,
     providers: ctx.providers.providers.map(({ id, name, monthly, perDose, ongoingCare, pe, fastOnset, bestFor, products }) => ({ id, name, monthly, perDose, ongoingCare, pe, fastOnset, bestFor, products })),
   };
   return [

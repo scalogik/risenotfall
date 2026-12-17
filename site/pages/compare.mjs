@@ -1,6 +1,7 @@
 // /compare (all providers side by side) and /how-we-rank (published method).
-import { esc, ARROW, pageNode, crumbsNode, sourcesList, niceDate, range, money, FORMAT_LABEL, fdaBadge } from "../layout.mjs";
+import { esc, ARROW, pageNode, crumbsNode, sourcesList, niceDate, range, money, FORMAT_LABEL, fdaBadge, fdaCell, countWord } from "../layout.mjs";
 import { VS } from "./vs.mjs";
+import { REVIEWS } from "./review.mjs";
 
 const yesNo = (b) => (b ? "Yes" : "No");
 
@@ -13,7 +14,7 @@ export function pages(ctx) {
   {
     const path = "/compare";
     const title = "Compare ED services: BlueChew, Hims, Rugiet | Rise Not Fall";
-    const description = `${list.map((p) => p.name).join(", ")} side by side: price per dose and month, formats, daily options and which products are FDA-approved or compounded.`;
+    const description = `${list.length} US online ED services side by side: price per dose and month, formats, daily options, and which products are FDA-approved or compounded.`;
     const formats = (p) => [...new Set(p.products.map((x) => x.format))].map((f) => FORMAT_LABEL[f]).join(", ");
     const yes = (b, label = "Yes") => (b ? `<span class="yes">✓ ${label}</span>` : `<span class="no">No</span>`);
     const rows = list
@@ -23,7 +24,7 @@ export function pages(ctx) {
   <td class="visit"><a class="btn btn-blue" href="/go/${p.id}?q=compare&amp;p=table" rel="sponsored nofollow">Visit<span class="nm">${esc(p.name)}</span></a><span class="tag">Sponsored</span></td>
   <td><strong>${range(p.perDose)}</strong></td>
   <td><strong>${range(p.monthly)}</strong></td>
-  <td>${p.fdaGeneric ? `<span class="badge fda">Yes, generic tablets</span>` : `<span class="badge comp">Compounded only</span>`}</td>
+  <td>${fdaCell(p)}</td>
   <td><ul class="cell-list">${[...new Set(p.products.map((x) => x.format))].map((f) => `<li>${esc(FORMAT_LABEL[f])}</li>`).join("")}</ul></td>
   <td>${yes(p.products.some((x) => x.dosing.includes("daily")))}</td>
   <td>${yes(p.pe.offered)}</td>
@@ -57,7 +58,7 @@ export function pages(ctx) {
       description,
       ogTitle: "ED telehealth services compared: prices and FDA status",
       ogImage: "/og/compare.png",
-      ogImageAlt: "Five US ED telehealth services compared side by side",
+      ogImageAlt: "US ED telehealth services compared side by side",
       jsonld: [
         pageNode({ path, name: "Compare US ED telehealth services", description }),
         crumbsNode(path, [["Compare", path]]),
@@ -80,7 +81,7 @@ export function pages(ctx) {
       <div class="table-wrap">
         <div class="table-scroll sticky-first" role="region" aria-label="Comparison table. Scroll sideways to see all 10 columns." tabindex="0">
           <table>
-            <thead><tr><th scope="col">Service</th><th scope="col"><span class="vh">Visit</span></th><th scope="col">Per dose</th><th scope="col">Per month</th><th scope="col">FDA-approved generic?</th><th scope="col">Formats</th><th scope="col">Daily option</th><th scope="col">Lasting longer</th><th scope="col">Ongoing care</th><th scope="col">ED products</th></tr></thead>
+            <thead><tr><th scope="col">Service</th><th scope="col"><span class="vh">Visit</span></th><th scope="col">Per dose</th><th scope="col">Per month</th><th scope="col">FDA-approved option?</th><th scope="col">Formats</th><th scope="col">Daily option</th><th scope="col">Lasting longer</th><th scope="col">Ongoing care</th><th scope="col">ED products</th></tr></thead>
             <tbody>
 ${rows}
             </tbody>
@@ -109,6 +110,11 @@ ${rows}
     <div class="grid grid-2">
 ${VS.map((x) => `      <a class="row-link" href="/compare/${x.slug}"><span><span class="t">${esc(x.h1)}</span><span class="d">${esc(x.card || "Price per dose, speed, format and FDA status, with a pick for every type of buyer.")}</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>`).join("\n")}
     </div>
+    ${REVIEWS.length ? `<h2 style="margin-top:28px">Full reviews</h2>
+    <div class="grid grid-2">
+${REVIEWS.slice(0, 8).map((r) => `      <a class="row-link" href="/reviews/${r.provider}"><span><span class="t">${esc(r.h1)}</span><span class="d">${esc(ctx.provider(r.provider).summary)}</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>`).join("\n")}
+    </div>
+    ${REVIEWS.length > 8 ? `<p><a href="/reviews">All ${REVIEWS.length} reviews</a></p>` : ""}` : ""}
     <h2 style="margin-top:28px">What it costs</h2>
     <div class="grid grid-2">
       <a class="row-link" href="/cost"><span><span class="t">ED medication cost calculator</span><span class="d">Monthly cost at your usage, pharmacy vs online, cheapest first.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
@@ -147,10 +153,10 @@ ${cards}
     const pts = (n) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
     const table = [
       ["As needed or daily", "The product comes in the way you want to take it", pts(w.dosing)],
-      ["Format", "The product is the format you picked (tablet, chewable, under the tongue)", pts(w.format)],
-      ["FDA-approved generic only", "The product is an FDA-approved generic", pts(w.fdaMatch)],
-      ["FDA-approved generic only", "The product is compounded", pts(w.fdaMiss)],
-      ["Not sure about FDA status", "The product is an FDA-approved generic", pts(w.fdaUnsure)],
+      ["Format", "The product is the format you picked (tablet, chewable, or dissolves in the mouth: under the tongue or melts on it)", pts(w.format)],
+      ["FDA-approved only", "The product is FDA-approved (a generic or the brand)", pts(w.fdaMatch)],
+      ["FDA-approved only", "The product is compounded", pts(w.fdaMiss)],
+      ["Not sure about FDA status", "The product is FDA-approved (a generic or the brand)", pts(w.fdaUnsure)],
       ["Budget under $40 or $40–$100", "Plans start within your budget", pts(w.budgetFit)],
       ["Budget under $40 or $40–$100", "Plans start above your budget", pts(w.budgetMiss)],
       ["Lowest price matters most", `Lowest price per dose is ${money(w.cheapDose)} or less (or ${money(w.midDose)} or less)`, `${pts(w.price)} (${pts(w.priceMid)})`],

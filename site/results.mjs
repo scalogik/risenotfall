@@ -1,7 +1,7 @@
 // Shared builder for static quiz result pages (one page per result type).
 // Layout, top to bottom: result name and one-line summary (with a share button), provider matches,
 // optional practical techniques, then the explanation, related links and sources.
-import { esc, ARROW, pageNode, crumbsNode, sourcesList, matchCard } from "./layout.mjs";
+import { esc, ARROW, pageNode, crumbsNode, sourcesList, matchCard, countWord } from "./layout.mjs";
 
 // "The Overthinker" -> "an Overthinker", "Mixed Signals" -> "Mixed Signals"
 import { newsletterForm } from "./newsletter.mjs";
@@ -64,7 +64,7 @@ ${r.techniques.map(([t, d]) => `      <div class="card technique"><h3>${esc(t)}<
 ${cards.join("\n")}
     </div>
     <p class="disclose">Sponsored: we may earn a commission if you sign up through these buttons. It never changes which services we show. A licensed clinician decides whether any prescription is right for you.</p>
-    <a class="row-link" href="/quiz/find-your-match#start" style="margin-top:20px"><span><span class="t">Match on price and format</span><span class="d">The 1-minute “Which service fits me?” quiz ranks all five services for you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
+    <a class="row-link" href="/quiz/find-your-match#start" style="margin-top:20px"><span><span class="t">Match on price and format</span><span class="d">The 1-minute “Which service fits me?” quiz ranks all ${countWord(ctx.providers.providers.length)} services for you.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
   </div>
 </section>${techniques}${q.newsletter ? "\n" + newsletterForm({ ...q.newsletter, source: path }) : ""}
 <section class="section">

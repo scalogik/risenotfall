@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Cover images for the head-to-head pages in site/vs/, and share images for the /cost price pages.
+"""Cover images for the head-to-head pages in site/vs/ and the provider reviews in site/reviews/,
+and share images for the /cost price pages.
 
 For every page it writes:
   public/og/<slug>.png            1200x630, the share image (og:image, JSON-LD image)
   public/img/covers/<slug>.webp   1200x630, the cover shown on the page
+(Reviews use the slug review-<provider-id>.)
 
 The design is fixed and built from page data only (provider names and the page's year),
 with the real logo from public/assets/logo.svg on the header's black, so every cover matches.
@@ -40,6 +42,13 @@ const out = [];
 for (const f of readdirSync(root + "/site/vs").filter((f) => f.endsWith(".mjs")).sort()) {
   const v = (await import(pathToFileURL(root + "/site/vs/" + f).href)).default;
   out.push({ slug: v.slug, year: v.updated.slice(0, 4), names: v.slug.split("-vs-").map((id) => list.find((p) => p.id === id)?.name ?? id) });  // same order as the slug and h1
+}
+// Provider reviews (site/reviews/<provider-id>.mjs): cover "<Name> review".
+for (const f of readdirSync(root + "/site/reviews").filter((f) => f.endsWith(".mjs")).sort()) {
+  const r = (await import(pathToFileURL(root + "/site/reviews/" + f).href)).default;
+  const name = list.find((p) => p.id === r.provider)?.name ?? r.provider;
+  out.push({ slug: "review-" + r.provider, year: r.updated.slice(0, 4), names: [name, "review"], layouts: [[[0, 1]], [[0], [1]]], accent: [1],
+    chip: "Review · " + r.updated.slice(0, 4), sub: "Price, products, FDA status and who it suits." });
 }
 console.log(JSON.stringify(out));
 """

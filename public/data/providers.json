@@ -593,6 +593,110 @@
           "url": "https://www.top10.com/erectile-dysfunction/reviews/medvi-quad"
         }
       ]
+    },
+    {
+      "id": "oak",
+      "name": "Oak",
+      "site": "https://www.oaklovesyou.com/sexual-health",
+      "summary": "OakMax, a compounded sildenafil + tadalafil tablet that melts in the mouth, plus FDA-approved generic sildenafil and tadalafil tablets.",
+      "bestFor": "Men who want a sildenafil + tadalafil tablet that melts in the mouth and are happy to pay for 3 months up front.",
+      "monthly": {
+        "low": 79,
+        "high": null,
+        "note": "OakMax from $79 a month on the 3-month plan ($237 billed up front); tablet plans from $119 a month."
+      },
+      "perDose": null,
+      "fdaGeneric": true,
+      "ongoingCare": {
+        "level": 1,
+        "note": "Online visit with a US-licensed provider; you can message your provider."
+      },
+      "pe": {
+        "offered": false,
+        "note": ""
+      },
+      "fastOnset": null,
+      "pros": [
+        "Sells FDA-approved generic sildenafil and tadalafil as well as OakMax",
+        "OakMax melts in the mouth, no water needed",
+        "You’re only charged if a provider approves treatment"
+      ],
+      "cons": [
+        "OakMax is compounded, not FDA-approved",
+        "Oak doesn’t publish OakMax doses or how many tablets a month you get",
+        "Approved orders can’t be refunded, and cancelling a longer plan early costs extra"
+      ],
+      "products": [
+        {
+          "id": "oak-max",
+          "name": "OakMax",
+          "actives": [
+            "sildenafil",
+            "tadalafil"
+          ],
+          "format": "odt",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "perDose": null,
+          "monthly": {
+            "low": 79,
+            "high": null
+          }
+        },
+        {
+          "id": "oak-sil",
+          "name": "Sildenafil",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "perDose": null,
+          "monthly": {
+            "low": 119,
+            "high": null
+          }
+        },
+        {
+          "id": "oak-tad",
+          "name": "Tadalafil",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed",
+            "daily"
+          ],
+          "fda": "fda-generic",
+          "perDose": null,
+          "monthly": {
+            "low": 119,
+            "high": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Oak: online ED treatment",
+          "url": "https://www.oaklovesyou.com/sexual-health"
+        },
+        {
+          "title": "Oak: terms of use",
+          "url": "https://www.oaklovesyou.com/terms-of-use"
+        },
+        {
+          "title": "Weight Loss Rankings: Oak review (prices verified December 2026)",
+          "url": "https://www.weightlossrankings.org/reviews/oak"
+        }
+      ],
+      "added": "2026-12-17"
     }
   ]
 }

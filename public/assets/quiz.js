@@ -182,7 +182,10 @@
     var p = document.getElementById("providers-data");
     return p ? JSON.parse(p.textContent) : null;
   })();
-  var FORMAT = { tablet: "Tablet you swallow", chewable: "Chewable", sublingual: "Dissolves under the tongue" };
+  var FORMAT = (providers && providers.formats) || { tablet: "Tablet you swallow", chewable: "Chewable", sublingual: "Dissolves under the tongue", odt: "Melts in the mouth" };
+  // A "dissolves in the mouth" answer fits under-the-tongue and melt-in-the-mouth products alike.
+  function formatFits(want, have) { return want === have || (want === "sublingual" && have === "odt"); }
+  function approved(prod) { return prod.fda === "fda-generic" || prod.fda === "fda-brand"; }
   function money(n) { return "$" + (n % 1 ? n.toFixed(2) : n); }
   function rng(r) { return !r ? "Not published" : r.high == null ? "From " + money(r.low) : r.low === r.high ? "~" + money(r.low) : money(r.low) + "–" + money(r.high); }
 
@@ -193,13 +196,13 @@
       s += w.dosing; why.push(a.dosing === "daily" ? "Has a daily option" : "Taken as needed, before sex");
     }
     if (a.format !== "any") {
-      if (prod.format === a.format) { s += w.format; why.push(FORMAT[prod.format] + ", as you prefer"); }
+      if (formatFits(a.format, prod.format)) { s += w.format; why.push(FORMAT[prod.format] + ", as you prefer"); }
     }
     if (a.fda === "fda") {
-      if (prod.fda === "fda-generic") { s += w.fdaMatch; why.push("FDA-approved generic, as you asked"); }
+      if (approved(prod)) { s += w.fdaMatch; why.push(prod.fda === "fda-brand" ? "Brand-name and FDA-approved, as you asked" : "FDA-approved generic, as you asked"); }
       else { s += w.fdaMiss; miss.push("Compounded, so it doesn’t meet your FDA-approved-only choice"); }
-    } else if (a.fda === "unsure" && prod.fda === "fda-generic") {
-      s += w.fdaUnsure; why.push("FDA-approved generic, the most studied route");
+    } else if (a.fda === "unsure" && approved(prod)) {
+      s += w.fdaUnsure; why.push(prod.fda === "fda-brand" ? "FDA-approved brand, the most studied route" : "FDA-approved generic, the most studied route");
     }
     var cap = { "under-40": 40, "40-100": 100 }[a.budget];
     if (cap) {
@@ -249,7 +252,7 @@
         '<div class="top"><span class="badge rank">' + (i === 0 ? "#1 match for you" : "Match #" + (i + 1)) + '</span><span class="tag">Sponsored</span></div>' +
         "<h3>" + esc(pr.name) + "</h3>" +
         '<p class="product">Best fit: ' + esc(prod.name) + " · " + esc(FORMAT[prod.format]) + "</p>" +
-        "<div>" + (prod.fda === "fda-generic" ? '<span class="badge fda">FDA-approved generic</span>' : '<span class="badge comp">Compounded · not FDA-approved</span>') + "</div>" +
+        "<div>" + (prod.fda === "fda-generic" ? '<span class="badge fda">FDA-approved generic</span>' : prod.fda === "fda-brand" ? '<span class="badge brand">Brand name · FDA-approved</span>' : '<span class="badge comp">Compounded · not FDA-approved</span>') + "</div>" +
         '<ul class="why">' + why.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" +
         m.miss.slice(0, 2).map(function (x) { return '<p class="miss"><strong>Heads-up:</strong> ' + esc(x) + "</p>"; }).join("") +
         '<p class="price">Per dose: <strong>' + rng(prod.perDose || pr.perDose) + "</strong>" + ("monthly" in prod && !prod.monthly ? "" : " · Per month: <strong>" + rng(prod.monthly || pr.monthly) + "</strong>") + "</p>" +

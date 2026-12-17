@@ -26,6 +26,12 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Anonymous daily counts also go to the analytics hub (scalogik/analytics-hub) through this binding.
+  // It only works inside this Cloudflare account; the hub has no public collection endpoint.
+  // The analytics-hub Worker must be deployed before this file is, or the deploy fails.
+  "services": [
+    { "binding": "HUB", "service": "analytics-hub", "entrypoint": "Ingest" }
+  ],
   // Keep variables set in the Cloudflare dashboard when deploying. Without this, every deploy deletes
   // plain-text dashboard variables (Secrets always survive), which silently stopped the newsletter once.
   "keep_vars": true,

@@ -32,7 +32,7 @@ const quizzes = Object.fromEntries(
 );
 // Cache-busting versions for /assets files (they are served with a long cache lifetime).
 const v = Object.fromEntries(
-  ["site.css", "site.js", "quiz.js", "cost.js", "logo.svg"].map((f) => [f, createHash("sha256").update(readFileSync(join(PUB, "assets", f))).digest("hex").slice(0, 10)]),
+  ["site.css", "hub.js", "site.js", "quiz.js", "cost.js", "logo.svg"].map((f) => [f, createHash("sha256").update(readFileSync(join(PUB, "assets", f))).digest("hex").slice(0, 10)]),
 );
 // Catches mistakes in providers.json before they reach a page (the build, and so the deploy, stops).
 {

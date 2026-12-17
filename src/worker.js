@@ -20,11 +20,33 @@ const API_HEADERS = {
 };
 
 const CHANNELS = ["tt", "ig", "fb", "rd", "qa", "yt", "em"]; // em = links in our newsletter
-const EVENTS = ["quiz_start", "quiz_complete", "result_view", "subscribe"];
+const EVENTS = ["quiz_start", "quiz_complete", "result_view", "subscribe"]; // also counted in this site's own D1
+// Everything sent to the analytics hub (scalogik/analytics-hub) through the HUB service binding.
+const HUB_EVENTS = [...EVENTS, "pageview", "quiz_step", "calc_use", "share"];
+const HUB_SITE = "risenotfall";
 const SLUG = /^[a-z0-9-]{1,40}$/;
 // Crawlers and link previewers still get redirected, but aren't counted. The user agent is only read, never stored.
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|headless|lighthouse/i;
 const isBot = (request) => BOT.test(request.headers.get("User-Agent") || "");
+
+// Passes anonymous events to the analytics hub, which keeps only daily counts. The country code and user agent
+// go along only so the hub can tell "US" and "mobile" apart and skip bots; it stores neither, and never sees the IP.
+// Without the binding (local dev without the hub, or before it's deployed) nothing is sent.
+function toHub(env, ctx, request, events) {
+  if (!env.HUB) return;
+  const meta = { country: (request.cf && request.cf.country) || "", ua: request.headers.get("User-Agent") || "" };
+  ctx.waitUntil(Promise.resolve().then(() => env.HUB.record(HUB_SITE, events, meta)).catch((e) => console.error("hub failed", e.message)));
+}
+
+// Path of the page a same-site request came from (the Referer header is read, never stored).
+function fromPath(request, url) {
+  try {
+    const ref = new URL(request.headers.get("Referer") || "");
+    return ref.origin === url.origin ? ref.pathname : "/other";
+  } catch {
+    return "/other";
+  }
+}
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: API_HEADERS });
@@ -40,8 +62,9 @@ function clickId() {
   return Array.from(b, (x) => (x % 36).toString(36)).join("");
 }
 
-// GET /go/<provider>?q=<quiz>&r=<result>&p=<placement>&s=<channel>
+// GET /go/<provider>?q=<quiz>&r=<result>&p=<placement>&s=<channel>&src=<visit source>
 // Counts the click (anonymous, aggregated) and redirects to the provider's tracking link with sub-IDs.
+// src (e.g. search:google) is only counted in the hub; it is never passed to the network.
 async function go(request, env, ctx, url) {
   const id = url.pathname.slice(4).replace(/\/$/, "");
   // A provider without an affiliate entry yet still redirects to its own site (and the click is counted).
@@ -71,6 +94,7 @@ async function go(request, env, ctx, url) {
         .run()
         .catch((e) => console.error("click count failed", e.message)),
     );
+    toHub(env, ctx, request, [{ e: "click", provider: id, p: fromPath(request, url), q: t.quiz, r: t.result, pl: t.placement, s: t.channel === "none" ? "" : t.channel, src: q.get("src") || "" }]);
   }
   return new Response(null, { status: 302, headers: { ...headers, Location: target } });
 }
@@ -105,14 +129,17 @@ const routes = {
     }
   },
 
-  // Anonymous funnel counts from the quizzes: {e, q, r, s}. Nothing else is read or stored.
+  // Anonymous counts from hub.js and site.js: {e, p, src, q, r, n, s, first}. Nothing else is read or stored.
+  // Quiz funnel events also go to this site's own funnel_counts; every event goes to the hub.
   "POST /api/event": async (request, env, ctx) => {
     const raw = await request.text();
-    if (raw.length > 400) return json({ error: "too_large" }, 413);
+    if (raw.length > 600) return json({ error: "too_large" }, 413);
     let d;
     try { d = JSON.parse(raw); } catch { return json({ error: "bad_request" }, 400); }
-    if (!d || !EVENTS.includes(d.e)) return json({ error: "bad_request" }, 400);
+    if (!d || typeof d !== "object" || !HUB_EVENTS.includes(d.e)) return json({ error: "bad_request" }, 400);
     if (isBot(request)) return new Response(null, { status: 204, headers: API_HEADERS });
+    toHub(env, ctx, request, [d]);
+    if (!EVENTS.includes(d.e)) return new Response(null, { status: 204, headers: API_HEADERS });
     ctx.waitUntil(
       env.DB.prepare(
         `INSERT INTO funnel_counts (day, event, quiz, result, channel, n)

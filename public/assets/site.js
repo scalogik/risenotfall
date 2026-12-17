@@ -1,7 +1,8 @@
 /* Rise Not Fall: shared page script.
    - Remembers the social source tag (?s=tt) for this visit in sessionStorage (no cookies)
      and adds it to every /go/ affiliate link.
-   - RNF.track(): anonymous funnel counts (event, quiz, result, channel). No IDs, no answers.
+   - RNF.track(): anonymous counts (event, quiz, result, channel, page path, visit source), sent through
+     window.hub (hub.js) to /api/event. No IDs, no answers.
    - On result pages, tells a visitor who just finished the quiz apart from one opening a shared link. */
 (function () {
   "use strict";
@@ -28,10 +29,14 @@
   } catch (e) {}
   function source() { return store.get("rnf:s"); }
 
+  // Adds the channel tag (s, also passed to the affiliate network as sub1) and the visit source
+  // (src, counted in our own totals only, never passed on) to /go/ links.
   function withSource(href) {
-    var ch = source();
-    if (!ch || href.indexOf("/go/") !== 0) return href;
-    return href + (href.indexOf("?") === -1 ? "?" : "&") + "s=" + ch;
+    if (href.indexOf("/go/") !== 0) return href;
+    var ch = source(), src = window.hub && window.hub.source();
+    if (ch) href += (href.indexOf("?") === -1 ? "?" : "&") + "s=" + ch;
+    if (src) href += (href.indexOf("?") === -1 ? "?" : "&") + "src=" + encodeURIComponent(src);
+    return href;
   }
   function decorate(root) {
     var links = (root || document).querySelectorAll('a[href^="/go/"]');
@@ -45,6 +50,7 @@
 
   function track(event, data) {
     data = data || {};
+    if (window.hub) { window.hub.track(event, { q: data.q, r: data.r, n: data.n, s: source() }); return; }
     var body = JSON.stringify({ e: event, q: data.q || "", r: data.r || "", s: source() || "" });
     try {
       if (navigator.sendBeacon) navigator.sendBeacon("/api/event", new Blob([body], { type: "text/plain" }));

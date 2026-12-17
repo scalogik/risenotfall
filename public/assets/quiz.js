@@ -1,6 +1,7 @@
 /* Rise Not Fall quiz engine. One engine, quizzes defined as data.
    The page holds the quiz in <script type="application/json" id="quiz-def">.
-   Answers never leave the browser: only anonymous start/complete counts are sent (see site.js).
+   Answers never leave the browser: only anonymous counts are sent (see site.js): quiz started,
+   question number reached (for drop-off), completed, and the result name.
 
    Quiz types
    - "archetype": options add points to named scores; "rules" pick a result; the visitor goes to its static page.
@@ -15,7 +16,7 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var state = { i: 0, answers: {} };
-  var overlay, opener, started = false;
+  var overlay, opener, started = false, stepped = {};
 
   function el(tag, attrs, html) {
     var n = document.createElement(tag);
@@ -128,6 +129,8 @@
   }
 
   function advance() {
+    // Drop-off per question: counts "question N answered" once per page load, never the answer.
+    if (!stepped[state.i]) { stepped[state.i] = true; RNF.track("quiz_step", { q: quiz.id, n: state.i + 1 }); }
     if (state.i < quiz.questions.length - 1) { state.i++; draw(); return; }
     finish();
   }

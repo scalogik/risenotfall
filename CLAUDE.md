@@ -21,6 +21,7 @@ risenotfall.com is a judgment-free erectile dysfunction (ED) site that earns thr
 - Schema changes go in numbered files in `migrations/` (`0001_name.sql`, `0002_name.sql`, ...). Never edit a migration that has been applied; add a new one. Tell the owner the exact SQL to run in the D1 **Console** (dashboard: Storage & databases → D1 → risenotfall-db → Console) until migrations are applied automatically.
 - API responses send `X-Robots-Tag: noindex` and `Cache-Control: no-store`. API URLs never go in the sitemap.
 - `GET /api/health` checks the database connection.
+- Analytics: anonymous daily counts also go to the private analytics hub (`scalogik/analytics-hub`) through the `HUB` service binding; see "Analytics hub" in `README.md`. `public/assets/hub.js` is a copy of the hub's `client/hub.js`: change it there first. Any new count must be anonymous (no IDs, answers, inputs, IPs or user agents) and described on the privacy page before it goes live.
 - Test locally before pushing Worker changes: `npx wrangler dev` (uses a local copy of the database, never production data).
 
 ### Newsletter (Amazon SES)

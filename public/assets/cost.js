@@ -1,7 +1,8 @@
 /* Rise Not Fall: ED medication cost calculator.
    The page ships with the starting table already rendered (site/cost/calc.mjs), so it works without
    this script. Here we show the form and re-render the same markup when an input changes.
-   Keep the markup and wording in step with site/cost/calc.mjs. Nothing is stored or sent. */
+   Keep the markup and wording in step with site/cost/calc.mjs. The inputs are never stored or sent;
+   the first change on a page only adds 1 to an anonymous "calculator used" daily count (site.js). */
 (function () {
   "use strict";
   var blocks = document.querySelectorAll("[data-calc]");
@@ -21,8 +22,13 @@
     var out = form.querySelector("output");
     form.hidden = false;
     form.addEventListener("submit", function (e) { e.preventDefault(); });
-    form.addEventListener("input", draw);
-    form.addEventListener("change", draw);
+    var used = false;
+    function changed() {
+      if (!used && window.RNF) { used = true; window.RNF.track("calc_use"); }
+      draw();
+    }
+    form.addEventListener("input", changed);
+    form.addEventListener("change", changed);
 
     function state() {
       return {

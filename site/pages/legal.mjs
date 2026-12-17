@@ -4,7 +4,7 @@ import { pageNode, crumbsNode, niceDate, ADDRESS_HTML } from "../layout.mjs";
 const BIZ = "Scalogik LLC";
 const EMAIL = `<a href="mailto:contact@risenotfall.com">contact@risenotfall.com</a>`;
 const STATE = "Wyoming";
-const UPDATED = "2026-12-15"; // bump when a policy changes
+const UPDATED = "2026-12-17"; // bump when a policy changes
 
 function legal(path, name, title, description, inner) {
   return {
@@ -82,7 +82,7 @@ ${ADDRESS_HTML}
       "Privacy policy: we collect very little | Rise Not Fall",
       "Rise Not Fall has no accounts, cookies or ad trackers. Quiz answers stay on your device. Here’s the little we do count, and what affiliate links pass on.",
       `
-<p class="callout lime"><strong>The short version:</strong> no accounts, no cookies, no ad pixels. Your quiz answers stay in your browser. We count anonymous daily totals (like “12 clicks to Hims from TikTok today”) that can’t be linked to you. If you sign up for the newsletter, we keep your email address until you unsubscribe.</p>
+<p class="callout lime"><strong>The short version:</strong> no accounts, no cookies, no ad pixels, no third-party analytics. Your quiz answers stay in your browser. We count anonymous daily totals (like “12 clicks to Hims from TikTok today”) that can’t be linked to you. If you sign up for the newsletter, we keep your email address until you unsubscribe.</p>
 <p>This policy covers risenotfall.com, run by ${BIZ} (“we”). Questions: ${EMAIL}, or write to us at:</p>
 ${ADDRESS_HTML}
 <h2>What stays in your browser</h2>
@@ -91,14 +91,20 @@ ${ADDRESS_HTML}
   <li>Your answers while you take a quiz, and your match-quiz answers so your matches still show if you reload the page.</li>
   <li>The name of your latest quiz result, so a result page knows it’s yours.</li>
   <li>A short tag for the social channel that sent you, such as “tt” for TikTok.</li>
+  <li>A short label for where this visit came from, such as “search:google”, “inapp:tiktok” or “direct”, and a note that the visit has already been counted. Your browser works the label out from the page that linked here; we receive only the label, never that page’s address.</li>
 </ul>
-<h2>What we count on our server</h2>
-<p>We keep anonymous daily totals in our database:</p>
+<h2 id="counts">What we count on our server</h2>
+<p>We keep anonymous daily totals. Each one is a number added to a row for that day, such as “visits from Google search that started on /compare: 14”. There is no record of individual visits. We count:</p>
 <ul>
-  <li><strong>Affiliate clicks</strong>, counted by day, service, channel, quiz or page, result and button position.</li>
-  <li><strong>Quiz activity</strong>: quizzes started and completed and result pages viewed, counted by day, quiz, result and channel.</li>
+  <li><strong>Visits</strong> (the first page you open in a browser tab), by where the visit came from (a channel tag, a TikTok or Instagram in-app browser, a search engine, another website’s name, or direct) and the page it started on.</li>
+  <li><strong>Visits by country and device type</strong>: the country code Cloudflare already sees for every request, and “mobile”, “tablet” or “desktop” worked out from your browser’s user agent at the moment of the visit. These are counted separately from the source and page, so the totals can’t be combined into a picture of one visit.</li>
+  <li><strong>Page views</strong>, by page address (without anything after “?” or “#”).</li>
+  <li><strong>Quiz activity</strong>: quizzes started, how many people reached each question number (not their answers), quizzes completed, and result pages viewed, by quiz, result name and source.</li>
+  <li><strong>Affiliate clicks</strong>, by service, the page the button was on, quiz, result, button position and source.</li>
+  <li><strong>Other uses</strong>: newsletter signups by page (a count only; your address is stored separately, see below), and uses of the cost calculator by page (not what you entered).</li>
 </ul>
-<p>These are just numbers. We don’t store IP addresses, device or browser details, quiz answers, or any identifier, so the totals can’t be linked to you or to each other.</p>
+<p>We don’t store IP addresses, user agents, quiz answers, calculator inputs, cookies or any identifier, so the totals can’t be linked to you or to each other. We don’t count unique visitors, returning visitors or time on page, because that would mean tracking you.</p>
+<p>The totals are kept in two databases we run on Cloudflare: this site’s own, and our central analytics database, which holds the same kind of totals for each of our websites so we can read them in one place. Our site’s server passes each count to it directly inside our Cloudflare account; your browser never connects to it, and nothing goes to Google, ad networks or any other third party. Your newsletter address is never sent to the analytics database.</p>
 <h2>What affiliate links pass on</h2>
 <p>Buttons marked Sponsored go through our own short link (/go/…) and then to the service’s affiliate network. The link carries five labels so we can see which pages are useful: channel, quiz or page, a short code for the quiz result (not its name), button position, and a random click number. It never includes your answers or anything that identifies you. Once you reach the service’s site, its own privacy policy applies, including to anything you give it when you sign up.</p>
 <h2>Hosting and security</h2>
@@ -117,7 +123,7 @@ ${ADDRESS_HTML}
 <p>Emails are sent through Amazon Simple Email Service (Amazon Web Services), which handles your address only to deliver them. If an email to you bounces permanently, or you mark one as spam, Amazon tells us and we delete your address. We don’t track whether you open our emails or which links you click. Links back to this site carry a short tag (<code>?s=em</code>) so we can count visits from email in the same anonymous daily totals as everything else.</p>
 <p>Every newsletter email has an unsubscribe link (and your mail app may show a one-tap unsubscribe button) that deletes your address from our list straight away, or you can email ${EMAIL} to be removed.</p>
 <h2>Analytics</h2>
-<p>We don’t use any analytics service or advertising pixels. If we add cookie-less analytics, we’ll update this page first and explain exactly what’s stored and why.</p>
+<p>We don’t use Google Analytics, any other third-party analytics service, or advertising pixels. Our own cookie-less counting is described above under <a href="#counts">What we count on our server</a>. If we change what we count, we’ll update this page first.</p>
 <h2>Your rights</h2>
 <p>US privacy laws, including state health-data laws such as Washington’s My Health My Data Act, give you rights over personal and consumer health data, such as access and deletion. Because we don’t collect data that identifies you, there is usually nothing to request, but you can contact us any time.</p>
 <h2>Children</h2>

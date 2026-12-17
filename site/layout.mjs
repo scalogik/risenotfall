@@ -116,7 +116,8 @@ export function render(p, ctx) {
   const graph = { "@context": "https://schema.org", "@graph": [orgNode(), ...(p.jsonld || [])] };
   const robots = ctx.prelaunch ? `<meta name="robots" content="noindex, nofollow">\n` : "";
   const current = (href) => (href === p.path ? ` aria-current="page"` : "");
-  const scripts = [`<script src="/assets/site.js?v=${ctx.v["site.js"]}" defer></script>`]
+  // hub.js (anonymous daily counts, see src/worker.js) must load before site.js, which uses window.hub.
+  const scripts = [`<script src="/assets/hub.js?v=${ctx.v["hub.js"]}" data-endpoint="/api/event" defer></script>`, `<script src="/assets/site.js?v=${ctx.v["site.js"]}" defer></script>`]
     .concat((p.scripts || []).map((s) => `<script src="/assets/${s}?v=${ctx.v[s]}" defer></script>`))
     .join("\n");
   const bodyAttrs = Object.entries(p.bodyData || {})

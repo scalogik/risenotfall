@@ -69,7 +69,7 @@ The same anonymous counts, plus page views, visit sources, country and device, q
 
 - `public/assets/hub.js` (copied from the hub repo's `client/hub.js`) loads before `site.js`. It works out the visit source once per tab (sessionStorage, no cookies) and sends a page view to `/api/event`.
 - `RNF.track()` in `site.js` sends through `window.hub`, so every event carries the page path and visit source.
-- `src/worker.js` passes events to the hub through the `HUB` service binding (`wrangler.jsonc`), along with the country code and user agent, which the hub reduces to "US" / "mobile" and never stores. `/go/` clicks are passed on too, with the page they came from.
+- `src/worker.js` passes events to the hub through the `HUB` service binding (`wrangler.jsonc`), along with the country code, user agent and network number (ASN). The hub reduces them to "US" / "mobile", drops bots and cloud data-centre traffic (counting only how many it dropped), and stores none of them. `/go/` clicks are passed on too, with the page they came from.
 - The D1 tables below keep working as before. The hub is where to read the numbers from now on.
 
 ### Reading the numbers

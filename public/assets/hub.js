@@ -1,5 +1,5 @@
-/* Copied from scalogik/analytics-hub client/hub.js (v1). Update it there first, then copy it here. */
-/* analytics-hub client (v1). Cookie-less, anonymous, about 2 KB.
+/* Copied from scalogik/analytics-hub client/hub.js (v2). Update it there first, then copy it here. */
+/* analytics-hub client (v2). Cookie-less, anonymous, about 2 KB.
    Copy this file into a site's static assets and load it before other scripts:
      <script src="/assets/hub.js" data-endpoint="/api/event" defer></script>
    It sends events to the site's OWN Worker (data-endpoint), which adds the site id and passes them
@@ -12,9 +12,12 @@
    - Sends one page view per page load, with the path only. The first one of the visit is flagged.
    - hub.track(event, props) for other events: quiz_start, quiz_step, quiz_complete, result_view,
      subscribe, calc_use, share. Props: q (quiz), r (result), n (question number), label (short code).
-   No cookies, no identifiers, no fingerprinting, nothing stored on a server but daily totals. */
+   No cookies, no identifiers, no fingerprinting, nothing stored on a server but daily totals.
+   Automated browsers (navigator.webdriver, set by Selenium, Puppeteer, Playwright...) send nothing. */
 (function () {
   "use strict";
+  // Automated browsers announce themselves; don't count them. hub.track() becomes a no-op.
+  if (navigator.webdriver) { window.hub = { track: function () {}, source: function () { return null; } }; return; }
   var me = document.currentScript;
   var endpoint = (me && me.getAttribute("data-endpoint")) || "/api/event";
   var tagParam = (me && me.getAttribute("data-tag-param")) || "s";

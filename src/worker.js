@@ -29,12 +29,15 @@ const SLUG = /^[a-z0-9-]{1,40}$/;
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|headless|lighthouse/i;
 const isBot = (request) => BOT.test(request.headers.get("User-Agent") || "");
 
-// Passes anonymous events to the analytics hub, which keeps only daily counts. The country code and user agent
-// go along only so the hub can tell "US" and "mobile" apart and skip bots; it stores neither, and never sees the IP.
+// Passes anonymous events to the analytics hub, which keeps only daily counts. The country code, user agent and
+// network number (ASN) go along only so the hub can tell "US" and "mobile" apart and filter out bots and
+// data-centre traffic; it stores none of them, and never sees the IP. Bot requests are passed on too, so the hub
+// can count how many it filtered; it never counts them as visits.
 // Without the binding (local dev without the hub, or before it's deployed) nothing is sent.
 function toHub(env, ctx, request, events) {
   if (!env.HUB) return;
-  const meta = { country: (request.cf && request.cf.country) || "", ua: request.headers.get("User-Agent") || "" };
+  const cf = request.cf || {};
+  const meta = { country: cf.country || "", ua: request.headers.get("User-Agent") || "", asn: cf.asn || 0 };
   ctx.waitUntil(Promise.resolve().then(() => env.HUB.record(HUB_SITE, events, meta)).catch((e) => console.error("hub failed", e.message)));
 }
 
@@ -83,6 +86,7 @@ async function go(request, env, ctx, url) {
     target = NETWORKS[aff.network](aff.link, { ...t, result: code, clickId: clickId() });
   }
 
+  toHub(env, ctx, request, [{ e: "click", provider: id, p: fromPath(request, url), q: t.quiz, r: t.result, pl: t.placement, s: t.channel === "none" ? "" : t.channel, src: q.get("src") || "" }]);
   if (env.DB && !isBot(request)) {
     ctx.waitUntil(
       env.DB.prepare(
@@ -94,7 +98,6 @@ async function go(request, env, ctx, url) {
         .run()
         .catch((e) => console.error("click count failed", e.message)),
     );
-    toHub(env, ctx, request, [{ e: "click", provider: id, p: fromPath(request, url), q: t.quiz, r: t.result, pl: t.placement, s: t.channel === "none" ? "" : t.channel, src: q.get("src") || "" }]);
   }
   return new Response(null, { status: 302, headers: { ...headers, Location: target } });
 }
@@ -137,8 +140,8 @@ const routes = {
     let d;
     try { d = JSON.parse(raw); } catch { return json({ error: "bad_request" }, 400); }
     if (!d || typeof d !== "object" || !HUB_EVENTS.includes(d.e)) return json({ error: "bad_request" }, 400);
+    toHub(env, ctx, request, [d]); // the hub filters bots itself (and counts them as filtered)
     if (isBot(request)) return new Response(null, { status: 204, headers: API_HEADERS });
-    toHub(env, ctx, request, [d]);
     if (!EVENTS.includes(d.e)) return new Response(null, { status: 204, headers: API_HEADERS });
     ctx.waitUntil(
       env.DB.prepare(

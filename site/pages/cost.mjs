@@ -2,10 +2,18 @@
 // Figures in the copy are computed from site/cost/prices.json and providers.json, so they always match the calculator.
 import { esc, ARROW, pageNode, crumbsNode, sourcesList, niceDate } from "../layout.mjs";
 import { newsletterForm } from "../newsletter.mjs";
-import { PRICES, DEFAULT_USES, buildOptions, calculator, calcSources, span, times, monthly, dollars, perDoseText } from "../cost/calc.mjs";
+import { PRICES, DEFAULT_USES, buildOptions, calculator, calcSources, span, times, monthly, dollars, perDoseText, quoteMoney, quoteText, quoteSentence, perTablet } from "../cost/calc.mjs";
 
 const UPDATED = "2026-12-17";
 const S = PRICES.sources;
+const PC = PRICES.pharmacyCheck;
+const RQ = Object.fromEntries(PRICES.retail.filter((r) => r.low).map((r) => [r.med, r]));
+const OQ = PRICES.otherQuotes;
+const pcRows = (col) => [...PC.rows].sort((a, b) => a[col] - b[col]);
+const pcList = (col) => {
+  const r = pcRows(col).map((x) => `${quoteMoney(x[col])} at ${x.name}`);
+  return `${r.slice(0, -1).join(", ")} and ${r.at(-1)}`;
+};
 const GUIDES = [
   ["/cost/viagra", "How much does Viagra cost?"],
   ["/cost/sildenafil", "How much does sildenafil cost?"],
@@ -145,7 +153,7 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
 <h2>What changes the price</h2>
 <ul>
 <li><strong>Brand or generic.</strong> Generic sildenafil and tadalafil are FDA-approved and contain the same active ingredients as Viagra and Cialis. Viagra’s patent ended in 2017 and generic Cialis arrived in 2018, which is why the generics are so much cheaper.</li>
-<li><strong>Where you buy.</strong> In eDrugstore’s December 2026 check, the same Viagra tablet cost ${dollars(R.via.perDose.low)} at the cheapest of five big pharmacies and ${dollars(R.via.perDose.high)} at the most expensive.</li>
+<li><strong>Where you buy.</strong> In ${PC.who}’s ${PC.month} check, the same Viagra tablet cost ${dollars(R.via.perDose.low)} at the cheapest of five big pharmacies and ${dollars(R.via.perDose.high)} at the most expensive.</li>
 <li><strong>Discount prices.</strong> Free discount cards and price-comparison sites can cut generic prices a lot. For tadalafil, the gap between the lowest discount price and the full cash price is tens of dollars a tablet.</li>
 <li><strong>How often you use it.</strong> As-needed treatment costs per dose, so the bill follows how often you use it. Daily treatment is 30 doses a month, which can still cost less with cheap generic tablets. Which one suits you is a clinician’s call.</li>
 <li><strong>Compounded products.</strong> Several online services sell compounded tablets, chews and mixes. They are not FDA-approved and are not the same as Viagra, Cialis or their generics. The calculator labels them and can hide them.</li>
@@ -153,9 +161,9 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
 <h2>Does insurance cover ED medication?</h2>
 <p>Usually not. Healthline notes that most insurance plans, Medicare included, don’t usually cover ED medication, though some Medicare Part C and Part D plans may cover some generics. Ask your plan before you rely on it. The prices here are what you pay without insurance.</p>`,
         faq: [
-          ["What is the cheapest ED medication?", `Generic sildenafil is usually the cheapest per dose. In December 2026 it cost ${dose(R.sil)} a tablet at five big US pharmacies, without insurance. You still need a prescription.`],
+          ["What is the cheapest ED medication?", `Generic sildenafil is usually the cheapest per dose. In ${PC.month} it cost ${dose(R.sil)} a tablet at five big US pharmacies, without insurance. You still need a prescription.`],
           ["Is it cheaper to buy ED medication online?", `Not per dose: the cheapest pharmacies charge less. Online services cost more per dose but include the online visit and delivery, which a pharmacy price doesn’t. Use the calculator to compare both at your usage.`],
-          ["Why do prices differ so much between pharmacies?", `Pharmacies set their own cash prices. For brand Viagra, the five pharmacies eDrugstore checked ranged from ${dollars(R.via.perDose.low)} to ${dollars(R.via.perDose.high)} a tablet in December 2026.`],
+          ["Why do prices differ so much between pharmacies?", `Pharmacies set their own cash prices. For brand Viagra, the five pharmacies ${PC.who} checked ranged from ${dollars(R.via.perDose.low)} to ${dollars(R.via.perDose.high)} a tablet in ${PC.month}.`],
           ["How often are these prices checked?", `We checked every price on ${checked}. Online service prices are re-checked when we update our comparisons. Each seller sets the final price.`],
         ],
       }),
@@ -171,7 +179,7 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
       h1: "How much does Viagra cost?",
       lead: "Brand-name Viagra is one of the most expensive ways to treat ED. Here’s what it costs a tablet, a month and a year, and how much the generic saves.",
       short: [
-        `Brand Viagra costs about <strong>${dose(R.via)}</strong> a tablet at big US pharmacies without insurance (December 2026).`,
+        `Brand Viagra costs about <strong>${dose(R.via)}</strong> a tablet at big US pharmacies without insurance (${PC.month}).`,
         `Through Hims, brand Viagra is about <strong>${dose(H.via)}</strong> a dose.`,
         `Generic sildenafil has the same active ingredient and costs about <strong>${dose(R.sil)}</strong> a tablet at the same pharmacies.`,
         `At ${n} times a month, that’s about <strong>${month(R.via)}</strong> a month for brand Viagra vs <strong>${month(R.sil)}</strong> for generic sildenafil.`,
@@ -182,20 +190,16 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
       sources: srcs(["edrugstore-viagra", "drugs-viagra", "hims-viagra", "healthline-viagra", "healthline-insurance", "cliniclayer-sildenafil"], ["viagra", "sildenafil"]),
       body: `
 <h2>Viagra prices at big US pharmacies</h2>
-<p>eDrugstore checked the cash price of Viagra 100 mg at five big pharmacies in December 2026. These are prices without insurance, before the cost of the visit for a prescription.</p>
+<p>${PC.who} checked the cash price of Viagra 100 mg at five big pharmacies in ${PC.month}. These are prices without insurance, before the cost of the visit for a prescription.</p>
 <div class="table-scroll" role="region" aria-label="Viagra 100 mg price per tablet by pharmacy" tabindex="0">
 <table class="price-table">
 <thead><tr><th scope="col">Pharmacy</th><th scope="col">Viagra 100 mg</th><th scope="col">Generic sildenafil 100 mg</th></tr></thead>
 <tbody>
-<tr><th scope="row">Amazon</th><td>$58.13</td><td>$0.57</td></tr>
-<tr><th scope="row">Costco</th><td>$59.30</td><td>$0.90</td></tr>
-<tr><th scope="row">Walmart</th><td>$91.32</td><td>$1.59</td></tr>
-<tr><th scope="row">CVS / Target</th><td>$91.82</td><td>$2.53</td></tr>
-<tr><th scope="row">Walgreens</th><td>$94.07</td><td>$1.93</td></tr>
+${pcRows("viagra").map((x) => `<tr><th scope="row">${esc(x.name)}</th><td>${quoteMoney(x.viagra)}</td><td>${quoteMoney(x.sildenafil)}</td></tr>`).join("\n")}
 </tbody>
 </table>
 </div>
-<p class="note">Price per tablet. Source: eDrugstore, December 2026. Drugs.com lists brand Viagra at about $85.66 a tablet.</p>
+<p class="note">Price per tablet. Source: ${PC.who}, ${PC.month}. ${OQ.drugsViagra.who} lists brand Viagra at about ${quoteMoney(OQ.drugsViagra.price)} a tablet.</p>
 <p>Two things stand out. Where you buy matters: the cheapest pharmacy charged about ${dollars(R.via.perDose.high - R.via.perDose.low)} less a tablet than the most expensive. And the generic costs a tiny fraction of the brand everywhere.</p>
 <h2>Why Viagra costs so much more than sildenafil</h2>
 <p>Viagra is Pfizer’s brand of sildenafil. Its patent ended in 2017, and since then other makers have sold FDA-approved generic sildenafil with the same active ingredient. Competition pushed the generic price down to a dollar or two a tablet, while the brand kept its price.</p>
@@ -213,7 +217,7 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
 <li><strong>Buy only from licensed US pharmacies.</strong> Very cheap “Viagra” from unverified websites can be fake.</li>
 </ul>`,
       faq: [
-        ["How much is one Viagra pill?", `About ${dose(R.via)} for a 100 mg tablet at big US pharmacies in December 2026, without insurance. Through Hims it was about ${dose(H.via)} a dose.`],
+        ["How much is one Viagra pill?", `About ${dose(R.via)} for a 100 mg tablet at big US pharmacies in ${PC.month}, without insurance. Through Hims it was about ${dose(H.via)} a dose.`],
         ["Is generic sildenafil the same as Viagra?", "It has the same active ingredient, sildenafil, and is FDA-approved. Your clinician can tell you whether it’s right for you."],
         ["Is BlueChew the same as Viagra?", "No. BlueChew sells compounded tablets. Compounded products are made by pharmacies for individual patients and are not FDA-approved, so they are not the same as Viagra or generic sildenafil."],
         ["Why is Viagra so expensive?", "It’s the brand-name version. Generic sildenafil arrived after the patent ended in 2017 and costs far less, but the brand kept a high price."],
@@ -230,7 +234,7 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
       h1: "How much does sildenafil cost?",
       lead: "Generic sildenafil is the cheapest way to get the active ingredient in Viagra. Here’s what it costs at pharmacies and online, a dose and a month.",
       short: [
-        `At big US pharmacies, generic sildenafil 100 mg costs about <strong>${dose(R.sil)}</strong> a tablet without insurance (December 2026).`,
+        `At big US pharmacies, generic sildenafil 100 mg costs about <strong>${dose(R.sil)}</strong> a tablet without insurance (${PC.month}).`,
         `Online, Hims lists FDA-approved generic sildenafil at <strong>${dose(himsSil)}</strong> a dose, with the online visit included.`,
         `BlueChew’s compounded sildenafil is <strong>${dose(bcSil)}</strong> a dose. It’s compounded, so not FDA-approved.`,
         `At ${n} times a month: about <strong>${month(R.sil)}</strong> a month at a pharmacy or <strong>${month(himsSil)}</strong> through Hims.`,
@@ -241,7 +245,7 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
       sources: srcs(["edrugstore-viagra", "drugs-sildenafil", "hims-sildenafil", "healthline-insurance", "cliniclayer-sildenafil"], ["sildenafil"], ["bluechew"]),
       body: `
 <h2>Sildenafil prices at big US pharmacies</h2>
-<p>In eDrugstore’s December 2026 check of five big pharmacies, a 100 mg tablet of generic sildenafil cost $0.57 at Amazon, $0.90 at Costco, $1.59 at Walmart, $1.93 at Walgreens and $2.53 at CVS / Target. These are cash prices without insurance, before the visit for a prescription.</p>
+<p>In ${PC.who}’s ${PC.month} check of five big pharmacies, a 100 mg tablet of generic sildenafil cost ${pcList("sildenafil")}. These are cash prices without insurance, before the visit for a prescription.</p>
 <p>Drugs.com shows the same pattern: buying more tablets at once usually lowers the price per tablet, and the 100 mg tablet often costs about the same as lower strengths. Your clinician decides the strength; the price shouldn’t.</p>
 <h2>Sildenafil vs Viagra: same ingredient, very different price</h2>
 <p>Sildenafil is the active ingredient in Viagra. Since Viagra’s patent ended in 2017, FDA-approved generic sildenafil has been sold by many makers, and the price fell to a dollar or two a tablet. Brand Viagra still costs about ${dose(R.via)} a tablet at the same pharmacies. See <a href="/cost/viagra">how much Viagra costs</a>.</p>
@@ -252,7 +256,7 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
 <h2>Does insurance cover sildenafil?</h2>
 <p>Often not for ED. Healthline notes that most insurance plans, Medicare included, don’t usually cover ED medication, though some Medicare Part C and Part D plans may cover some generic versions. At a dollar or two a tablet, many people simply pay cash.</p>`,
       faq: [
-        ["How much is one sildenafil pill?", `About ${dose(R.sil)} for a 100 mg tablet at big US pharmacies in December 2026, without insurance. Online, Hims lists ${dose(himsSil)} a dose.`],
+        ["How much is one sildenafil pill?", `About ${dose(R.sil)} for a 100 mg tablet at big US pharmacies in ${PC.month}, without insurance. Online, Hims lists ${dose(himsSil)} a dose.`],
         ["Is sildenafil cheaper than Viagra?", `Much cheaper. At the same five pharmacies, brand Viagra cost ${dose(R.via)} a tablet and generic sildenafil ${dose(R.sil)}.`],
         ["Do I need a prescription for sildenafil?", "Yes, in the US. A licensed clinician has to decide whether it’s safe and right for you, in person or through an online visit."],
         ["Is compounded sildenafil the same as generic sildenafil?", "No. Compounded products are not FDA-approved. Generic sildenafil is FDA-approved."],
@@ -280,8 +284,8 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
       sources: srcs(["goodrx-cialis", "mnt-cialis", "ro-cialis", "medfinder-cialis", "hims-cialis", "healthline-insurance"], ["cialis", "cialis-daily", "tadalafil", "tadalafil-daily"]),
       body: `
 <h2>Cialis prices at US pharmacies</h2>
-<p>For daily Cialis 5 mg, Medical News Today reported Optum Perks prices from $292 for 30 tablets at Walmart, and GoodRx puts the price without insurance at about $452. That’s about ${dose(R.ciaD)} a tablet.</p>
-<p>For as-needed Cialis 20 mg, the figures we found don’t agree: Medfinder puts 30 tablets at about $560, while Ro lists up to $83 a tablet without insurance. We show that as an approximate range, ${dose(R.cia)} a tablet. Ask two or three pharmacies for a quote before you buy.</p>
+<p>For daily Cialis 5 mg, ${quoteSentence(RQ["cialis-daily"].low)}, and ${quoteSentence(RQ["cialis-daily"].high)}. That’s about ${dose(R.ciaD)} a tablet.</p>
+<p>For as-needed Cialis 20 mg, the figures we found don’t agree: ${quoteSentence(RQ.cialis.low)}, while ${quoteSentence(RQ.cialis.high)}. We show that as an approximate range, ${dose(R.cia)} a tablet. Ask two or three pharmacies for a quote before you buy.</p>
 <h2>As-needed or daily: how the cost adds up</h2>
 <p>As-needed Cialis costs per dose, so your bill follows how often you use it: at ${n} doses a month, roughly ${month(R.cia)}. Daily Cialis is 30 low-dose tablets a month whether you have sex or not: about ${month(R.ciaD)} at a pharmacy. Which one is right for you is a clinician’s decision; the calculator shows what each would cost.</p>
 <h2>Cialis vs generic tadalafil</h2>
@@ -324,8 +328,8 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
 <h2>Tadalafil prices at US pharmacies</h2>
 <p>Generic tadalafil prices vary more than almost any other ED medicine, because the gap between discount prices and full cash prices is huge:</p>
 <ul>
-<li><strong>Daily 5 mg:</strong> Drugs.com lists 30 tablets from $9.70. GoodRx puts the same 30 tablets at $172.22 without a coupon. That’s ${dose(R.tadD)} a tablet.</li>
-<li><strong>As-needed 20 mg:</strong> Drugs.com lists 60 tablets at $77.83, about $1.30 each. SingleCare’s average cash price without a discount card is about $1,542 for 30. That’s ${dose(R.tad)} a tablet.</li>
+<li><strong>Daily 5 mg:</strong> ${RQ["tadalafil-daily"].low.who} lists ${quoteText(RQ["tadalafil-daily"].low)} (${RQ["tadalafil-daily"].low.what}). ${RQ["tadalafil-daily"].high.who} shows ${quoteText(RQ["tadalafil-daily"].high)} (${RQ["tadalafil-daily"].high.what}). That’s ${dose(R.tadD)} a tablet.</li>
+<li><strong>As-needed 20 mg:</strong> ${RQ.tadalafil.low.who} lists ${quoteText(RQ.tadalafil.low)} (${RQ.tadalafil.low.what}), about ${quoteMoney(perTablet(RQ.tadalafil.low))} each. ${RQ.tadalafil.high.who} shows ${quoteText(RQ.tadalafil.high)} (${RQ.tadalafil.high.what}). That’s ${dose(R.tad)} a tablet.</li>
 </ul>
 <p>The lesson: never pay the first price you’re quoted for generic tadalafil. Compare pharmacies and check a free discount card or price-comparison site before you fill the prescription.</p>
 <h2>Daily or as-needed: when does daily cost less?</h2>
@@ -338,7 +342,7 @@ ${row("Cialis daily (brand)", month(R.ciaD), month(H.ciaD), "/cost/cialis")}
 <p>For ED, often not: Healthline notes that most plans, Medicare included, don’t usually cover ED medication, though some Medicare plans may cover some generics. Daily tadalafil is also used for an enlarged prostate, which plans may treat differently. Ask your plan.</p>`,
         faq: [
           ["How much is one tadalafil pill?", `About ${dose(R.tadD)} for a 5 mg daily tablet and ${dose(R.tad)} for a 20 mg tablet at US pharmacies, from discount prices to full cash price.`],
-          ["Is tadalafil cheaper than sildenafil?", `Per tablet at the cheapest pharmacies they’re close: sildenafil 100 mg cost ${dose(R.sil)} in December 2026. Tadalafil’s full cash prices can be much higher, so compare before you buy.`],
+          ["Is tadalafil cheaper than sildenafil?", `Per tablet at the cheapest pharmacies they’re close: sildenafil 100 mg cost ${dose(R.sil)} in ${PC.month}. Tadalafil’s full cash prices can be much higher, so compare before you buy.`],
           ["Is daily tadalafil cheaper than as-needed?", `At Hims’s prices, daily costs about the same once you’d use as-needed tadalafil more than about ${lowUses} to ${highUses} times a month. Your clinician decides which is right for you.`],
           ["Is compounded tadalafil the same as generic tadalafil?", "No. Compounded products are not FDA-approved. Generic tadalafil is FDA-approved."],
         ],

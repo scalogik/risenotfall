@@ -9,6 +9,34 @@ import { esc } from "../layout.mjs";
 export const PRICES = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "prices.json"), "utf8"));
 export const DEFAULT_USES = 4;
 
+// Catches mistakes in prices.json before they reach a page (the build, and so the deploy, stops).
+(function validate(P) {
+  const bad = (m) => { throw new Error(`site/cost/prices.json: ${m}`); };
+  const num = (v, where) => { if (typeof v !== "number" || !(v > 0)) bad(`${where} must be a positive number`); };
+  const srcOk = (id, where) => { if (!P.sources[id]) bad(`${where}: source "${id}" is not in "sources"`); };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(P.checked)) bad(`"checked" must be YYYY-MM-DD`);
+  if (!/^[A-Z][a-z]+ \d{4}$/.test(P.pharmacyCheck.month)) bad(`pharmacyCheck.month must look like "December 2026"`);
+  srcOk(P.pharmacyCheck.source, "pharmacyCheck");
+  if (P.pharmacyCheck.rows.length < 3) bad("pharmacyCheck needs at least 3 pharmacies");
+  for (const r of P.pharmacyCheck.rows) { num(r.viagra, `pharmacyCheck ${r.name} viagra`); num(r.sildenafil, `pharmacyCheck ${r.name} sildenafil`); }
+  for (const r of P.retail) {
+    if (!P.meds[r.med]) bad(`retail: unknown med "${r.med}"`);
+    if (r.fromPharmacyCheck) continue;
+    for (const side of ["low", "high"]) {
+      const q = r[side];
+      if (!q) bad(`retail ${r.med}: missing "${side}"`);
+      num(q.price, `retail ${r.med} ${side}.price`); num(q.qty, `retail ${r.med} ${side}.qty`);
+      if (!q.who || !q.what) bad(`retail ${r.med} ${side}: needs "who" and "what"`);
+      srcOk(q.source, `retail ${r.med} ${side}`);
+    }
+    if (r.low.price / r.low.qty > r.high.price / r.high.qty) bad(`retail ${r.med}: low per tablet is above high`);
+  }
+  for (const [k, q] of Object.entries(P.otherQuotes)) { num(q.price, `otherQuotes ${k}`); srcOk(q.source, `otherQuotes ${k}`); }
+  for (const b of P.brandOnline) { num(b.perDose.low, `brandOnline ${b.med}`); if (b.perDose.high < b.perDose.low) bad(`brandOnline ${b.med}: high below low`); b.sources.forEach((id) => srcOk(id, `brandOnline ${b.med}`)); }
+  for (const [pid, meds] of Object.entries(P.providerOverrides)) for (const [m, o] of Object.entries(meds)) { num(o.low, `providerOverrides ${pid} ${m}`); if (o.high < o.low) bad(`providerOverrides ${pid} ${m}: high below low`); o.sources.forEach((id) => srcOk(id, `providerOverrides ${pid} ${m}`)); }
+  for (const [id, s] of Object.entries(P.sources)) if (!s.title || !/^https:\/\//.test(s.url)) bad(`source "${id}" needs a title and an https url`);
+})(PRICES);
+
 const TYPE = {
   retail: { where: "Retail pharmacy, cash price" },
   "brand-online": {},
@@ -23,7 +51,8 @@ export function buildOptions(ctx) {
   const out = [];
   const src = (ids) => ids.map((id) => P.sources[id]).filter(Boolean);
   for (const r of P.retail) {
-    out.push({ med: r.med, type: "retail", name: r.name, where: TYPE.retail.where, perDose: r.perDose, note: r.note, brand: P.meds[r.med].kind === "brand", sources: src(r.sources) });
+    const { perDose, note, sources } = retailPrice(r);
+    out.push({ med: r.med, type: "retail", name: r.name, where: TYPE.retail.where, perDose, note, brand: P.meds[r.med].kind === "brand", sources: src(sources) });
   }
   for (const b of P.brandOnline) {
     const pr = ctx.provider(b.provider);
@@ -46,6 +75,36 @@ export function buildOptions(ctx) {
     }
   }
   return out;
+}
+
+// ---------- retail prices ----------
+// A quote is { price, qty, who, what, source }: `price` for `qty` tablets.
+export const perTablet = (q) => Math.round((q.price / q.qty) * 100) / 100;
+export const quoteMoney = (n) => (n >= 100 ? `$${Math.round(n).toLocaleString("en-US")}` : `$${Number.isInteger(n) ? n : n.toFixed(2)}`);
+// "Ro’s top price without insurance is $83 a tablet (reported by X)"
+export const quoteSentence = (q) => `${q.who}${/s$/.test(q.who) ? "’" : "’s"} ${q.what} is ${quoteText(q)}${q.via ? ` (reported by ${q.via})` : ""}`;
+export const quoteText = (q) => (q.qty === 1 ? `${quoteMoney(q.price)} a tablet` : `${q.qty} tablets for ${quoteMoney(q.price)}`);
+
+// Per-tablet range, note and sources for a retail row: from the pharmacy check table or from a low and a high quote.
+export function retailPrice(r) {
+  const P = PRICES;
+  if (r.fromPharmacyCheck) {
+    const pc = P.pharmacyCheck;
+    const rows = [...pc.rows].sort((a, b) => a[r.fromPharmacyCheck] - b[r.fromPharmacyCheck]);
+    const vals = rows.map((x) => x[r.fromPharmacyCheck]);
+    const names = rows.map((x) => x.name);
+    return {
+      perDose: { low: Math.min(...vals), high: Math.max(...vals) },
+      note: `Cash price per tablet at ${names.slice(0, -1).join(", ")} and ${names.at(-1)} (lowest to highest), ${pc.month}.`,
+      sources: [pc.source],
+    };
+  }
+  const side = (label, q) => `${label}: ${q.who}${q.via ? ` (via ${q.via})` : ""}, ${q.what}, ${quoteText(q)}.`;
+  return {
+    perDose: { low: perTablet(r.low), high: perTablet(r.high) },
+    note: `${r.approximate ? "Approximate: sources disagree. " : ""}${side("Low end", r.low)} ${side("High end", r.high)}`,
+    sources: [r.low.source, r.high.source],
+  };
 }
 
 // ---------- formatting and estimates (mirrored in public/assets/cost.js) ----------

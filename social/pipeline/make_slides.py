@@ -36,9 +36,12 @@ def wrap(d, text, f, maxw):
 def foot_y(h): return h - (440 if h == 1920 else 80)
 
 
+SHOW_URL = True  # set per carousel with "show_url": false
+
+
 def footer(d, h, idx, total, dark):
     f = inter(30); c = (190, 190, 190) if dark else (150, 150, 150); y = foot_y(h)
-    d.text((80, y), "risenotfall.com", font=f, fill=c)
+    if SHOW_URL: d.text((80, y), "risenotfall.com", font=f, fill=c)
     t = f"{idx}/{total}"; d.text((W - 80 - d.textlength(t, font=f), y), t, font=f, fill=c)
 
 
@@ -152,6 +155,7 @@ def end(e, h, top, bot, total):
 
 
 def build(c, out):
+    global SHOW_URL; SHOW_URL = c.get("show_url", True)
     total = len(c["items"]) + 2
     for plat, (h, top, bot) in SIZES.items():
         od = os.path.join(out, c["id"], plat); os.makedirs(od, exist_ok=True)

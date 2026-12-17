@@ -47,7 +47,8 @@
    "cta_tiktok": "QUIZ IN BIO",
    "cta_instagram": "LINK IN BIO",
    "note": "Sources: NHS, NIDDK (NIH). General information, not medical advice."
-  }
+  },
+  "show_url": false
  },
  {
   "id": "C02 Things men fix first",
@@ -92,7 +93,8 @@
    "cta_tiktok": "QUIZ IN BIO",
    "cta_instagram": "LINK IN BIO",
    "note": "Free. Two minutes. Rise. Not fall."
-  }
+  },
+  "show_url": false
  },
  {
   "id": "C03 Nerves or plumbing",
@@ -169,6 +171,7 @@
    "cta_tiktok": "QUIZ IN BIO",
    "cta_instagram": "LINK IN BIO",
    "note": "No email needed to see your result. General information, not a diagnosis."
-  }
+  },
+  "show_url": false
  }
 ]

@@ -3,7 +3,7 @@
 // To connect a provider, paste its tracking link from the network dashboard into `link`
 // and set `network` to "katalys" or "everflow". Both networks take sub-IDs as sub1–sub5:
 //   sub1 channel (tt, ig, fb, rd, qa, yt or "none")
-//   sub2 quiz or page (physical-or-mental, find-your-match, compare, vs)
+//   sub2 quiz or page (physical-or-mental, find-your-match, compare, vs, cost)
 //   sub3 result, as a short code (see RESULT_CODES below), so no health label reaches the network
 //   sub4 placement (result-1, match-2, table, card...)
 //   sub5 random click ID (no personal data)
@@ -19,7 +19,7 @@ export const AFFILIATES = {
 };
 
 // Where a click can come from (sub2).
-export const QUIZZES = ["physical-or-mental", "find-your-match", "performance", "performance-anxiety", "compare", "vs", "hub"];
+export const QUIZZES = ["physical-or-mental", "find-your-match", "performance", "performance-anxiety", "compare", "vs", "hub", "cost"];
 
 // Result names are mapped to neutral codes before they leave the site (sub3).
 // Keep codes stable once live: sales reports use them. Match-quiz results are product IDs,

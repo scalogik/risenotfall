@@ -45,6 +45,7 @@ const NAV = [
   ["/quiz/find-your-match#start", "Which service fits me?", "mobile"],
   ["/#quizzes", "Quizzes", "desktop"],
   ["/compare", "Compare"],
+  ["/cost", "Prices"],
   ["/how-we-rank", "How we rank"],
   ["/about", "About", "mobile"],
 ];
@@ -55,6 +56,7 @@ const FOOT_NAV = [
   ["/quiz/performance-anxiety#start", "Beat the nerves quiz"],
   ["/quiz/find-your-match#start", "Which service fits me? quiz"],
   ["/compare", "Compare services"],
+  ["/cost", "ED medication cost calculator"],
   ["/how-we-rank", "How we rank"],
   ["/about", "About"],
   ["/contact", "Contact"],

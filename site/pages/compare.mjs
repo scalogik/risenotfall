@@ -109,6 +109,13 @@ ${rows}
     <div class="grid grid-2">
 ${VS.map((x) => `      <a class="row-link" href="/compare/${x.slug}"><span><span class="t">${esc(x.h1)}</span><span class="d">${esc(x.card || "Price per dose, speed, format and FDA status, with a pick for every type of buyer.")}</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>`).join("\n")}
     </div>
+    <h2 style="margin-top:28px">What it costs</h2>
+    <div class="grid grid-2">
+      <a class="row-link" href="/cost"><span><span class="t">ED medication cost calculator</span><span class="d">Monthly cost at your usage, pharmacy vs online, cheapest first.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
+      <a class="row-link" href="/cost/viagra"><span><span class="t">How much does Viagra cost?</span><span class="d">Brand Viagra vs generic sildenafil, a tablet and a month.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
+      <a class="row-link" href="/cost/cialis"><span><span class="t">How much does Cialis cost?</span><span class="d">As-needed and daily Cialis, and what the generic saves.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
+      <a class="row-link" href="/cost/tadalafil"><span><span class="t">How much does tadalafil cost?</span><span class="d">Generic Cialis prices, discount vs full cash price.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
+    </div>
   </div>
 </section>
 <section class="section">

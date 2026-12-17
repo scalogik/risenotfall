@@ -1,0 +1,106 @@
+{
+  "_about": "Prices for the /cost calculator pages, beyond what public/data/providers.json holds: retail pharmacy cash prices and brand-name prices at telehealth services. Telehealth generic and compounded prices come from providers.json. Every figure needs a source in `sources`. Re-check before changing `checked`. Per-dose figures are US dollars per tablet or dose. After editing, run: node scripts/build-pages.mjs",
+  "checked": "2026-12-17",
+  "meds": {
+    "sildenafil": { "label": "Sildenafil (generic Viagra)", "short": "generic sildenafil", "active": "sildenafil", "kind": "generic", "dosing": "as-needed", "page": "/cost/sildenafil" },
+    "viagra": { "label": "Viagra (brand)", "short": "brand Viagra", "active": "sildenafil", "kind": "brand", "dosing": "as-needed", "page": "/cost/viagra", "generic": "sildenafil" },
+    "tadalafil": { "label": "Tadalafil as needed (generic Cialis)", "short": "generic tadalafil", "active": "tadalafil", "kind": "generic", "dosing": "as-needed", "page": "/cost/tadalafil" },
+    "tadalafil-daily": { "label": "Tadalafil daily (generic Cialis)", "short": "generic tadalafil", "active": "tadalafil", "kind": "generic", "dosing": "daily", "page": "/cost/tadalafil" },
+    "cialis": { "label": "Cialis as needed (brand)", "short": "brand Cialis", "active": "tadalafil", "kind": "brand", "dosing": "as-needed", "page": "/cost/cialis", "generic": "tadalafil" },
+    "cialis-daily": { "label": "Cialis daily (brand)", "short": "brand Cialis", "active": "tadalafil", "kind": "brand", "dosing": "daily", "page": "/cost/cialis", "generic": "tadalafil-daily" }
+  },
+  "retail": [
+    {
+      "med": "sildenafil",
+      "name": "Generic sildenafil 100 mg",
+      "perDose": { "low": 0.57, "high": 2.53 },
+      "note": "Cash price per tablet at Amazon, Costco, Walmart, Walgreens and CVS (lowest to highest), December 2026.",
+      "sources": ["edrugstore-viagra"]
+    },
+    {
+      "med": "viagra",
+      "name": "Viagra 100 mg",
+      "perDose": { "low": 58.13, "high": 94.07 },
+      "note": "Cash price per tablet at Amazon, Costco, Walmart, CVS and Walgreens (lowest to highest), December 2026.",
+      "sources": ["edrugstore-viagra"]
+    },
+    {
+      "med": "tadalafil",
+      "name": "Generic tadalafil 20 mg",
+      "perDose": { "low": 1.3, "high": 51.4 },
+      "note": "The low end is the Drugs.com cash price for 60 tablets; the high end is SingleCare’s average cash price with no discount card (30 tablets for about $1,542).",
+      "sources": ["drugs-tadalafil", "singlecare-tadalafil"]
+    },
+    {
+      "med": "tadalafil-daily",
+      "name": "Generic tadalafil 5 mg",
+      "perDose": { "low": 0.32, "high": 5.74 },
+      "note": "The low end is the Drugs.com cash price for 30 tablets ($9.70); the high end is GoodRx’s figure with no coupon (30 tablets for $172.22).",
+      "sources": ["drugs-tadalafil", "goodrx-cialis"]
+    },
+    {
+      "med": "cialis",
+      "name": "Cialis 20 mg",
+      "perDose": { "low": 18.67, "high": 83 },
+      "note": "Approximate: sources disagree. Medfinder puts 30 tablets at about $560; Ro lists up to $83 a tablet without insurance.",
+      "sources": ["medfinder-cialis", "ro-cialis"]
+    },
+    {
+      "med": "cialis-daily",
+      "name": "Cialis 5 mg",
+      "perDose": { "low": 9.73, "high": 15.07 },
+      "note": "30 tablets for $292 at Walmart (Optum Perks, via Medical News Today) up to about $452 without insurance (GoodRx).",
+      "sources": ["mnt-cialis", "goodrx-cialis"]
+    }
+  ],
+  "brandOnline": [
+    {
+      "med": "viagra",
+      "provider": "hims",
+      "name": "Viagra (brand) through Hims",
+      "perDose": { "low": 136, "high": 139 },
+      "note": "Hims lists $136 a dose; Healthline reported $139.",
+      "sources": ["hims-landing", "healthline-viagra"]
+    },
+    {
+      "med": "cialis",
+      "provider": "hims",
+      "name": "Cialis (brand) through Hims",
+      "perDose": { "low": 32, "high": 32 },
+      "note": "Hims lists $32 a dose.",
+      "sources": ["hims-landing"]
+    },
+    {
+      "med": "cialis-daily",
+      "provider": "hims",
+      "name": "Cialis daily (brand) through Hims",
+      "perDose": { "low": 31.93, "high": 31.93 },
+      "note": "Hims lists $958 a month.",
+      "sources": ["hims-sildenafil"]
+    }
+  ],
+  "providerOverrides": {
+    "hims-tad": {
+      "tadalafil": { "low": 8, "high": 9.5, "note": "Hims lists as-needed tadalafil at $8–$9.50 a dose (4 or 10 doses).", "sources": ["hims-cialis"] },
+      "tadalafil-daily": { "low": 1, "high": 2.63, "note": "Approximate: Medical News Today reported about $1 a dose; Hims’s own page says $79 for 30 days.", "sources": ["mnt-cialis", "hims-cialis"] }
+    }
+  },
+  "sources": {
+    "edrugstore-viagra": { "title": "eDrugstore: Viagra and sildenafil prices at CVS / Target, December 2026 (also covers Walgreens, Walmart, Costco and Amazon)", "url": "https://www.edrugstore.com/blog/cvs-target-viagra-prices/" },
+    "drugs-sildenafil": { "title": "Drugs.com: sildenafil price guide", "url": "https://www.drugs.com/price-guide/sildenafil" },
+    "drugs-viagra": { "title": "Drugs.com: Viagra price guide", "url": "https://www.drugs.com/price-guide/viagra" },
+    "drugs-tadalafil": { "title": "Drugs.com: tadalafil price guide", "url": "https://www.drugs.com/price-guide/tadalafil" },
+    "singlecare-tadalafil": { "title": "SingleCare: tadalafil prices", "url": "https://amp.singlecare.com/prescription/tadalafil" },
+    "goodrx-cialis": { "title": "GoodRx: 5 ways to save on Cialis (updated May 18, 2026)", "url": "https://www.goodrx.com/blog/cialis-too-expensive-how-to-save-on-generic/" },
+    "medfinder-cialis": { "title": "Medfinder: how to save money on Cialis in 2026", "url": "https://www.medfinder.com/blog/how-to-save-money-on-cialis-coupons-discounts-patient-assistance" },
+    "ro-cialis": { "title": "Ro: how much does Cialis cost?", "url": "https://ro.co/erectile-dysfunction/cialis-cost" },
+    "mnt-cialis": { "title": "Medical News Today: buying Cialis online (Optum Perks prices)", "url": "https://www.medicalnewstoday.com/articles/cialis-online" },
+    "hims-landing": { "title": "Hims: ED treatment prices", "url": "https://get.forhims.com/consult-start-trusted-ed-medication-d" },
+    "hims-sildenafil": { "title": "Hims: sildenafil (generic for Viagra)", "url": "https://www.hims.com/erectile-dysfunction/sildenafil" },
+    "hims-cialis": { "title": "Hims: Cialis price", "url": "https://www.hims.com/blog/cialis-price" },
+    "hims-viagra": { "title": "Hims: how much does Viagra cost?", "url": "https://www.hims.com/blog/how-much-viagra-cost" },
+    "healthline-viagra": { "title": "Healthline: how much does Viagra cost?", "url": "https://www.healthline.com/health/viagra-price" },
+    "healthline-insurance": { "title": "Healthline: all about BlueChew (insurance coverage of ED medication)", "url": "https://www.healthline.com/health/all-about-bluechew" },
+    "cliniclayer-sildenafil": { "title": "ClinicLayer: sildenafil online (Viagra patent expiry)", "url": "https://www.cliniclayer.co/medications/sildenafil" }
+  }
+}

@@ -190,7 +190,7 @@ ${newsletterForm({ segment: "general", source: path, title: "Prices change. Weâ€
 ${v.faq.map(([q, a]) => `      <details><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join("\n")}
     </div>
     <h2>How we compared</h2>
-    <p>We compared each service on what it sells, FDA status, price, speed, format and extras, using provider pages and published reviews checked on ${niceDate(ctx.providers.checked)}. Prices change often and vary by dose and plan, so the provider sets your final price. See <a href="/compare">all five services side by side</a> or read <a href="/how-we-rank">how we rank</a>.</p>
+    <p>We compared each service on what it sells, FDA status, price, speed, format and extras, using provider pages and published reviews checked on ${niceDate(ctx.providers.checked)}. Prices change often and vary by dose and plan, so the provider sets your final price. See <a href="/compare">all five services side by side</a>, read <a href="/how-we-rank">how we rank</a>, or work out what treatment would cost you a month with our <a href="/cost">ED medication cost calculator</a>.</p>
     ${more.length ? `<h2>More comparisons</h2>\n    <ul>${more.map((x) => `<li><a href="/compare/${x.slug}">${esc(x.h1)}</a></li>`).join("")}</ul>` : ""}
     ${sourcesList(v.sources)}
     <p class="note">General information, not medical advice. Prescription treatment requires a licensed clinicianâ€™s approval. Never combine ED medicines with nitrates or poppers.</p>

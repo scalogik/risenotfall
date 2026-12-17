@@ -35,6 +35,7 @@ export function pages(ctx) {
       <a class="card-link c-white" href="/quiz/find-your-match#start"><span class="kicker">Quiz 04 · 1 min</span><span class="title">Which service fits me?</span><span class="desc">${n} US services ranked by fit, not by who pays most.</span><span class="go" style="color:#fff">${ARROW}</span></a>
     </div>
     <a class="row-link" href="/compare" style="margin-top:14px"><span><span class="t">Compare ${n} services</span><span class="d">Prices, formats and FDA status, side by side.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
+    <a class="row-link" href="/cost" style="margin-top:10px"><span><span class="t">ED medication cost calculator</span><span class="d">What Viagra, Cialis and their generics cost a month at your usage.</span></span><span class="arrow" style="color:#fff">${ARROW}</span></a>
   </div>
 </section>
 <section class="section">

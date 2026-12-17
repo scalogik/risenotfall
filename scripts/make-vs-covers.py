@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cover images for the head-to-head pages in site/vs/.
+"""Cover images for the head-to-head pages in site/vs/, and share images for the /cost price pages.
 
 For every page it writes:
   public/og/<slug>.png            1200x630, the share image (og:image, JSON-LD image)
@@ -12,6 +12,8 @@ Usage (from the repo root):
   python3 scripts/make-vs-covers.py          # make covers that are missing
   python3 scripts/make-vs-covers.py --all    # remake every cover (after a design change)
   python3 scripts/make-vs-covers.py <slug>   # remake one cover (e.g. after a page's year changes)
+
+The /cost pages (site/pages/cost.mjs) get a share image only, public/og/<slug>.png, listed in COST below.
 
 Needs Python 3 with Pillow and Playwright, plus Chrome or Chromium. This is a local
 tool only: the covers are committed, and nothing here runs on deploy.
@@ -43,6 +45,20 @@ console.log(JSON.stringify(out));
 """
 
 
+# Share images for the /cost price pages: headline words, layouts to try (lines of word indexes), lime words.
+def cost_pages():
+    year = json.load(open(os.path.join(ROOT, "site", "cost", "prices.json")))["checked"][:4]
+    sub = "Pharmacy vs online, per dose and per month."
+    one_or_two = [[[0, 1]], [[0], [1]]]
+    return [
+        {"slug": "cost", "names": ["ED medication", "cost"], "layouts": one_or_two, "accent": [1], "chip": f"Cost calculator · {year}", "sub": "What each option costs a month, cheapest first.", "og_only": True},
+        {"slug": "cost-viagra", "names": ["Viagra", "cost"], "layouts": one_or_two, "accent": [1], "chip": f"Prices · {year}", "sub": sub, "og_only": True},
+        {"slug": "cost-sildenafil", "names": ["Sildenafil", "cost"], "layouts": one_or_two, "accent": [1], "chip": f"Prices · {year}", "sub": sub, "og_only": True},
+        {"slug": "cost-cialis", "names": ["Cialis", "cost"], "layouts": one_or_two, "accent": [1], "chip": f"Prices · {year}", "sub": sub, "og_only": True},
+        {"slug": "cost-tadalafil", "names": ["Tadalafil", "cost"], "layouts": one_or_two, "accent": [1], "chip": f"Prices · {year}", "sub": sub, "og_only": True},
+    ]
+
+
 def pages():
     r = subprocess.run(["node", "--input-type=module", "-e", NODE, ROOT], capture_output=True, text=True, check=True)
     return json.loads(r.stdout)
@@ -57,6 +73,10 @@ def site_logo():
 def html(page, logo):
     fonts = "file://" + os.path.join(PUB, "fonts")
     names = json.dumps(page["names"])
+    layouts = json.dumps(page.get("layouts"))
+    accent = json.dumps(page.get("accent", []))
+    chip = page.get("chip", f"Compared · {page.get('year', '')}")
+    sub = page.get("sub", "Price, formats and FDA status. Which fits you?")
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Archivo;font-weight:900;src:url({fonts}/archivo-latin-900-normal.woff2)}}
 @font-face{{font-family:Inter;font-weight:400;src:url({fonts}/inter-latin-400-normal.woff2)}}
@@ -75,9 +95,9 @@ h1 .vs{{color:#D4F25A}}
 </style></head><body>
 <div class="top">{logo}<span class="url">risenotfall.com</span></div>
 <div class="main">
-  <span class="chip">Compared · {page["year"]}</span>
+  <span class="chip">{chip}</span>
   <h1 id="h"></h1>
-  <p class="sub">Price, formats and FDA status. Which fits you?</p>
+  <p class="sub">{sub}</p>
 </div>
 <script>
 (async () => {{
@@ -85,11 +105,12 @@ await Promise.all(["900 100px Archivo", "400 30px Inter", "600 26px Inter"].map(
 const names = {names}, MAXW = {W - 144}, MAX = 124, MIN = 60;
 // Ways to break the names into lines: "A vs B" on one line, or split before the last name, etc.
 const L = (...parts) => parts;
-const options = names.length === 2
+const layouts = {layouts}, accent = {accent};
+const options = layouts ? layouts : names.length === 2
   ? [[L(0, "vs", 1)], [L(0, "vs"), L(1)]]
   : [[L(0, "vs", 1), L("vs", 2)], [L(0, "vs"), L(1, "vs", 2)], [L(0, "vs", 1, "vs", 2)], [L(0, "vs"), L(1, "vs"), L(2)]];
 const h = document.getElementById("h");
-const render = (opt) => opt.map((line) => line.map((t) => t === "vs" ? '<span class="vs">vs</span>' : names[t]).join(" ")).join("<br>");
+const render = (opt) => opt.map((line) => line.map((t) => t === "vs" ? '<span class="vs">vs</span>' : accent.includes(t) ? '<span class="vs">' + names[t] + '</span>' : names[t]).join(" ")).join("<br>");
 const widest = (opt, size) => {{
   h.style.fontSize = size + "px"; h.innerHTML = render(opt);
   h.style.width = "max-content"; h.style.whiteSpace = "nowrap";
@@ -124,9 +145,9 @@ def main():
     os.makedirs(OG_DIR, exist_ok=True)
     os.makedirs(COVER_DIR, exist_ok=True)
     todo = []
-    for p in pages():
+    for p in pages() + cost_pages():
         png, webp = os.path.join(OG_DIR, p["slug"] + ".png"), os.path.join(COVER_DIR, p["slug"] + ".webp")
-        if (only and p["slug"] in only) or (not only and (redo_all or not (os.path.exists(png) and os.path.exists(webp)))):
+        if (only and p["slug"] in only) or (not only and (redo_all or not (os.path.exists(png) and (p.get("og_only") or os.path.exists(webp))))):
             todo.append((p, png, webp))
     if not todo:
         print("All covers exist. Use --all to remake them.")
@@ -145,8 +166,9 @@ def main():
                 page.evaluate("document.fonts.ready")
                 im = Image.open(BytesIO(page.screenshot(clip={"x": 0, "y": 0, "width": W, "height": H}))).convert("RGB")
                 im.save(png)
-                im.save(webp, "WEBP", quality=88, method=6)
-                print(f"{p['slug']}: og {os.path.getsize(png) // 1024} KB, cover {os.path.getsize(webp) // 1024} KB")
+                if not p.get("og_only"):
+                    im.save(webp, "WEBP", quality=88, method=6)
+                print(f"{p['slug']}: og {os.path.getsize(png) // 1024} KB" + ("" if p.get("og_only") else f", cover {os.path.getsize(webp) // 1024} KB"))
         finally:
             if os.path.exists(tmp):
                 os.remove(tmp)

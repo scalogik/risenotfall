@@ -392,3 +392,19 @@ td.products{min-width:240px}
 @media (max-width:719px){.price-table th,.price-table td{padding:12px 10px}.price-table td{white-space:normal}}
 @media (max-width:719px){.price-table tbody th{font-size:.95rem}}
 @media (max-width:380px){.price-table th,.price-table td{padding:10px 7px}.price-table,.price-table tbody th{font-size:.88rem}}
+
+/* ---------- Provider reviews (/reviews) ---------- */
+.verdict-lists{display:grid;gap:4px 24px;grid-template-columns:1fr}
+@media (min-width:760px){.verdict-lists{grid-template-columns:1fr 1fr}}
+.verdict-lists p{margin:10px 0 4px}
+.verdict-lists ul{margin:0}
+.hero .btns .tag{align-self:center}
+.facts-table{width:100%;min-width:0}
+.facts-table th{width:34%;text-align:left;vertical-align:top;white-space:normal}
+.facts-table td{white-space:normal}
+.prose .table-scroll table.facts-table{min-width:0}
+@media (max-width:719px){.facts-table th,.facts-table td{padding:12px 10px}.facts-table th{width:40%}}
+.product-list li{margin-bottom:10px}
+.alt-table td{white-space:normal}
+.alt-table td:first-of-type,.alt-table td:nth-of-type(2){white-space:nowrap}
+.hero .btns + .note{margin-top:14px}

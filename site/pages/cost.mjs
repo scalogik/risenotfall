@@ -1,6 +1,6 @@
 // /cost (calculator) and the four medication price guides: /cost/viagra, /cost/sildenafil, /cost/cialis, /cost/tadalafil.
 // Figures in the copy are computed from site/cost/prices.json and providers.json, so they always match the calculator.
-import { esc, ARROW, pageNode, crumbsNode, sourcesList, niceDate } from "../layout.mjs";
+import { esc, ARROW, pageNode, crumbsNode, sourcesList, niceDate, countWord } from "../layout.mjs";
 import { newsletterForm } from "../newsletter.mjs";
 import { PRICES, DEFAULT_USES, buildOptions, calculator, calcSources, span, times, monthly, dollars, perDoseText, quoteMoney, quoteText, quoteSentence, perTablet } from "../cost/calc.mjs";
 
@@ -50,7 +50,7 @@ export function pages(ctx) {
 
   const guideLinks = (path) => `<h2>More price guides</h2>
 <ul>${[["/cost", "ED medication cost calculator"], ...GUIDES].filter(([p]) => p !== path).map(([p, t]) => `<li><a href="${p}">${esc(t)}</a></li>`).join("")}
-<li><a href="/compare">Compare the five online ED services we cover</a></li>
+<li><a href="/compare">Compare the ${countWord(ctx.providers.providers.length)} online ED services we cover</a></li>
 <li><a href="/quiz/find-your-match#start">Find the service that fits you: a 1-minute quiz</a></li></ul>`;
 
   const faqHtml = (faq) => `<h2>Questions people ask</h2>

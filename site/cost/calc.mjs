@@ -61,6 +61,7 @@ export function buildOptions(ctx) {
   for (const pr of ctx.providers.providers) {
     for (const x of pr.products) {
       for (const [medId, m] of Object.entries(P.meds)) {
+        if (x.fda === "fda-brand" || x.use === "pe") continue; // brand prices live in prices.json (brandOnline)
         if (m.kind !== "generic" || !x.actives.includes(m.active) || !x.dosing.includes(m.dosing)) continue;
         const ov = P.providerOverrides[x.id]?.[medId];
         const perDose = ov ? { low: ov.low, high: ov.high } : x.perDose;

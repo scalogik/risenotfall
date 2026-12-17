@@ -9,13 +9,14 @@ risenotfall.com is a judgment-free erectile dysfunction (ED) site that earns thr
 - Hosted on **Cloudflare Workers** (static assets plus a small Worker script), Worker name `risenotfall`, configured in `wrangler.jsonc`.
 - **Every push to `main` deploys to production** at https://risenotfall.com within about a minute.
 - Before deploying, Cloudflare runs `node scripts/build-pages.mjs --check` (generated pages match their sources) and `node scripts/seo-check.mjs` (`build.command` in `wrangler.jsonc`). **If either fails, the deploy is aborted** and the live site stays as it was.
+- Daily scheduled jobs publish content on their own briefs: head-to-heads (`site/vs/README.md`), provider reviews (`site/reviews/README.md`) and the monthly pharmacy price check (`site/cost/README.md`). Change those briefs, not the jobs' prompts, when the process changes.
 - Only files inside `public/` are served as pages. Anything else in the repo (this file, scripts, `src/`, README) is never public.
 - `public/_headers` sets security and caching headers for pages. `not_found_handling: "404-page"` serves `public/404.html` with a real 404 status.
 
 ## API and database
 
 - `src/worker.js` handles **only `/api/*` and `/go/*`** (`run_worker_first` in `wrangler.jsonc`). Every other URL is served straight from `public/` and never runs the Worker, so pages stay fast.
-- `/go/<provider>` is the tracked affiliate redirect. Base links, network sub-ID format and result codes live in `src/affiliates.js`. Quiz result names go out as neutral codes (sub3), never as health labels. Affiliate buttons must link to `/go/...`, never straight to a network; the SEO check fails a `/go/` link without `rel="sponsored nofollow"` or whose provider isn't in `providers.json`.
+- `/go/<provider>` is the tracked affiliate redirect. Base links, network sub-ID format and result codes live in `src/affiliates.js`. A provider with no entry there redirects to its `site` from `src/provider-sites.js`, which `build-pages.mjs` generates from `providers.json` (never edit it by hand). Quiz result names go out as neutral codes (sub3), never as health labels. Affiliate buttons must link to `/go/...`, never straight to a network; the SEO check fails a `/go/` link without `rel="sponsored nofollow"` or whose provider isn't in `providers.json`.
 - Database: **Cloudflare D1** `risenotfall-db`, bound as `env.DB`. Always use prepared statements with `.bind()`; never build SQL from strings.
 - Schema changes go in numbered files in `migrations/` (`0001_name.sql`, `0002_name.sql`, ...). Never edit a migration that has been applied; add a new one. Tell the owner the exact SQL to run in the D1 **Console** (dashboard: Storage & databases → D1 → risenotfall-db → Console) until migrations are applied automatically.
 - API responses send `X-Robots-Tag: noindex` and `Cache-Control: no-store`. API URLs never go in the sitemap.

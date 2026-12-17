@@ -1,0 +1,24 @@
+{
+  "_about": "Order in which the daily scheduled task adds a new provider and publishes its review. Each run takes the first entry of 'next' that passes the eligibility check in site/reviews/README.md. On success it moves the entry to 'done'; if the provider fails the check, it moves it to 'rejected' with the reason and the date, and tries the next one. Order: US search demand from Semrush (December 2026), highest first. 'searches' is a note for humans.",
+  "next": [
+    { "id": "ro", "name": "Ro", "site": "https://ro.co/", "searches": "ro sparks 33,100; roman ed 1,300; ro ed 1,000; ro review 590" },
+    { "id": "telyrx", "name": "TelyRx", "site": "https://www.telyrx.com/", "searches": "telyrx 27,100 (whole brand, not only ED)" },
+    { "id": "rocket-rx", "name": "Rocket Rx", "site": "https://rocketrx.com/", "searches": "rocket rx 6,600; rocket rx reviews 1,000" },
+    { "id": "rex-md", "name": "Rex MD", "site": "https://rexmd.com/", "searches": "rex md 4,400; rex md reviews 590" },
+    { "id": "strut-health", "name": "Strut Health", "site": "https://struthealth.com/", "searches": "strut health 2,400; strut health reviews 210" },
+    { "id": "cake", "name": "Cake", "site": "https://www.hellocake.com/", "searches": "hellocake 1,900; cake ed 70" },
+    { "id": "hone-health", "name": "Hone Health", "site": "https://honehealth.com/", "searches": "hone health 40,500 (mostly testosterone; check it sells ED treatment)" },
+    { "id": "maximus", "name": "Maximus", "site": "https://www.maximustribe.com/", "searches": "maximus tribe 5,400 (mostly testosterone; check it sells ED treatment)" },
+    { "id": "directmax", "name": "DirectMax (Direct Meds)", "site": "https://directmeds.com/", "searches": "directmax 320" },
+    { "id": "heromd", "name": "HeroMD", "site": "https://heromd.com/", "searches": "heromd 320" },
+    { "id": "lemonaid", "name": "Lemonaid Health", "site": "https://www.lemonaidhealth.com/", "searches": "lemonaid ed 140" },
+    { "id": "medzino", "name": "Medzino", "site": "https://medzino.com/", "searches": "medzino 140" },
+    { "id": "sesame", "name": "Sesame", "site": "https://sesamecare.com/", "searches": "sesame ed 20" },
+    { "id": "plushcare", "name": "PlushCare", "site": "https://plushcare.com/", "searches": "small" },
+    { "id": "eden", "name": "Eden", "site": "https://www.tryeden.com/", "searches": "small" },
+    { "id": "henry-meds", "name": "Henry Meds", "site": "https://henrymeds.com/", "searches": "small" },
+    { "id": "push-health", "name": "Push Health", "site": "https://www.pushhealth.com/", "searches": "small" }
+  ],
+  "done": [{ "id": "oak", "date": "2026-12-17" }],
+  "rejected": []
+}

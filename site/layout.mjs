@@ -57,6 +57,7 @@ const FOOT_NAV = [
   ["/quiz/find-your-match#start", "Which service fits me? quiz"],
   ["/compare", "Compare services"],
   ["/cost", "ED medication cost calculator"],
+  ["/reviews", "Service reviews"],
   ["/how-we-rank", "How we rank"],
   ["/about", "About"],
   ["/contact", "Contact"],
@@ -189,11 +190,24 @@ ${sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"
 export const money = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 export const range = (r) => (!r ? "Not published" : r.high == null ? `From ${money(r.low)}` : r.low === r.high ? `~${money(r.low)}` : `${money(r.low)}–${money(r.high)}`);
 
-export const FORMAT_LABEL = { tablet: "Tablet you swallow", chewable: "Chewable", sublingual: "Dissolves under the tongue" };
+export const FORMAT_LABEL = { tablet: "Tablet you swallow", chewable: "Chewable", sublingual: "Dissolves under the tongue", odt: "Melts in the mouth" };
+// Product "fda" values: "fda-generic" (FDA-approved generic), "fda-brand" (brand name, FDA-approved), "compounded".
+export const FDA_KINDS = ["fda-generic", "fda-brand", "compounded"];
 export const fdaBadge = (fda) =>
   fda === "fda-generic"
     ? `<span class="badge fda">FDA-approved generic</span>`
-    : `<span class="badge comp">Compounded · not FDA-approved</span>`;
+    : fda === "fda-brand"
+      ? `<span class="badge brand">Brand name · FDA-approved</span>`
+      : `<span class="badge comp">Compounded · not FDA-approved</span>`;
+// Table cell: does this service sell any FDA-approved product?
+export const fdaCell = (p) =>
+  p.products.some((x) => x.fda === "fda-generic")
+    ? `<span class="badge fda">Yes, generic tablets</span>`
+    : p.products.some((x) => x.fda === "fda-brand")
+      ? `<span class="badge brand">Yes, brand name</span>`
+      : `<span class="badge comp">Compounded only</span>`;
+// "five", "six"... for counts in copy; digits from 13 up.
+export const countWord = (n) => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] ?? String(n);
 
 // A static provider match card used on quiz result pages.
 // m: { provider, product, why: [..], placement }

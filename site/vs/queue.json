@@ -17,7 +17,9 @@
     { "slug": "hims-vs-braverx-vs-medvi-quad", "providers": ["hims", "braverx", "medvi-quad"] },
     { "slug": "bluechew-vs-braverx-vs-medvi-quad", "providers": ["bluechew", "braverx", "medvi-quad"] },
     { "slug": "bluechew-vs-oak", "providers": ["bluechew", "oak"] },
-    { "slug": "hims-vs-oak", "providers": ["hims", "oak"] }
+    { "slug": "hims-vs-oak", "providers": ["hims", "oak"] },
+    { "slug": "hims-vs-ro", "providers": ["hims", "ro"] },
+    { "slug": "bluechew-vs-ro", "providers": ["bluechew", "ro"] }
   ],
   "published": ["rugiet-vs-bluechew-vs-hims", "bluechew-vs-hims", "hims-vs-rugiet", "bluechew-vs-rugiet", "rugiet-vs-braverx"]
 }

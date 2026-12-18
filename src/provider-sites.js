@@ -6,5 +6,6 @@ export const PROVIDER_SITES = {
   "rugiet": "https://www.rugiet.com/",
   "braverx": "https://braverx.com/",
   "medvi-quad": "https://quad.medvi.org/",
-  "oak": "https://www.oaklovesyou.com/sexual-health"
+  "oak": "https://www.oaklovesyou.com/sexual-health",
+  "ro": "https://ro.co/"
 };

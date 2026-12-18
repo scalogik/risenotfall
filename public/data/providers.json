@@ -706,6 +706,183 @@
         }
       ],
       "added": "2026-12-17"
+    },
+    {
+      "id": "ro",
+      "name": "Ro",
+      "site": "https://ro.co/",
+      "summary": "FDA-approved generic and brand-name Viagra and Cialis, plus two compounded options: Ro Sparks (sildenafil + tadalafil under the tongue) and Daily Rise tadalafil gummies.",
+      "bestFor": "Men who want a big, established service with its own pharmacy, a choice of generic, brand-name or compounded treatment, and free follow-ups.",
+      "monthly": {
+        "low": 43,
+        "high": 120,
+        "note": "Ro’s pricing page (Dec 2026) lists Ro Sparks at $48–$120 a month for 4–10 doses, $15 less every 3 months on a quarterly plan (Innerbody: from $43 a month), and Daily Rise gummies at $69–$89 a month. Generic and brand tablets are priced per dose."
+      },
+      "perDose": {
+        "low": 2.3,
+        "high": 12,
+        "note": "Daily Rise gummies about $2.30–$2.97 a day, generic sildenafil $4–$10 a dose and Ro Sparks about $10.75–$12 a dose. Ro lists generic tadalafil at $11 (5 mg) or $44 (10 or 20 mg) without saying per what; Vial reads these as per dose. Brand Viagra $90 and brand Cialis $20–$80 a dose."
+      },
+      "fdaGeneric": true,
+      "ongoingCare": {
+        "level": 2,
+        "note": "Ro says members get free, unlimited follow-ups and can message their provider any time."
+      },
+      "pe": {
+        "offered": true,
+        "note": "Ro offers sertraline for premature ejaculation. Sertraline is FDA-approved for depression and anxiety; using it for early ejaculation is off-label."
+      },
+      "fastOnset": "Ro says Sparks works in about 15 minutes on average once dissolved, and that the tadalafil in it lasts up to 36 hours.",
+      "pros": [
+        "FDA-approved generic and brand-name tablets as well as compounded options",
+        "Runs its own mail-order pharmacy, which says it is NABP-accredited",
+        "Free online visit, free shipping and free follow-ups, Ro says"
+      ],
+      "cons": [
+        "Ro Sparks and Daily Rise gummies are compounded, not FDA-approved",
+        "Generic tadalafil and brand-name Cialis cost more than at Hims",
+        "Prescription products can’t be returned once shipped, unless they arrive damaged"
+      ],
+      "products": [
+        {
+          "id": "ro-sparks",
+          "name": "Ro Sparks",
+          "actives": [
+            "sildenafil",
+            "tadalafil"
+          ],
+          "format": "sublingual",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "perDose": {
+            "low": 10.75,
+            "high": 12
+          },
+          "monthly": {
+            "low": 43,
+            "high": 120
+          }
+        },
+        {
+          "id": "ro-rise",
+          "name": "Daily Rise Gummies",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "chewable",
+          "dosing": [
+            "daily"
+          ],
+          "fda": "compounded",
+          "multi": false,
+          "perDose": {
+            "low": 2.3,
+            "high": 2.97
+          },
+          "monthly": {
+            "low": 69,
+            "high": 89
+          }
+        },
+        {
+          "id": "ro-sil",
+          "name": "Generic sildenafil",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": {
+            "low": 4,
+            "high": 10
+          },
+          "monthly": null
+        },
+        {
+          "id": "ro-tad",
+          "name": "Generic tadalafil",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed",
+            "daily"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": null,
+          "monthly": null,
+          "priceText": "Ro lists $11 (5 mg) or $44 (10 or 20 mg); check with Ro"
+        },
+        {
+          "id": "ro-viagra",
+          "name": "Viagra (brand name)",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-brand",
+          "multi": false,
+          "perDose": {
+            "low": 90,
+            "high": 90
+          },
+          "monthly": null
+        },
+        {
+          "id": "ro-cialis",
+          "name": "Cialis (brand name)",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed",
+            "daily"
+          ],
+          "fda": "fda-brand",
+          "multi": false,
+          "perDose": {
+            "low": 20,
+            "high": 80
+          },
+          "monthly": null
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ro: ED treatment prices",
+          "url": "https://ro.co/lp/ed-pricing"
+        },
+        {
+          "title": "Ro: Ro Sparks",
+          "url": "https://ro.co/sparks/"
+        },
+        {
+          "title": "Ro: Roman Health Pharmacy",
+          "url": "https://ro.co/rhp/"
+        },
+        {
+          "title": "Innerbody: Ro Sparks review (updated August 2026)",
+          "url": "https://www.innerbody.com/ro-sparks-review"
+        },
+        {
+          "title": "Vial: Hims & Hers vs Ro (prices checked October 2026)",
+          "url": "https://www.getvial.com/compare/hims-hers-vs-ro"
+        }
+      ],
+      "added": "2026-12-18"
     }
   ]
 }

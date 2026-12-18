@@ -1,6 +1,6 @@
 {
   "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "providers": [
     {
       "id": "bluechew",
@@ -449,37 +449,38 @@
       "id": "braverx",
       "name": "BraveRx",
       "site": "https://braverx.com/",
-      "summary": "Multi-ingredient tablets that dissolve under the tongue, in as-needed and daily versions.",
+      "summary": "Multi-ingredient blends that dissolve under the tongue, in as-needed and daily versions, plus as-needed capsules.",
       "bestFor": "Men who feel standard pills weren't enough and want a stronger blend, at a premium price.",
       "monthly": {
         "low": 79,
-        "high": 179,
-        "note": "Lowest advertised rate is on longer plans; Surge Max is about $119 for 6 tablets."
+        "high": 229,
+        "note": "Approximate; from WeightLossRankings (Dec 2026), which notes some inconsistencies in BraveRx’s listed prices. Surge Max about $119 for 6, $179 for 12 or $229 for 18 tablets billed monthly, or $238 per 90 days (about $79 a month). Daily blends about $159–$179 a month, or about $106–$119 a month on a 90-day plan."
       },
       "perDose": {
-        "low": 4,
+        "low": 3.5,
         "high": 20,
-        "note": "Daily tablets from about $4 a dose; Surge Max about $13–$20 a dose."
+        "note": "Approximate. Daily blends from about $3.50 a dose on a 90-day plan to about $6 billed monthly; Surge Max about $13–$20 a dose depending on pack size (WeightLossRankings, Dec 2026)."
       },
       "fdaGeneric": false,
       "ongoingCare": {
         "level": 1,
-        "note": "Online consult included."
+        "note": "Online consult included, reviewed by a licensed physician; standard follow-up with a clinician, WeightLossRankings says."
       },
       "pe": {
         "offered": false,
         "note": ""
       },
-      "fastOnset": "BraveRx says Surge Max dissolves under the tongue to work faster than a swallowed pill.",
+      "fastOnset": "BraveRx says Surge Max can start working in as little as 15 minutes and last up to 36 hours (from the tadalafil). These are the company’s claims, not trial results.",
       "pros": [
         "Dissolves under the tongue",
         "Daily and as-needed blends",
-        "Prices shown before you start"
+        "Shipping included in the price"
       ],
       "cons": [
         "Compounded, not FDA-approved",
         "Apomorphine has far less evidence than sildenafil or tadalafil",
-        "Premium price per dose"
+        "Premium price per dose",
+        "Refunds limited once the pharmacy has processed an order"
       ],
       "products": [
         {
@@ -516,7 +517,7 @@
           "fda": "compounded",
           "multi": true,
           "perDose": {
-            "low": 4,
+            "low": 3.5,
             "high": 6
           }
         }
@@ -527,8 +528,16 @@
           "url": "https://braverx.com/"
         },
         {
-          "title": "WeightLossRankings: BraveRx review",
+          "title": "WeightLossRankings: BraveRx review (checked Dec 2026)",
           "url": "https://www.weightlossrankings.org/reviews/braverx"
+        },
+        {
+          "title": "Consumer Health Digest: BraveRx Surge Max review (Nov 2026)",
+          "url": "https://www.consumerhealthdigest.com/?p=886502"
+        },
+        {
+          "title": "Top10.com: BraveRx review",
+          "url": "https://www.top10.com/erectile-dysfunction/reviews/braverx"
         }
       ]
     },

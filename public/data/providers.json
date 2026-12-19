@@ -887,6 +887,109 @@
         }
       ],
       "added": "2026-12-18"
+    },
+    {
+      "id": "telyrx",
+      "name": "TelyRx",
+      "site": "https://telyrx.com/health/erectile-dysfunction",
+      "summary": "An online pharmacy that sells FDA-approved generic sildenafil, tadalafil and vardenafil by the order, with a $22 provider review per new prescription and no subscription.",
+      "bestFor": "Men who want FDA-approved generic tablets at a low medication price, paid per order with no subscription, and don’t need ongoing care.",
+      "monthly": {
+        "low": 33.99,
+        "high": null,
+        "note": "Medication only, no subscription. Temi reports TelyRx charges $33.99 for 30 tadalafil 5 mg tablets (a month of daily use, Dec 2026). Each new prescription adds a $22 provider fee, and shipping costs $13.99–$36.99 an order. Sildenafil is listed from $27.99 and vardenafil from $69.99 an order; TelyRx doesn’t show the tablet count."
+      },
+      "perDose": null,
+      "fdaGeneric": true,
+      "ongoingCare": {
+        "level": 0,
+        "note": "A US provider licensed in your state reviews each new prescription request online; TelyRx doesn’t describe follow-ups or messaging with a provider."
+      },
+      "pe": {
+        "offered": false,
+        "note": ""
+      },
+      "fastOnset": null,
+      "pros": [
+        "Only FDA-approved generics; TelyRx says it sells no compounded products",
+        "Low listed medication prices, paid per order with no subscription",
+        "Runs its own pharmacies and shows a LegitScript seal"
+      ],
+      "cons": [
+        "Doesn’t list strengths or tablet counts for sildenafil or vardenafil before checkout",
+        "$22 provider fee per new prescription, and shipping from $13.99 an order",
+        "No returns or refunds once a provider has your request, and no brand-name Viagra or Cialis"
+      ],
+      "products": [
+        {
+          "id": "telyrx-sil",
+          "name": "Generic sildenafil",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": null,
+          "monthly": null,
+          "priceText": "From $27.99 an order, plus a $22 provider fee for a new prescription and shipping. TelyRx doesn’t show strength or tablet count."
+        },
+        {
+          "id": "telyrx-tad",
+          "name": "Generic tadalafil",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed",
+            "daily"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": null,
+          "monthly": null,
+          "priceText": "From $33.99 an order (30 × 5 mg, Temi reports), plus a $22 provider fee for a new prescription and shipping."
+        },
+        {
+          "id": "telyrx-var",
+          "name": "Generic vardenafil",
+          "actives": [
+            "vardenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": null,
+          "monthly": null,
+          "priceText": "From $69.99 an order, plus a $22 provider fee for a new prescription and shipping. TelyRx doesn’t show strength or tablet count."
+        }
+      ],
+      "sources": [
+        {
+          "title": "TelyRx: erectile dysfunction treatment",
+          "url": "https://telyrx.com/health/erectile-dysfunction"
+        },
+        {
+          "title": "TelyRx: sildenafil",
+          "url": "https://telyrx.com/medications/sildenafil"
+        },
+        {
+          "title": "TelyRx: shipping and returns",
+          "url": "https://telyrx.com/about-us/shipping-returns"
+        },
+        {
+          "title": "Temi: TelyRx reviews and cost (TelyRx prices read December 9, 2026)",
+          "url": "https://usetemi.com/compare/temi-vs-telyrx"
+        }
+      ],
+      "added": "2026-12-19"
     }
   ]
 }

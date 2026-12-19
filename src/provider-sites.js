@@ -7,5 +7,6 @@ export const PROVIDER_SITES = {
   "braverx": "https://braverx.com/",
   "medvi-quad": "https://quad.medvi.org/",
   "oak": "https://www.oaklovesyou.com/sexual-health",
-  "ro": "https://ro.co/"
+  "ro": "https://ro.co/",
+  "telyrx": "https://telyrx.com/health/erectile-dysfunction"
 };

@@ -1,6 +1,6 @@
 {
   "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "providers": [
     {
       "id": "bluechew",
@@ -85,8 +85,10 @@
             "vardenafil"
           ],
           "format": "sublingual",
-          "perDose": null,
-          "priceText": "About $25–$130 a month, BlueChew says"
+          "perDose": {
+            "low": 4.34,
+            "high": 6.25
+          }
         },
         {
           "dosing": [
@@ -136,8 +138,10 @@
             "tadalafil"
           ],
           "format": "sublingual",
-          "perDose": null,
-          "priceText": "About $40–$135 a month, BlueChew says"
+          "perDose": {
+            "low": 5.63,
+            "high": 10
+          }
         },
         {
           "dosing": [

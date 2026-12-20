@@ -1,6 +1,6 @@
 {
   "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "providers": [
     {
       "id": "bluechew",
@@ -201,7 +201,7 @@
       "perDose": {
         "low": 1,
         "high": 10,
-        "note": "Daily tadalafil works out under $2 a day; generic sildenafil about $4–$10 a dose; Hard Mints about $2–$6 a use."
+        "note": "Daily tadalafil works out under $2 a day; generic sildenafil about $4–$10 a dose; Hard Mints from $1.63 to about $6 a use (Hims’ own pages list both figures, Dec 2026)."
       },
       "fdaGeneric": true,
       "ongoingCare": {
@@ -272,7 +272,7 @@
           "fda": "compounded",
           "multi": true,
           "perDose": {
-            "low": 2,
+            "low": 1.63,
             "high": 6
           }
         },

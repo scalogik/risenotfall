@@ -1,7 +1,6 @@
 {
   "_about": "Order in which the daily scheduled task adds a new provider and publishes its review. Each run takes the first entry of 'next' that passes the eligibility check in site/reviews/README.md. On success it moves the entry to 'done'; if the provider fails the check, it moves it to 'rejected' with the reason and the date, and tries the next one. Order: US search demand from Semrush (December 2026), highest first. 'searches' is a note for humans.",
   "next": [
-    { "id": "rocket-rx", "name": "Rocket Rx", "site": "https://rocketrx.com/", "searches": "rocket rx 6,600; rocket rx reviews 1,000" },
     { "id": "rex-md", "name": "Rex MD", "site": "https://rexmd.com/", "searches": "rex md 4,400; rex md reviews 590" },
     { "id": "strut-health", "name": "Strut Health", "site": "https://struthealth.com/", "searches": "strut health 2,400; strut health reviews 210" },
     { "id": "cake", "name": "Cake", "site": "https://www.hellocake.com/", "searches": "hellocake 1,900; cake ed 70" },
@@ -17,6 +16,6 @@
     { "id": "henry-meds", "name": "Henry Meds", "site": "https://henrymeds.com/", "searches": "small" },
     { "id": "push-health", "name": "Push Health", "site": "https://www.pushhealth.com/", "searches": "small" }
   ],
-  "done": [{ "id": "oak", "date": "2026-12-17" }, { "id": "ro", "date": "2026-12-18" }, { "id": "telyrx", "date": "2026-12-19" }],
+  "done": [{ "id": "oak", "date": "2026-12-17" }, { "id": "ro", "date": "2026-12-18" }, { "id": "telyrx", "date": "2026-12-19" }, { "id": "rocket-rx", "date": "2026-12-20" }],
   "rejected": []
 }

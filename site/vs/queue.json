@@ -19,7 +19,9 @@
     { "slug": "hims-vs-ro", "providers": ["hims", "ro"] },
     { "slug": "bluechew-vs-ro", "providers": ["bluechew", "ro"] },
     { "slug": "hims-vs-telyrx", "providers": ["hims", "telyrx"] },
-    { "slug": "ro-vs-telyrx", "providers": ["ro", "telyrx"] }
+    { "slug": "ro-vs-telyrx", "providers": ["ro", "telyrx"] },
+    { "slug": "hims-vs-rocket-rx", "providers": ["hims", "rocket-rx"] },
+    { "slug": "telyrx-vs-rocket-rx", "providers": ["telyrx", "rocket-rx"] }
   ],
   "published": ["rugiet-vs-bluechew-vs-hims", "bluechew-vs-hims", "hims-vs-rugiet", "bluechew-vs-rugiet", "rugiet-vs-braverx", "bluechew-vs-braverx", "hims-vs-braverx"]
 }

@@ -990,6 +990,191 @@
         }
       ],
       "added": "2026-12-19"
+    },
+    {
+      "id": "rocket-rx",
+      "name": "Rocket Rx",
+      "site": "https://www.rocketrx.com/clinics/erectile-dysfunction",
+      "summary": "FDA-approved generic sildenafil and tadalafil priced per tablet, plus compounded sildenafil + tadalafil mints (chewable, daily, or dissolving under the tongue), with a free online consultation.",
+      "bestFor": "Men who want FDA-approved generic tablets at a low listed price per pill, or a compounded two-in-one mint, and don’t need ongoing care.",
+      "monthly": {
+        "low": 37.5,
+        "high": null,
+        "note": "Rocket Rx prices per tablet or mint, not per month. GLP-1 Genius (Dec 10, 2026) works out 30 daily tadalafil tablets at Rocket Rx’s advertised $1.25 as $37.50 before shipping. A Hims blog post says the starting prices are for the lowest dose and largest pack, so higher doses and smaller packs cost more. Standard shipping is $4.95 an order."
+      },
+      "perDose": {
+        "low": 1.25,
+        "high": null,
+        "note": "Rocket Rx’s starting prices (Dec 20, 2026): daily tadalafil from $1.25 a tablet, sildenafil from $1.50, as-needed tadalafil from $2.50, compounded mints from $2.19 (Rocket Ready) to $9.99 (Rocket Melts). It doesn’t show the price for each strength or pack size on its product pages."
+      },
+      "fdaGeneric": true,
+      "ongoingCare": {
+        "level": 0,
+        "note": "A free online consultation reviewed by a US-licensed clinician; Rocket Rx says your answers carry forward to reorders and doesn’t describe follow-ups or messaging with a provider."
+      },
+      "pe": {
+        "offered": false,
+        "note": ""
+      },
+      "fastOnset": "Rocket Rx says Rocket Melts are designed to start working in as few as 15 minutes once dissolved under the tongue. That’s the company’s claim, not a trial result.",
+      "pros": [
+        "Low listed starting prices for FDA-approved generics: from $1.25–$2.50 a tablet",
+        "Free online consultation, and it names its Florida pharmacy and license numbers",
+        "Offers both FDA-approved generics and compounded two-in-one mints, including a daily mint"
+      ],
+      "cons": [
+        "Prices for each strength and pack size only show during the order, and shipping is $4.95 or more an order",
+        "Its FAQ says all its medicines are FDA-approved, but its compounded mints are not",
+        "Its pages disagree on which states it serves, and cancelling before prescribing gets account credit, not a refund"
+      ],
+      "products": [
+        {
+          "id": "rocketrx-sil",
+          "name": "Generic sildenafil",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": {
+            "low": 1.5,
+            "high": null
+          }
+        },
+        {
+          "id": "rocketrx-tad",
+          "name": "Generic tadalafil",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": {
+            "low": 2.5,
+            "high": null
+          }
+        },
+        {
+          "id": "rocketrx-tad-daily",
+          "name": "Generic tadalafil daily",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "daily"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": {
+            "low": 1.25,
+            "high": null
+          },
+          "monthly": {
+            "low": 37.5,
+            "high": null
+          }
+        },
+        {
+          "id": "rocketrx-ready",
+          "name": "Rocket Ready",
+          "actives": [
+            "sildenafil",
+            "tadalafil"
+          ],
+          "format": "chewable",
+          "dosing": [
+            "daily"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "perDose": {
+            "low": 2.19,
+            "high": null
+          }
+        },
+        {
+          "id": "rocketrx-launch",
+          "name": "Rocket Launch",
+          "actives": [
+            "sildenafil",
+            "tadalafil"
+          ],
+          "format": "chewable",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "perDose": {
+            "low": 4,
+            "high": null
+          }
+        },
+        {
+          "id": "rocketrx-rise",
+          "name": "Rocket Rise",
+          "actives": [
+            "sildenafil",
+            "tadalafil"
+          ],
+          "format": "chewable",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "perDose": {
+            "low": 4,
+            "high": null
+          }
+        },
+        {
+          "id": "rocketrx-melts",
+          "name": "Rocket Melts",
+          "actives": [
+            "sildenafil",
+            "tadalafil"
+          ],
+          "format": "sublingual",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "perDose": {
+            "low": 9.99,
+            "high": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Rocket Rx: erectile dysfunction treatment",
+          "url": "https://www.rocketrx.com/clinics/erectile-dysfunction"
+        },
+        {
+          "title": "Rocket Rx: regulations (company, pharmacy and licenses)",
+          "url": "https://www.rocketrx.com/about-us"
+        },
+        {
+          "title": "Rocket Rx: FAQ",
+          "url": "https://www.rocketrx.com/faq"
+        },
+        {
+          "title": "GLP-1 Genius: Rocket Rx vs Hims vs Vigo MD (December 10, 2026)",
+          "url": "https://glp1genius.com/rocket-rx-vs-hims-vs-vigo-md/"
+        }
+      ],
+      "added": "2026-12-20"
     }
   ]
 }

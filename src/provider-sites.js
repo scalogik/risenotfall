@@ -9,5 +9,6 @@ export const PROVIDER_SITES = {
   "oak": "https://www.oaklovesyou.com/sexual-health",
   "ro": "https://ro.co/",
   "telyrx": "https://telyrx.com/health/erectile-dysfunction",
-  "rocket-rx": "https://www.rocketrx.com/clinics/erectile-dysfunction"
+  "rocket-rx": "https://www.rocketrx.com/clinics/erectile-dysfunction",
+  "rex-md": "https://rexmd.com/our-medications/erectile-dysfunction/"
 };

@@ -1200,6 +1200,177 @@
         }
       ],
       "added": "2026-12-20"
+    },
+    {
+      "id": "rex-md",
+      "name": "Rex MD",
+      "site": "https://rexmd.com/our-medications/erectile-dysfunction/",
+      "summary": "FDA-approved generic sildenafil and tadalafil (as-needed or daily) plus brand-name Viagra and Cialis, priced per dose, with a free online consultation, free shipping and follow-ups through a member portal. Owned by LifeMD, Inc.",
+      "bestFor": "Men who want FDA-approved generic or brand-name tablets at a low listed price per dose, with follow-ups included, and are comfortable with an auto-renewing plan.",
+      "monthly": {
+        "low": 36,
+        "high": null,
+        "note": "Rex MD doesn’t publish monthly prices for ED. Eat Proteins (May 8, 2026) and a Hims blog post (August 2025) say monthly plans start at $36 for six doses of generic sildenafil or $54 for daily tadalafil. Brand-name Viagra and Cialis cost far more. Shipping is free."
+      },
+      "perDose": {
+        "low": 2,
+        "high": 6,
+        "note": "Rex MD’s medications page (Dec 21, 2026): generic sildenafil $2 (20 mg) or $6 (50 or 100 mg), generic tadalafil $6 (10 or 20 mg), daily tadalafil $2 (2.5 or 5 mg). Brand-name Cialis $29 and brand-name Viagra $96 a dose. HelpGuide (undated) lists higher per-tablet prices that vary with plan length."
+      },
+      "fdaGeneric": true,
+      "ongoingCare": {
+        "level": 2,
+        "note": "Rex MD says follow-ups are free once you get your treatment, and that you can message your care team and reach your provider through the member portal."
+      },
+      "pe": {
+        "offered": true,
+        "note": "Rex MD offers sertraline for premature ejaculation, from $27 a month per its FAQ. Sertraline is FDA-approved for depression and anxiety; using it for early ejaculation is off-label."
+      },
+      "fastOnset": null,
+      "pros": [
+        "Only FDA-approved medicines for ED: generic sildenafil and tadalafil, plus brand-name Viagra and Cialis",
+        "Low listed prices per dose (from $2), with a free consultation and free shipping",
+        "Follow-ups and messaging through a member portal are included, Rex MD says"
+      ],
+      "cons": [
+        "Plans renew automatically, and its terms say prescription medicines can’t be returned or refunded",
+        "It doesn’t name the pharmacy that fills your prescription",
+        "Monthly plan prices and quantities aren’t shown on its product pages, and its pages disagree on whether there are subscription tiers"
+      ],
+      "products": [
+        {
+          "id": "rexmd-sil",
+          "name": "Generic sildenafil",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": {
+            "low": 2,
+            "high": 6
+          },
+          "monthly": {
+            "low": 36,
+            "high": null
+          }
+        },
+        {
+          "id": "rexmd-tad",
+          "name": "Generic tadalafil",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": {
+            "low": 6,
+            "high": 6
+          },
+          "monthly": null
+        },
+        {
+          "id": "rexmd-tad-daily",
+          "name": "Generic tadalafil daily",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "daily"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": {
+            "low": 2,
+            "high": 2
+          },
+          "monthly": {
+            "low": 54,
+            "high": null
+          }
+        },
+        {
+          "id": "rexmd-viagra",
+          "name": "Viagra (brand name)",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-brand",
+          "multi": false,
+          "perDose": {
+            "low": 96,
+            "high": 96
+          },
+          "monthly": null
+        },
+        {
+          "id": "rexmd-cialis",
+          "name": "Cialis (brand name)",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-brand",
+          "multi": false,
+          "perDose": {
+            "low": 29,
+            "high": 29
+          },
+          "monthly": null
+        },
+        {
+          "id": "rexmd-pe",
+          "name": "Sertraline for lasting longer",
+          "actives": [
+            "sertraline"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "daily"
+          ],
+          "fda": "fda-generic",
+          "offLabel": "Sertraline is FDA-approved for depression and anxiety; using it for early ejaculation is off-label.",
+          "multi": false,
+          "use": "pe",
+          "perDose": null,
+          "priceText": "From $27 a month, Rex MD’s FAQ says"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Rex MD: medications and pricing",
+          "url": "https://rexmd.com/our-medications/"
+        },
+        {
+          "title": "Rex MD: erectile dysfunction treatment",
+          "url": "https://rexmd.com/our-medications/erectile-dysfunction/"
+        },
+        {
+          "title": "Rex MD: FAQ",
+          "url": "https://rexmd.com/faq.php"
+        },
+        {
+          "title": "Eat Proteins: Rex MD review (May 8, 2026)",
+          "url": "https://eatproteins.com/rex-md-review/"
+        }
+      ],
+      "added": "2026-12-21"
     }
   ]
 }

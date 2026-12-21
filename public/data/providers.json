@@ -1,6 +1,6 @@
 {
   "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "providers": [
     {
       "id": "bluechew",
@@ -554,9 +554,13 @@
       "monthly": {
         "low": 114,
         "high": 199,
-        "note": "Brand-stated from about $114–$119 a month; larger packs cost more."
+        "note": "Approximate; sources disagree on what each plan includes. Explore Treatments (Oct 2026) lists 5 doses for $114 or 10 for $179 a month; PV Med Center lists 10 doses for $119 or 20 for $199."
       },
-      "perDose": null,
+      "perDose": {
+        "low": 10,
+        "high": 23,
+        "note": "Approximate; sources disagree. About $10–$12 a dose on 10- or 20-dose packs (PV Med Center, Top10) up to about $18–$23 a dose on 5- or 10-dose plans (Explore Treatments, Oct 2026)."
+      },
       "fdaGeneric": false,
       "ongoingCare": {
         "level": 1,
@@ -566,7 +570,7 @@
         "offered": false,
         "note": ""
       },
-      "fastOnset": null,
+      "fastOnset": "MEDVi says Quad can start working in about 10–15 minutes, as reported by PureDailyHealth and Explore Treatments; we found no trial of the blend.",
       "pros": [
         "Four actives in one dose",
         "Flat monthly price",
@@ -575,6 +579,8 @@
       "cons": [
         "Compounded, not FDA-approved",
         "Formula changed in 2026 (now sildenafil, tadalafil, PT-141 and L-citrulline), so check the current label",
+        "Doses per plan aren’t clear: sources disagree",
+        "FDA warning letter to MEDVi (Feb 2026) over how it marketed compounded GLP-1 weight-loss drugs",
         "Highest starting monthly price here"
       ],
       "products": [
@@ -593,7 +599,10 @@
           ],
           "fda": "compounded",
           "multi": true,
-          "perDose": null
+          "perDose": {
+            "low": 10,
+            "high": 23
+          }
         }
       ],
       "sources": [
@@ -604,6 +613,22 @@
         {
           "title": "Top10: MEDVi Quad review",
           "url": "https://www.top10.com/erectile-dysfunction/reviews/medvi-quad"
+        },
+        {
+          "title": "Explore Treatments: MEDVi Quad review (pricing checked Oct 2026)",
+          "url": "https://www.exploretreatments.com/medvi-quad-ed-review/"
+        },
+        {
+          "title": "PV Med Center: MEDVi Quad vs Rugiet (Oct 2026)",
+          "url": "https://pvmedcenter.com/medvi-quad-vs-rugiet-ed-comparison-2026/"
+        },
+        {
+          "title": "PureDailyHealth: MEDVi Quad review (Sep 2026)",
+          "url": "https://puredailyhealth.com/reviews/medvi-quad/"
+        },
+        {
+          "title": "FDA: warning letter to MEDVi, LLC (Feb 20, 2026)",
+          "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medvi-llc-dba-medvi-721455-02202026"
         }
       ]
     },

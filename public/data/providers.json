@@ -1375,6 +1375,178 @@
         }
       ],
       "added": "2026-12-21"
+    },
+    {
+      "id": "strut-health",
+      "name": "Strut Health",
+      "site": "https://www.struthealth.com/mens-sexual-health",
+      "summary": "SuperStrut, a compounded 4-in-1 tablet that dissolves under the tongue (tadalafil, vardenafil, apomorphine and oxytocin), plus FDA-approved generic sildenafil and tadalafil tablets at low prices per dose, and compounded ParoxetineRx capsules for ED plus lasting longer. Based in Dallas.",
+      "bestFor": "Men who want cheap FDA-approved generic sildenafil or tadalafil, or who want to try a compounded multi-drug tablet under the tongue, and don’t mind an unnamed pharmacy and strict refund terms.",
+      "monthly": {
+        "low": 30,
+        "high": 120,
+        "note": "Strut’s pages (Dec 22, 2026): generic tadalafil $30–$120 for a 30-day supply (10 doses); SuperStrut $79–$99 for 10 tablets. Sildenafil comes only as 90 days’ supply (30 doses, $48–$144). Strut says visits and shipping are free."
+      },
+      "perDose": {
+        "low": 1.6,
+        "high": 12,
+        "note": "Strut’s pages (Dec 22, 2026): sildenafil $1.60–$4.80; tadalafil $2.40–$9.60 on a 90-day supply or $3–$12 on a 30-day one; SuperStrut about $7.90–$9.90 a tablet."
+      },
+      "fdaGeneric": true,
+      "ongoingCare": {
+        "level": 2,
+        "note": "Strut says follow-ups are free, you can message your provider, and it checks in a few days after you start treatment."
+      },
+      "pe": {
+        "offered": true,
+        "note": "ParoxetineRx combines paroxetine with tadalafil (or, in the Max versions, with sildenafil, tadalafil and apomorphine) in one compounded capsule, from $49 a month. It is compounded and not FDA-approved; paroxetine is approved for depression and anxiety, not early ejaculation."
+      },
+      "fastOnset": "Strut says some men may start to respond to SuperStrut 15 to 30 minutes after a dose, and that full effects may take longer.",
+      "pros": [
+        "FDA-approved generic sildenafil and tadalafil at low listed prices per dose, with prices shown for every strength",
+        "Strut says the online visit, follow-ups and shipping are free",
+        "Offers a compounded tablet under the tongue and a combined ED and lasting-longer capsule as well as standard tablets"
+      ],
+      "cons": [
+        "SuperStrut and ParoxetineRx are compounded, not FDA-approved, and the FDA sent Strut a warning letter in February 2026 over how it marketed its compounded weight-loss drugs",
+        "It doesn’t name the pharmacy that fills your prescription",
+        "No refunds once your order is processed, and some reviewers report refill delays and charges"
+      ],
+      "products": [
+        {
+          "id": "strut-superstrut",
+          "name": "SuperStrut",
+          "actives": [
+            "tadalafil",
+            "vardenafil",
+            "apomorphine",
+            "oxytocin"
+          ],
+          "format": "sublingual",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "perDose": {
+            "low": 7.9,
+            "high": 9.9
+          },
+          "monthly": {
+            "low": 79,
+            "high": 99
+          }
+        },
+        {
+          "id": "strut-sil",
+          "name": "Sildenafil",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": {
+            "low": 1.6,
+            "high": 4.8
+          },
+          "monthly": null
+        },
+        {
+          "id": "strut-tad",
+          "name": "Tadalafil",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed",
+            "daily"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": {
+            "low": 2.4,
+            "high": 12
+          },
+          "monthly": {
+            "low": 30,
+            "high": 120
+          }
+        },
+        {
+          "id": "strut-paroxetinerx",
+          "name": "ParoxetineRx",
+          "actives": [
+            "paroxetine",
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "offLabel": "A compounded capsule. Paroxetine is approved for depression and anxiety; using it for early ejaculation is off-label.",
+          "multi": true,
+          "use": "ed+pe",
+          "perDose": null,
+          "monthly": {
+            "low": 49,
+            "high": 69
+          },
+          "priceText": "$49–$69 for a 30-day supply, Strut says"
+        },
+        {
+          "id": "strut-paroxetinerx-max",
+          "name": "ParoxetineRx Max 2.0",
+          "actives": [
+            "paroxetine",
+            "sildenafil",
+            "tadalafil",
+            "apomorphine"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "offLabel": "A compounded capsule. Paroxetine is approved for depression and anxiety; using it for early ejaculation is off-label.",
+          "multi": true,
+          "use": "ed+pe",
+          "perDose": null,
+          "monthly": {
+            "low": 99,
+            "high": 139
+          },
+          "priceText": "$99–$139 for a 30-day supply, Strut says"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Strut Health: sexual health treatments",
+          "url": "https://www.struthealth.com/mens-sexual-health"
+        },
+        {
+          "title": "Strut Health: SuperStrut",
+          "url": "https://www.struthealth.com/sexual-health/super-strut"
+        },
+        {
+          "title": "Strut Health: sildenafil",
+          "url": "https://www.struthealth.com/sexual-health/sildenafil"
+        },
+        {
+          "title": "Strut Health: tadalafil",
+          "url": "https://www.struthealth.com/sexual-health/tadalafil"
+        },
+        {
+          "title": "Strut Health: ParoxetineRx",
+          "url": "https://www.struthealth.com/sexual-health/paroxetine"
+        }
+      ],
+      "added": "2026-12-22"
     }
   ]
 }

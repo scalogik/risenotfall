@@ -1,6 +1,6 @@
 {
   "_about": "Single source for provider facts used by the quizzes, /compare and result pages. Prices are ranges from provider pages and third-party reviews; re-check before changing 'checked'. Compounded products must always be described as compounded and not FDA-approved. After editing, run: node scripts/build-pages.mjs",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "providers": [
     {
       "id": "bluechew",
@@ -578,7 +578,7 @@
       ],
       "cons": [
         "Compounded, not FDA-approved",
-        "Formula changed in 2026 (now sildenafil, tadalafil, PT-141 and L-citrulline), so check the current label",
+        "Formula changed more than once in 2026 and sources disagree on what’s in it now: the newest (Sep–Oct 2026) list apomorphine where earlier ones list PT-141, so check your label",
         "Doses per plan aren’t clear: sources disagree",
         "FDA warning letter to MEDVi (Feb 2026) over how it marketed compounded GLP-1 weight-loss drugs",
         "Highest starting monthly price here"
@@ -590,7 +590,7 @@
           "actives": [
             "sildenafil",
             "tadalafil",
-            "PT-141",
+            "apomorphine or PT-141",
             "L-citrulline"
           ],
           "format": "sublingual",
@@ -609,6 +609,10 @@
         {
           "title": "AccessNewswire: MEDVi Quad formula update (Jul 2026)",
           "url": "https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/medvi-quad-formula-now-includes-pt-141-and-l-citrulline-with-sildenaf-1192931"
+        },
+        {
+          "title": "MEDVi, via GlobeNewswire: Quad formula update, apomorphine replaces PT-141 (Sep 2026)",
+          "url": "https://www.globenewswire.com/news-release/2026/09/17/3363630/0/en/medvi-quad-formula-update-confirmed-for-2026-apomorphine-replaces-pt-141-in-current-4-in-1-combination.html"
         },
         {
           "title": "Top10: MEDVi Quad review",

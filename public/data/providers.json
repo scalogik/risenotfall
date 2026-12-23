@@ -1547,6 +1547,98 @@
         }
       ],
       "added": "2026-12-22"
+    },
+    {
+      "id": "hone-health",
+      "name": "Hone Health",
+      "site": "https://honehealth.com/mens/erectile-dysfunction-treatment/",
+      "summary": "A New York hormone and longevity clinic that also prescribes FDA-approved generic sildenafil and tadalafil after a lab test and a video consult with a Hone-affiliated physician. It doesn’t publish doses or tablet counts.",
+      "bestFor": "Men already using Hone for testosterone or longevity care who want ED medicine on the same account.",
+      "monthly": {
+        "low": 40,
+        "high": null,
+        "note": "Hone’s ED page (Dec 23, 2026): sildenafil $40 a month; tadalafil $25 a month for members only, plus a membership ($25 Basic or $155 Premium a month). A $65 lab test and first consult comes first. Hone doesn’t say how many doses a month you get, and sources disagree on whether sildenafil also needs a membership."
+      },
+      "perDose": null,
+      "fdaGeneric": true,
+      "ongoingCare": {
+        "level": 2,
+        "note": "A 1:1 video consult with a Hone-affiliated physician after a lab test, then retesting every 3–6 months; Premium includes physician consults, Basic members buy them separately."
+      },
+      "pe": {
+        "offered": false,
+        "note": ""
+      },
+      "fastOnset": null,
+      "pros": [
+        "Sells FDA-approved generic sildenafil and tadalafil, not compounded blends",
+        "Starts with a blood test and a video consult with a physician, not just a form",
+        "Displays LegitScript certification and has a 4.8 out of 5 Trustpilot score (about 12,500 reviews, November 2026)"
+      ],
+      "cons": [
+        "Doesn’t publish doses or how many tablets a month you get, so you can’t work out a price per dose",
+        "A $65 lab test comes first, and tadalafil needs a $25–$155 monthly membership on top of the medicine",
+        "Doesn’t name its pharmacy, and BBB complaints describe trouble cancelling and slow replies"
+      ],
+      "products": [
+        {
+          "id": "hone-sil",
+          "name": "Generic sildenafil",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": null,
+          "monthly": {
+            "low": 40,
+            "high": null
+          },
+          "priceText": "$40 a month, Hone says. Dose and tablet count not published."
+        },
+        {
+          "id": "hone-tad",
+          "name": "Generic tadalafil",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "fda-generic",
+          "multi": false,
+          "perDose": null,
+          "monthly": {
+            "low": 25,
+            "high": null
+          },
+          "priceText": "$25 a month plus a Hone membership ($25 or $155 a month), Hone says. Dose and tablet count not published."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Hone Health: erectile dysfunction treatment",
+          "url": "https://honehealth.com/mens/erectile-dysfunction-treatment/"
+        },
+        {
+          "title": "Hone Health: sildenafil",
+          "url": "https://honehealth.com/mens/sildenafil/"
+        },
+        {
+          "title": "Hone Health: tadalafil",
+          "url": "https://honehealth.com/mens/tadalafil/"
+        },
+        {
+          "title": "Weight Loss Rankings: Hone Health review (December 2026)",
+          "url": "https://www.weightlossrankings.org/reviews/hone-health"
+        }
+      ],
+      "added": "2026-12-23"
     }
   ]
 }

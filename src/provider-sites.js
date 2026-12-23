@@ -11,5 +11,6 @@ export const PROVIDER_SITES = {
   "telyrx": "https://telyrx.com/health/erectile-dysfunction",
   "rocket-rx": "https://www.rocketrx.com/clinics/erectile-dysfunction",
   "rex-md": "https://rexmd.com/our-medications/erectile-dysfunction/",
-  "strut-health": "https://www.struthealth.com/mens-sexual-health"
+  "strut-health": "https://www.struthealth.com/mens-sexual-health",
+  "hone-health": "https://honehealth.com/mens/erectile-dysfunction-treatment/"
 };

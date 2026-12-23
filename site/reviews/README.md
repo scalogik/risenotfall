@@ -33,10 +33,11 @@ Adding the provider is what makes it appear everywhere else, with no other edits
 8. **Head-to-heads:** append two matchups for the new provider to the end of `next` in `site/vs/queue.json`, against its two closest existing rivals, e.g. `{ "slug": "bluechew-vs-oak", "providers": ["bluechew", "oak"] }` (existing provider first). Skip any pair already queued or published, in either order.
 9. Move the queue entry to `done` with today's date.
 10. Run `node scripts/build-pages.mjs`, then every check in `build.command` in `wrangler.jsonc`. Fix every error in your own files; never loosen a check.
+   - **Another review goes over 2,600 words.** Each review lists up to six other reviews under "More reviews", so a new review can push an older one over the limit. Switching to another provider doesn't help, because any new review does the same. Instead, cut just enough words from that older review's prose to fit (owner's instruction, 2026-12-23). Only reword or drop filler. Never remove or change a fact, figure, date, attribution, source, safety warning, compounded/FDA statement, the verdict or the FAQ, and leave its `updated` date alone. Commit the trim separately, before your provider commit ("Trim <Name> review to stay under the review word limit"), and list the exact words you cut in your report. If it can't fit without losing a fact, stop and report.
 11. Commit everything in one commit ("Add <Name> and its review"): `providers.json`, `src/provider-sites.js`, the review, both queues, the cover files and the regenerated `public/` files. Push to `main`. If the push is rejected because `main` moved, reset to `origin/main`, re-apply your source files (providers.json entry, review, both queues), re-run the cover script, rebuild and push again.
 12. Confirm the Cloudflare build for the commit succeeds.
 
 ## Don't
 
-- Don't edit other providers' entries, other pages, `site/pages/*.mjs`, `seo.config.json`, `robots.txt`, the newsletter or the Worker (`src/provider-sites.js` is generated, so committing it is fine).
+- Don't edit other providers' entries, other pages (except the word-limit trim in step 10), `site/pages/*.mjs`, `seo.config.json`, `robots.txt`, the newsletter or the Worker (`src/provider-sites.js` is generated, so committing it is fine).
 - Don't add affiliate links: the owner adds those in `src/affiliates.js`.

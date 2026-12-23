@@ -49,7 +49,7 @@ ${h.products}
 <p>Sparks is Ro’s own product and the one it advertises most. It combines <strong>sildenafil</strong> (the active ingredient in Viagra) and <strong>tadalafil</strong> (the active ingredient in Cialis) in one dose that dissolves under the tongue.</p>
 <ul>
 <li><strong>It’s compounded.</strong> Ro’s Sparks page says it in plain words: “Compounded medication. Not FDA-approved.” Its pricing page adds that compounded products don’t go through FDA review of safety, effectiveness or manufacturing. Sildenafil and tadalafil are each well studied; this combination, taken under the tongue, hasn’t been through FDA review.</li>
-<li><strong>The dose.</strong> Ro’s pricing page and its comparison with Hims list 55 mg sildenafil and 22 mg tadalafil per dose, and Innerbody reports the same. The Sparks product page itself doesn’t give the amounts.</li>
+<li><strong>The dose.</strong> Ro’s pricing page and its comparison with Hims list 55 mg sildenafil and 22 mg tadalafil per dose, and Innerbody reports the same. The Sparks page itself doesn’t give the amounts.</li>
 <li><strong>The format.</strong> Sources describe it differently. Ro’s comparison page and Innerbody call it a dissolvable tablet held under the tongue, while Ro’s Sparks pages describe a single-serve dose that dissolves under the tongue. Either way, you don’t swallow it with water.</li>
 <li><strong>The speed claim.</strong> Ro says Sparks works in about 15 minutes on average, counted from when it has dissolved, and that the tadalafil lasts up to 36 hours. That’s Ro’s claim; Innerbody points out the combination hasn’t been tested this way.</li>
 <li><strong>The limits.</strong> Ro says not to take Sparks more than once in 24 hours, or within 24 hours of any other ED medicine.</li>
@@ -61,7 +61,7 @@ ${h.products}
 
 <h2>Generic and brand-name tablets</h2>
 <p>Ro also sells the FDA-approved versions: generic sildenafil in 25, 50 and 100 mg, generic tadalafil, and brand-name Viagra and Cialis. These are the options with the most evidence behind them, and a clinician decides which one and which dose fits you. Ro’s main sildenafil page doesn’t give a generic price; it says the generic is up to 95% cheaper than brand-name Viagra.</p>
-<p>As with every ED medicine, none of these can be taken with nitrates, and they can interact with some blood pressure medicines. Ro’s FAQ explains why it needs your blood pressure before prescribing.</p>
+<p>Like every ED medicine, none can be taken with nitrates, and they can interact with some blood pressure medicines. Ro’s FAQ explains why it needs your blood pressure before prescribing.</p>
 
 <h2>How much does Ro cost?</h2>
 <p>Ro’s pricing page, read on December 18, 2026, lists:</p>
@@ -69,7 +69,7 @@ ${h.products}
 <li><strong>Generic sildenafil:</strong> $4 (25 mg), $6 (50 mg) or $10 (100 mg) a dose. Vial, which checked the prices in October 2026, reports the same and notes dosing minimums apply.</li>
 <li><strong>Generic tadalafil:</strong> $11 (5 mg) or $44 (10 or 20 mg). The page doesn’t say per what; Vial reads these as per dose. An older Ro comparison page (August 2025) said daily generic tadalafil started at $32 for the first month, so check the price at checkout.</li>
 <li><strong>Ro Sparks:</strong> $48 a month for 4 doses, $72 for 6, $96 for 8 or $120 for 10, which is $12 a dose. Quarterly plans take $15 off every 3 months; Innerbody puts that at $43–$115 a month, or about $10.75 a dose.</li>
-<li><strong>Daily Rise gummies:</strong> $89 a month on a 1-month plan or $69 a month on a 3-month plan, which works out to about $2.30–$2.97 a day.</li>
+<li><strong>Daily Rise gummies:</strong> $89 a month on a 1-month plan or $69 a month on a 3-month plan, about $2.30–$2.97 a day.</li>
 <li><strong>Brand-name Viagra:</strong> $90 a dose at any strength. <strong>Brand-name Cialis:</strong> $20 (5 mg) or $80 (10 or 20 mg) a dose.</li>
 </ul>
 <p>Ro says the online visit is free in most cases and that shipping and follow-ups are free. Its $15-off offers apply to new patients on a recurring plan, and the plan then renews at the regular price until you cancel.</p>

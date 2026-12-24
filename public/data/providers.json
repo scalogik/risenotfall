@@ -1639,6 +1639,139 @@
         }
       ],
       "added": "2026-12-23"
+    },
+    {
+      "id": "maximus",
+      "name": "Maximus",
+      "site": "https://www.maximustribe.com/vardenafil-tadalafil-sildenafil-bloodflow",
+      "summary": "A Santa Monica men’s health clinic best known for testosterone that also prescribes compounded sildenafil, tadalafil, vardenafil and a vardenafil + tadalafil combination, for daily, as-needed or microdose use. It doesn’t publish doses or tablet counts for most plans.",
+      "bestFor": "Men already using Maximus for testosterone or other care, or who want a compounded vardenafil + tadalafil combination on a month-to-month plan.",
+      "monthly": {
+        "low": 35.99,
+        "high": null,
+        "note": "Maximus’s ED page (Dec 2026): from $35.99 a month for four 10 mg doses (the page doesn’t name the drug); sildenafil from $49.99, tadalafil from $53.99, vardenafil and the vardenafil + tadalafil combination from $59.99, billed every 30 days. Sources disagree: Innerbody (Jan 2026) listed the combination at $99.99–$149.99 a month on a 12-month plan."
+      },
+      "perDose": null,
+      "fdaGeneric": false,
+      "ongoingCare": {
+        "level": 2,
+        "note": "Maximus says plans include unlimited access to a personal doctor and care team, who monitor results and adjust treatment."
+      },
+      "pe": {
+        "offered": false,
+        "note": ""
+      },
+      "fastOnset": null,
+      "pros": [
+        "Four compounded options, including vardenafil and a vardenafil + tadalafil combination, for daily, as-needed or microdose use",
+        "Maximus says the online visit takes about 5 minutes, with no lab visit needed, and includes unlimited access to a doctor and care team",
+        "Month-to-month ED plans with free priority shipping, and a 4.4 out of 5 Trustpilot score (1,140 reviews, December 2026, per Hairloss Compare)"
+      ],
+      "cons": [
+        "Every ED option is compounded and not FDA-approved, and Maximus doesn’t publish doses, tablet counts or the form of most plans",
+        "Doesn’t name its pharmacy, and the FDA sent it a warning letter in June 2026 over claims about its compounded weight-loss drugs",
+        "Its terms say payments are non-refundable, and recent Trustpilot complaints mention billing, late deliveries and slow support"
+      ],
+      "products": [
+        {
+          "id": "maximus-vardtad",
+          "name": "Vardenafil + tadalafil",
+          "actives": [
+            "vardenafil",
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed",
+            "daily"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "perDose": null,
+          "monthly": {
+            "low": 59.99,
+            "high": null
+          },
+          "priceText": "From $59.99 a month, Maximus says (Innerbody listed $99.99–$149.99 in January 2026). Doses, count and form not published."
+        },
+        {
+          "id": "maximus-tad",
+          "name": "Tadalafil",
+          "actives": [
+            "tadalafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed",
+            "daily"
+          ],
+          "fda": "compounded",
+          "multi": false,
+          "perDose": null,
+          "monthly": {
+            "low": 53.99,
+            "high": null
+          },
+          "priceText": "From $53.99 a month, Maximus says. Doses, count and form not published."
+        },
+        {
+          "id": "maximus-var",
+          "name": "Vardenafil",
+          "actives": [
+            "vardenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": false,
+          "perDose": null,
+          "monthly": {
+            "low": 59.99,
+            "high": null
+          },
+          "priceText": "From $59.99 a month, Maximus says. Doses, count and form not published."
+        },
+        {
+          "id": "maximus-sil",
+          "name": "Sildenafil",
+          "actives": [
+            "sildenafil"
+          ],
+          "format": "tablet",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": false,
+          "perDose": null,
+          "monthly": {
+            "low": 49.99,
+            "high": null
+          },
+          "priceText": "From $49.99 a month, Maximus says. Doses, count and form not published."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Maximus: vardenafil, tadalafil and sildenafil",
+          "url": "https://www.maximustribe.com/vardenafil-tadalafil-sildenafil-bloodflow"
+        },
+        {
+          "title": "Maximus: official information about Maximus",
+          "url": "https://www.maximustribe.com/official-information-about-maximus"
+        },
+        {
+          "title": "Maximus: terms of use",
+          "url": "https://www.maximustribe.com/terms-of-use"
+        },
+        {
+          "title": "Innerbody: Maximus Tribe review (January 2026)",
+          "url": "https://www.innerbody.com/maximus-tribe-reviews"
+        }
+      ],
+      "added": "2026-12-24"
     }
   ]
 }

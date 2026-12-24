@@ -23,7 +23,9 @@
     { "slug": "bluechew-vs-strut-health", "providers": ["bluechew", "strut-health"] },
     { "slug": "rugiet-vs-strut-health", "providers": ["rugiet", "strut-health"] },
     { "slug": "hims-vs-hone-health", "providers": ["hims", "hone-health"] },
-    { "slug": "rex-md-vs-hone-health", "providers": ["rex-md", "hone-health"] }
+    { "slug": "rex-md-vs-hone-health", "providers": ["rex-md", "hone-health"] },
+    { "slug": "bluechew-vs-maximus", "providers": ["bluechew", "maximus"] },
+    { "slug": "hone-health-vs-maximus", "providers": ["hone-health", "maximus"] }
   ],
   "published": ["rugiet-vs-bluechew-vs-hims", "bluechew-vs-hims", "hims-vs-rugiet", "bluechew-vs-rugiet", "rugiet-vs-braverx", "bluechew-vs-braverx", "hims-vs-braverx", "rugiet-vs-medvi-quad", "braverx-vs-medvi-quad", "bluechew-vs-medvi-quad", "hims-vs-medvi-quad"]
 }

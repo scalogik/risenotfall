@@ -12,5 +12,6 @@ export const PROVIDER_SITES = {
   "rocket-rx": "https://www.rocketrx.com/clinics/erectile-dysfunction",
   "rex-md": "https://rexmd.com/our-medications/erectile-dysfunction/",
   "strut-health": "https://www.struthealth.com/mens-sexual-health",
-  "hone-health": "https://honehealth.com/mens/erectile-dysfunction-treatment/"
+  "hone-health": "https://honehealth.com/mens/erectile-dysfunction-treatment/",
+  "maximus": "https://www.maximustribe.com/vardenafil-tadalafil-sildenafil-bloodflow"
 };

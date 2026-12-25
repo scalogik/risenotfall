@@ -1,7 +1,6 @@
 {
   "_about": "Order in which the daily scheduled task adds a new provider and publishes its review. Each run takes the first entry of 'next' that passes the eligibility check in site/reviews/README.md. On success it moves the entry to 'done'; if the provider fails the check, it moves it to 'rejected' with the reason and the date, and tries the next one. Order: US search demand from Semrush (December 2026), highest first. 'searches' is a note for humans.",
   "next": [
-    { "id": "directmax", "name": "DirectMax (Direct Meds)", "site": "https://directmeds.com/", "searches": "directmax 320" },
     { "id": "heromd", "name": "HeroMD", "site": "https://heromd.com/", "searches": "heromd 320" },
     { "id": "lemonaid", "name": "Lemonaid Health", "site": "https://www.lemonaidhealth.com/", "searches": "lemonaid ed 140" },
     { "id": "medzino", "name": "Medzino", "site": "https://medzino.com/", "searches": "medzino 140" },
@@ -11,7 +10,7 @@
     { "id": "henry-meds", "name": "Henry Meds", "site": "https://henrymeds.com/", "searches": "small" },
     { "id": "push-health", "name": "Push Health", "site": "https://www.pushhealth.com/", "searches": "small" }
   ],
-  "done": [{ "id": "oak", "date": "2026-12-17" }, { "id": "ro", "date": "2026-12-18" }, { "id": "telyrx", "date": "2026-12-19" }, { "id": "rocket-rx", "date": "2026-12-20" }, { "id": "rex-md", "date": "2026-12-21" }, { "id": "strut-health", "date": "2026-12-22" }, { "id": "hone-health", "date": "2026-12-23" }, { "id": "maximus", "date": "2026-12-24" }],
+  "done": [{ "id": "oak", "date": "2026-12-17" }, { "id": "ro", "date": "2026-12-18" }, { "id": "telyrx", "date": "2026-12-19" }, { "id": "rocket-rx", "date": "2026-12-20" }, { "id": "rex-md", "date": "2026-12-21" }, { "id": "strut-health", "date": "2026-12-22" }, { "id": "hone-health", "date": "2026-12-23" }, { "id": "maximus", "date": "2026-12-24" }, { "id": "directmax", "date": "2026-12-25" }],
   "rejected": [
     { "id": "cake", "name": "Cake", "site": "https://www.hellocake.com/", "reason": "Current FDA warning letter about its ED products: on September 9, 2025 the FDA warned Hello Cake, Inc. that its claims for Cake ED Meds (compounded sildenafil + tadalafil) were false or misleading and made them misbranded. No close-out letter found.", "date": "2026-12-23" }
   ]

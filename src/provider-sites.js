@@ -13,5 +13,6 @@ export const PROVIDER_SITES = {
   "rex-md": "https://rexmd.com/our-medications/erectile-dysfunction/",
   "strut-health": "https://www.struthealth.com/mens-sexual-health",
   "hone-health": "https://honehealth.com/mens/erectile-dysfunction-treatment/",
-  "maximus": "https://www.maximustribe.com/vardenafil-tadalafil-sildenafil-bloodflow"
+  "maximus": "https://www.maximustribe.com/vardenafil-tadalafil-sildenafil-bloodflow",
+  "directmax": "https://directmeds.com/products/directmax"
 };

@@ -1772,6 +1772,93 @@
         }
       ],
       "added": "2026-12-24"
+    },
+    {
+      "id": "directmax",
+      "name": "DirectMeds",
+      "site": "https://directmeds.com/products/directmax",
+      "summary": "An online clinic best known for compounded weight-loss drugs that also sells DirectMax 3-in-1, a compounded sildenafil + tadalafil + apomorphine tablet that dissolves under the tongue. It doesn’t publish the strengths in milligrams.",
+      "bestFor": "Men who want a fast-dissolving three-ingredient blend like Rugiet Ready or BraveRx Surge Max and accept a compounded product whose strength in milligrams isn’t published.",
+      "monthly": {
+        "low": 119,
+        "high": 229,
+        "note": "Approximate; sources disagree. A paid Direct Meds press release (October 2026) lists one-month packs of 6, 10 or 20 doses at $119–$229, and first-month prices of $67–$161 on a 3-month bundle (later months not stated). DirectMeds’ product page (December 2026) showed $79 for the first month, then $119 a month until cancelled."
+      },
+      "perDose": {
+        "low": 8.78,
+        "high": 28.17,
+        "note": "Approximate; sources disagree. DirectMeds’ pages (December 2026) advertise $8.78 (low), $9.28 (medium) or $10.78 (high strength) a dose, with promotions from $7.45. The one-month pack prices in its October 2026 press release work out higher: $119 for 6 low-strength doses is about $19.83 a dose, and $169 for 6 high-strength doses about $28.17."
+      },
+      "fdaGeneric": false,
+      "ongoingCare": {
+        "level": 1,
+        "note": "DirectMeds says the consult is included and a licensed provider reviews your intake form and picks the strength; it describes provider support but no set follow-up plan."
+      },
+      "pe": {
+        "offered": false,
+        "note": ""
+      },
+      "fastOnset": "DirectMeds says DirectMax typically works within 15 minutes or less and that effects last 24–36 hours. These are the company’s claims, not trial results.",
+      "pros": [
+        "One tablet combining sildenafil, tadalafil and apomorphine that dissolves under the tongue, in low, medium or high strength",
+        "DirectMeds says the consult is included, with no membership fee, free shipping and delivery in 1–2 days",
+        "Names its compounding pharmacy (CraftedRx, Missouri) on the product page and shows a LegitScript seal"
+      ],
+      "cons": [
+        "Compounded and not FDA-approved, strengths in milligrams aren’t published, and apomorphine isn’t FDA-approved for ED",
+        "Prices are hard to pin down: $8.78–$10.78 a dose advertised, but $119–$229 a month for 6–20 doses in its own press release",
+        "Its terms rule out refunds on medication you’ve received, and the FDA warned it in September 2025 over claims for its compounded weight-loss drugs"
+      ],
+      "products": [
+        {
+          "id": "directmax-3in1",
+          "name": "DirectMax 3-in-1",
+          "actives": [
+            "sildenafil",
+            "tadalafil",
+            "apomorphine"
+          ],
+          "format": "sublingual",
+          "dosing": [
+            "as-needed"
+          ],
+          "fda": "compounded",
+          "multi": true,
+          "fast": true,
+          "perDose": {
+            "low": 8.78,
+            "high": 28.17
+          },
+          "monthly": {
+            "low": 119,
+            "high": 229
+          },
+          "priceText": "$8.78–$10.78 a dose advertised by DirectMeds; $119–$229 a month for 6–20 doses in its October 2026 press release. Strengths in milligrams not published."
+        }
+      ],
+      "sources": [
+        {
+          "title": "DirectMeds: DirectMax online prescription",
+          "url": "https://directmeds.com/products/directmax"
+        },
+        {
+          "title": "DirectMeds: DirectMax 3-in-1 product and pricing",
+          "url": "https://directmeds.com/portal/products/directmax-3-in-1"
+        },
+        {
+          "title": "DirectMeds: terms and refund policy (updated December 2, 2026)",
+          "url": "https://directmeds.com/dmo/terms#refunds"
+        },
+        {
+          "title": "Newswire: DirectMax pricing 2026 (paid Direct Meds press release, October 2026)",
+          "url": "https://www.newswire.com/news/directmax-pricing-2026-looking-beyond-the-usual-ed-options-explore-direct-meds"
+        },
+        {
+          "title": "FDA: warning letter to directmeds.com, Inc. dba DirectMeds (September 9, 2025)",
+          "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/directmedscom-inc-dba-directmeds-716822-09092025"
+        }
+      ],
+      "added": "2026-12-25"
     }
   ]
 }
